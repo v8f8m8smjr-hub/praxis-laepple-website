@@ -199,3 +199,5 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 .legal-page .legal-document p,.legal-page .legal-document li{font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){.site-header .site-nav a,.site-header .site-nav a::after{transition:none!important;animation:none!important}}
+
+.legal-page .legal-footer .footer-bottom>span{color:#365563!important}
