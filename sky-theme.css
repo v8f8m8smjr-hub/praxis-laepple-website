@@ -104,3 +104,19 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 #main>#start .cloud-f{left:39%!important;top:7%!important;width:32vw!important;height:19vw!important}
 }
 @media(prefers-reduced-motion:reduce){#main>#start .sky-cloud{animation:none!important}}
+
+/* Refined small-screen placement keeps every cloud fully inside the frame. */
+#main>#start .cloud-a{left:5%!important;width:min(34vw,420px)!important}
+#main>#start .cloud-e{left:7%!important;width:min(22vw,280px)!important}
+#main .section-kicker span{color:#2e657a!important}
+#main .eyebrow{color:#2a5f75!important}
+@media(max-width:760px){
+#main>#start .sky-cloud{animation-name:cloud-drift-mobile!important}
+#main>#start .cloud-a{left:10%!important;top:12%!important;width:42vw!important;height:24vw!important}
+#main>#start .cloud-b{left:53%!important;top:20%!important;width:37vw!important;height:22vw!important}
+#main>#start .cloud-c{left:16%!important;top:62%!important;width:42vw!important;height:25vw!important}
+#main>#start .cloud-d{left:55%!important;top:68%!important;width:34vw!important;height:20vw!important}
+#main>#start .cloud-e{left:7%!important;top:75%!important;width:32vw!important;height:20vw!important}
+#main>#start .cloud-f{left:40%!important;top:7%!important;width:27vw!important;height:16vw!important}
+}
+@keyframes cloud-drift-mobile{from{transform:translate3d(-18px,4px,0)}to{transform:translate3d(20px,-5px,0)}}
