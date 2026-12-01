@@ -272,7 +272,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){padding:16px!important;border-radius:18px!important}
   #main .qualification-extras .memberships{grid-column:1/-1}
 }
-@media(max-width:390px){#main .qualification-extras{grid-template-columns:1fr!important}#main .qualification-extras .memberships{grid-column:auto}}
+@media(max-width:340px){#main .qualification-extras{grid-template-columns:1fr!important}#main .qualification-extras .memberships{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){
   .reveal-ready #person .qualification-extras>:is(.additional-qualifications,.languages,.memberships){opacity:1!important;transform:none!important;transition:none!important}
   #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){transition:none!important}
