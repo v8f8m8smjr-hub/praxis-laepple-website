@@ -62,3 +62,5 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 @media(max-width:760px){#main>.hero#start{height:auto!important;min-height:92svh!important}#main>#start h1{font-size:clamp(44px,11vw,72px)!important}}
 
 .page-color-field .ambient-composition{display:none!important}
+
+#main>.hero#start{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
