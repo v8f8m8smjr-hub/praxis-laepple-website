@@ -64,3 +64,5 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 .page-color-field .ambient-composition{display:none!important}
 
 #main>.hero#start{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+
+#main>.hero#start{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
