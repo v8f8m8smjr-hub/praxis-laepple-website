@@ -49,3 +49,14 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 #main .section-shell{width:min(100% - 36px,1120px)!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#start::before,#start::after{animation:none!important}}
+
+/* Final hero sizing and cloud layers after earlier inline overrides. */
+#main>#start::before,#main>#start::after{background-image:url("/images/clouds-scroll.svg")!important;background-repeat:repeat-x!important;background-position:center center!important;display:block!important}
+#main>#start::before{background-size:780px 260px!important}
+#main>#start::after{background-size:1050px 350px!important}
+#main>.hero#start{height:100svh!important;min-height:760px!important;box-sizing:border-box!important}
+#main>#start .hero-copy{width:min(100%,1080px)!important;max-width:none!important;grid-column:1/-1!important}
+#main>#start h1{max-width:none!important;font-size:clamp(54px,7vw,92px)!important}
+#main>#start h1 em{color:#fff!important}
+#main>#start .eyebrow{opacity:1!important;color:rgba(255,255,255,.92)!important}
+@media(max-width:760px){#main>.hero#start{height:auto!important;min-height:92svh!important}#main>#start h1{font-size:clamp(44px,11vw,72px)!important}}
