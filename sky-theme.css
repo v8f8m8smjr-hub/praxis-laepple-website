@@ -66,3 +66,41 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 #main>.hero#start{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
 
 #main>.hero#start{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+
+/* Individual cloud layers: separate shapes, independent paths and speeds. */
+#main>#start::before,#main>#start::after{content:none!important;display:none!important;background:none!important;animation:none!important}
+#main>#start{isolation:isolate!important}
+#main>#start .sky-cloud-field{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;overflow:hidden!important;pointer-events:none!important}
+#main>#start .sky-cloud{position:absolute!important;display:block!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;filter:drop-shadow(0 10px 12px rgba(28,78,99,.13))!important;will-change:transform;opacity:.82}
+#main>#start .cloud-a{background-image:url("/images/cloud-a.svg")!important;left:2%!important;top:8%!important;width:min(34vw,420px)!important;height:min(19vw,196px)!important;animation:cloud-drift-a 27s ease-in-out -9s infinite alternate!important}
+#main>#start .cloud-b{background-image:url("/images/cloud-b.svg")!important;left:64%!important;top:18%!important;width:min(29vw,350px)!important;height:min(17vw,184px)!important;opacity:.68!important;animation:cloud-drift-b 34s ease-in-out -21s infinite alternate!important}
+#main>#start .cloud-c{background-image:url("/images/cloud-c.svg")!important;left:23%!important;top:61%!important;width:min(33vw,410px)!important;height:min(18vw,190px)!important;opacity:.76!important;animation:cloud-drift-c 31s ease-in-out -6s infinite alternate!important}
+#main>#start .cloud-d{background-image:url("/images/cloud-a.svg")!important;left:66%!important;top:66%!important;width:min(27vw,340px)!important;height:min(16vw,172px)!important;opacity:.85!important;animation:cloud-drift-d 24s ease-in-out -14s infinite alternate!important}
+#main>#start .cloud-e{background-image:url("/images/cloud-b.svg")!important;left:1%!important;top:69%!important;width:min(24vw,310px)!important;height:min(15vw,160px)!important;opacity:.72!important;animation:cloud-drift-e 39s ease-in-out -29s infinite alternate!important}
+#main>#start .cloud-f{background-image:url("/images/cloud-c.svg")!important;left:42%!important;top:7%!important;width:min(21vw,270px)!important;height:min(14vw,144px)!important;opacity:.62!important;animation:cloud-drift-f 29s ease-in-out -17s infinite alternate!important}
+@keyframes cloud-drift-a{from{transform:translate3d(-28px,7px,0)}to{transform:translate3d(58px,-9px,0)}}
+@keyframes cloud-drift-b{from{transform:translate3d(36px,-8px,0)}to{transform:translate3d(-54px,12px,0)}}
+@keyframes cloud-drift-c{from{transform:translate3d(-62px,10px,0)}to{transform:translate3d(43px,-12px,0)}}
+@keyframes cloud-drift-d{from{transform:translate3d(48px,8px,0)}to{transform:translate3d(-52px,-8px,0)}}
+@keyframes cloud-drift-e{from{transform:translate3d(-34px,-8px,0)}to{transform:translate3d(60px,10px,0)}}
+@keyframes cloud-drift-f{from{transform:translate3d(56px,8px,0)}to{transform:translate3d(-48px,-8px,0)}}
+#main>#start h1{position:relative!important;z-index:2!important;text-shadow:0 3px 22px rgba(13,50,67,.38)!important}
+#main>#start .hero-copy{z-index:2!important}
+#main>section:not(#start){color:#193849!important}
+#main>section:not(#start) :is(p,li,dt,dd,summary,small,label){color:#254657!important}
+#main>section:not(#start) :is(h1,h2,h3,h4){color:#193849!important}
+#main>section:not(#start) a:not(.button){color:#286b87!important}
+#main>#kontakt .contact-layout>div:first-child :is(h2,h3,p,.eyebrow,.section-kicker span){color:#fff!important}
+#main>#kontakt .contact-card,#main>#kontakt .contact-card :is(h1,h2,h3,p,li,dt,dd,summary,small,a,span){color:#193849!important}
+#main>#kontakt .contact-card a:not(.button){color:#286b87!important}
+.site-footer,.site-footer :is(p,span,a){color:#365563!important}
+@media(max-width:760px){
+#main>#start .sky-cloud{opacity:.68!important}
+#main>#start .cloud-a{left:1%!important;top:12%!important;width:48vw!important;height:28vw!important}
+#main>#start .cloud-b{left:52%!important;top:22%!important;width:44vw!important;height:25vw!important}
+#main>#start .cloud-c{left:19%!important;top:62%!important;width:49vw!important;height:28vw!important}
+#main>#start .cloud-d{left:58%!important;top:70%!important;width:40vw!important;height:23vw!important}
+#main>#start .cloud-e{left:0!important;top:75%!important;width:38vw!important;height:22vw!important}
+#main>#start .cloud-f{left:39%!important;top:7%!important;width:32vw!important;height:19vw!important}
+}
+@media(prefers-reduced-motion:reduce){#main>#start .sky-cloud{animation:none!important}}
