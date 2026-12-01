@@ -222,11 +222,6 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 #main .process-detail{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;grid-column:1/-1!important}
 #main .process-detail[open]>p{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:0 28px 26px!important;line-height:1.8!important}
 @media(max-width:760px){#main .process-steps{grid-template-columns:1fr!important}#main .process-steps article{padding:23px 21px!important}#main .process-detail[open]>p{padding:0 20px 22px!important}}
-/* Give the study-period entry its own clear, spacious timeline card. */
-#main .timeline-item-study{margin-block:8px!important;padding:17px 18px!important;border:1px solid rgba(88,157,184,.2)!important;border-radius:18px!important;background:linear-gradient(145deg,#f8fdff,#eaf6fa)!important;box-shadow:0 8px 20px rgba(47,104,126,.06)!important}
-#main .timeline-item-study .timeline-date{max-width:100%!important;white-space:normal!important;text-align:center!important;background:linear-gradient(145deg,#dff1f7,#c8e7f1)!important;color:#205d78!important}
-#main .timeline-item-study h3{margin-top:5px!important}
-#main .timeline-item-study p{margin-bottom:0!important}
 /* Sky-blue accent for the qualification list and headings. */
 #main .qualification-extras{gap:18px!important}
 #main .additional-qualifications,#main .languages{border:1px solid rgba(88,157,184,.2)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(234,246,250,.92))!important;box-shadow:0 10px 24px rgba(47,104,126,.07)!important;padding:22px 24px!important}
@@ -238,3 +233,12 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 .site-header .site-nav a:not(.nav-contact)::after{bottom:-7px!important;height:2px!important;width:calc(100% - 8px)!important;border-radius:2px!important;background:linear-gradient(90deg,transparent,#65a9c2,transparent)!important;box-shadow:none!important;opacity:0!important;transform:translate(-50%,3px) scaleX(.55)!important;transform-origin:center!important;animation:none!important}
 .site-header .site-nav a:not(.nav-contact):hover::after,.site-header .site-nav a:not(.nav-contact):focus-visible::after{opacity:1!important;transform:translate(-50%,0) scaleX(1)!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){.reveal-ready #main .process-steps article{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Remove the connector line that crossed the first two process headings. */
+#main .process-steps article::before{content:none!important;display:none!important}
+/* Keep the process intro on one line at desktop widths. */
+@media(min-width:761px){#main .process-heading p{max-width:none!important;white-space:nowrap!important}}
+@media(max-width:760px){#main .process-heading p{max-width:none!important;white-space:normal!important}}
+/* Center the hero request button and its label inside the pill. */
+#main>.hero#start .hero-actions .button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#main>.hero#start .hero-actions .button-dark{min-width:208px!important}
