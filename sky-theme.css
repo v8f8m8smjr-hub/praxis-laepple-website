@@ -201,3 +201,40 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){.site-header .site-nav a,.site-header .site-nav a::after{transition:none!important;animation:none!important}}
 
 .legal-page .legal-footer .footer-bottom>span{color:#365563!important}
+
+
+/* Refined blue palette for costs and insurance. */
+#main .offer-section .membership-note{background:linear-gradient(145deg,#f8fcfd 0%,#e6f4f8 100%)!important;border:1px solid rgba(88,157,184,.24)!important;border-radius:20px!important;box-shadow:0 12px 30px rgba(47,104,126,.08)!important;color:#193849!important;padding:24px 26px!important}
+#main .offer-section .membership-note .mini-label{display:block!important;margin-bottom:10px!important;color:#286b87!important;letter-spacing:.11em!important}
+#main .offer-section .membership-note p{margin:0!important;color:#254657!important;line-height:1.75!important}
+/* Remove the numbered cloud badges; animate the process cards as they enter view. */
+#main .process-steps{gap:20px!important;align-items:stretch!important}
+#main .process-steps article{position:relative!important;min-width:0!important;padding:26px 24px!important;border:1px solid rgba(88,157,184,.22)!important;border-top:1px solid rgba(88,157,184,.22)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(235,247,251,.9))!important;box-shadow:0 12px 30px rgba(47,104,126,.08)!important;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}
+#main .process-steps article>span{display:none!important}
+#main .process-steps article>span::before,#main .process-steps article>span::after{display:none!important;content:none!important}
+#main .process-steps article h3{margin:0 0 12px!important;font-size:20px!important;line-height:1.3!important}
+#main .process-steps article p{margin:0!important}
+#main .process-steps article:hover{transform:translateY(-4px)!important;border-color:rgba(70,144,172,.42)!important;box-shadow:0 18px 38px rgba(47,104,126,.13)!important}
+.reveal-ready #main .process-steps article{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease,border-color .28s ease!important;transition-delay:var(--reveal-delay,0ms)}
+.reveal-ready #main .process-steps article.is-visible{opacity:1;transform:translateY(0)}
+.reveal-ready #main .process-steps article.is-visible:hover{transform:translateY(-4px)!important}
+/* The expanded duration details use the full available section width. */
+#main .process-detail{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;grid-column:1/-1!important}
+#main .process-detail[open]>p{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:0 28px 26px!important;line-height:1.8!important}
+@media(max-width:760px){#main .process-steps{grid-template-columns:1fr!important}#main .process-steps article{padding:23px 21px!important}#main .process-detail[open]>p{padding:0 20px 22px!important}}
+/* Give the study-period entry its own clear, spacious timeline card. */
+#main .timeline-item-study{margin-block:8px!important;padding:17px 18px!important;border:1px solid rgba(88,157,184,.2)!important;border-radius:18px!important;background:linear-gradient(145deg,#f8fdff,#eaf6fa)!important;box-shadow:0 8px 20px rgba(47,104,126,.06)!important}
+#main .timeline-item-study .timeline-date{max-width:100%!important;white-space:normal!important;text-align:center!important;background:linear-gradient(145deg,#dff1f7,#c8e7f1)!important;color:#205d78!important}
+#main .timeline-item-study h3{margin-top:5px!important}
+#main .timeline-item-study p{margin-bottom:0!important}
+/* Sky-blue accent for the qualification list and headings. */
+#main .qualification-extras{gap:18px!important}
+#main .additional-qualifications,#main .languages{border:1px solid rgba(88,157,184,.2)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(234,246,250,.92))!important;box-shadow:0 10px 24px rgba(47,104,126,.07)!important;padding:22px 24px!important}
+#main .qualification-extras .mini-label{color:#286b87!important;letter-spacing:.11em!important}
+#main .additional-qualifications ul{margin:12px 0 0!important;padding-left:22px!important}
+#main .additional-qualifications li{padding:5px 0!important;color:#254657!important;line-height:1.6!important}
+#main .additional-qualifications li::marker{color:#4b99b9!important}
+/* Replace the floating cloud underlines with a quiet blue sweep. */
+.site-header .site-nav a:not(.nav-contact)::after{bottom:-7px!important;height:2px!important;width:calc(100% - 8px)!important;border-radius:2px!important;background:linear-gradient(90deg,transparent,#65a9c2,transparent)!important;box-shadow:none!important;opacity:0!important;transform:translate(-50%,3px) scaleX(.55)!important;transform-origin:center!important;animation:none!important}
+.site-header .site-nav a:not(.nav-contact):hover::after,.site-header .site-nav a:not(.nav-contact):focus-visible::after{opacity:1!important;transform:translate(-50%,0) scaleX(1)!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.reveal-ready #main .process-steps article{opacity:1!important;transform:none!important;transition:none!important}}
