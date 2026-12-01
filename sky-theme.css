@@ -120,3 +120,6 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 #main>#start .cloud-f{left:40%!important;top:7%!important;width:27vw!important;height:16vw!important}
 }
 @keyframes cloud-drift-mobile{from{transform:translate3d(-18px,4px,0)}to{transform:translate3d(20px,-5px,0)}}
+
+/* Remove remnants of the old warm decorative gradients on light sections. */
+#main>section:not(#start)::before,#main>section:not(#start)::after{content:none!important;display:none!important;background:none!important}
