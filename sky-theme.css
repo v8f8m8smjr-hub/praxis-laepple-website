@@ -242,3 +242,38 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 /* Center the hero request button and its label inside the pill. */
 #main>.hero#start .hero-actions .button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
 #main>.hero#start .hero-actions .button-dark{min-width:208px!important}
+
+/* Collapse process-step grids to vertical cards so headings never share a row with copy. */
+#main .process-steps article{display:block!important}
+#main .process-steps article h3{margin:0 0 12px!important}
+#main .process-steps article p{max-width:none!important}
+@media(max-width:760px){
+  /* Stack both hero actions with a clear gap at phone widths. */
+  #main>.hero#start .hero-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:min(100%,320px)!important;margin:28px auto 0!important}
+  #main>.hero#start .hero-actions .button{width:100%!important;min-width:0!important;max-width:100%!important;flex:none!important;box-sizing:border-box!important;white-space:normal!important}
+  /* Use the full phone width for treatment cards. */
+  #main .offer-cards{grid-template-columns:1fr!important}
+}
+/* Keep this long study date centered on one line in the same timeline pill. */
+#main .timeline-item-study .timeline-date{width:max-content!important;max-width:100%!important;min-width:0!important;margin-inline:auto!important;justify-self:center!important;white-space:nowrap!important;padding-inline:10px!important}
+/* Put qualifications, languages, and memberships into a compact responsive grid. */
+#main .qualification-extras{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:14px!important;margin-block:18px!important}
+#main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){min-width:0!important;margin:0!important;padding:18px 19px!important;border:1px solid rgba(88,157,184,.2)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(234,246,250,.94))!important;box-shadow:0 10px 24px rgba(47,104,126,.07)!important;color:#254657!important;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}
+#main .qualification-extras .mini-label{display:block!important;margin-bottom:9px!important;color:#286b87!important;font-size:11px!important;letter-spacing:.1em!important}
+#main .additional-qualifications ul,#main .memberships .membership-list{display:grid!important;gap:5px!important;margin:0!important;padding-left:17px!important}
+#main .additional-qualifications li,#main .memberships .membership-list li{padding:1px 0!important;font-size:13px!important;line-height:1.48!important;color:#254657!important}
+#main .additional-qualifications li::marker,#main .memberships .membership-list li::marker{color:#4b99b9!important}
+#main .languages p{margin:0!important;font-size:13px!important;line-height:1.55!important;color:#254657!important}
+#main .qualification-extras>:is(.additional-qualifications,.languages,.memberships):hover{transform:translateY(-3px)!important;border-color:rgba(70,144,172,.38)!important;box-shadow:0 16px 30px rgba(47,104,126,.12)!important}
+.reveal-ready #person .qualification-extras>:is(.additional-qualifications,.languages,.memberships){opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease,border-color .28s ease!important;transition-delay:var(--reveal-delay,0ms)}
+.reveal-ready #person .qualification-extras>:is(.additional-qualifications,.languages,.memberships).is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+  #main .qualification-extras{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){padding:16px!important;border-radius:18px!important}
+  #main .qualification-extras .memberships{grid-column:1/-1}
+}
+@media(max-width:390px){#main .qualification-extras{grid-template-columns:1fr!important}#main .qualification-extras .memberships{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){
+  .reveal-ready #person .qualification-extras>:is(.additional-qualifications,.languages,.memberships){opacity:1!important;transform:none!important;transition:none!important}
+  #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){transition:none!important}
+}
