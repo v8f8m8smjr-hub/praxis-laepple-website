@@ -123,3 +123,79 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 
 /* Remove remnants of the old warm decorative gradients on light sections. */
 #main>section:not(#start)::before,#main>section:not(#start)::after{content:none!important;display:none!important;background:none!important}
+
+
+/* Contact: calm light panel with deep ink for the headline and all details. */
+#main .contact-section{background:linear-gradient(180deg,#edf7fa 0%,#e3f2f7 100%)!important;color:#193849!important}
+#main>#kontakt .contact-layout>div:first-child :is(h2,h3,p,.eyebrow,.section-kicker span){color:#193849!important}
+#main>#kontakt .contact-layout>div:first-child h2 em{color:#2c7897!important}
+#main>#kontakt .contact-layout>div:first-child .eyebrow{color:#2a5f75!important}
+#main>#kontakt .contact-layout>div:first-child .section-kicker span{color:#2e657a!important}
+#main>#kontakt .contact-download-jump{color:#205d78!important}
+#main>#kontakt .contact-card{background:rgba(255,255,255,.96)!important;color:#193849!important}
+#main>#kontakt .contact-card :is(h1,h2,h3,p,li,dt,dd,summary,small,a,span){color:#193849!important}
+#main>#kontakt .contact-card a:not(.button){color:#286b87!important}
+/* The portrait gets a little more room on wide screens. */
+#main>#person .person-layout{grid-template-columns:1.04fr .96fr!important;gap:72px!important}
+#main>#person .person-visual{width:min(100%,480px)!important;max-width:480px!important}
+#main>#person .person-image{width:100%!important}
+/* Remove decorative arrows from the two hero calls to action. */
+#start .hero-actions .button span[aria-hidden="true"]{display:none!important}
+/* Numbered process steps become soft, dimensional cloud badges. */
+#main .process-steps{gap:28px!important}
+#main .process-steps article{border-top-color:rgba(76,143,169,.25)!important;padding-top:24px!important}
+#main .process-steps article>span{position:relative!important;isolation:isolate!important;width:72px!important;height:64px!important;display:grid!important;place-items:center!important;margin:0 0 16px!important;border:1px solid rgba(73,145,174,.32)!important;border-radius:52% 48% 47% 53% / 54% 46% 54% 46%!important;background:radial-gradient(ellipse at 31% 23%,#fff 0%,#e6f7fc 24%,#b4e0ed 56%,#75b8d0 100%)!important;box-shadow:inset 0 3px 6px rgba(255,255,255,.95),inset 0 -7px 12px rgba(45,116,143,.2),0 9px 18px rgba(45,105,130,.18)!important;color:#1b5872!important;font:700 17px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+#main .process-steps article>span::before,#main .process-steps article>span::after{content:""!important;position:absolute!important;z-index:-1!important;display:block!important;border:1px solid rgba(73,145,174,.24)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#fff 0%,#e5f6fb 40%,#a7d7e7 100%)!important;box-shadow:inset 0 2px 4px rgba(255,255,255,.9),0 3px 8px rgba(45,105,130,.12)!important}
+#main .process-steps article>span::before{width:29px!important;height:29px!important;left:2px!important;top:-8px!important}
+#main .process-steps article>span::after{width:24px!important;height:24px!important;right:2px!important;top:-5px!important}
+#main .process-steps article h3{margin:12px 0 10px!important;color:#193849!important}
+#main .process-steps article p{color:#254657!important;font-size:15px!important;line-height:1.75!important}
+/* Keep career dates and supporting text in the sky-blue palette. */
+#main .timeline{border-top-color:rgba(76,143,169,.28)!important}
+#main .timeline-item{border-bottom-color:rgba(76,143,169,.2)!important;padding-block:17px!important}
+#main .timeline-date{display:inline-flex!important;justify-content:center!important;align-items:center!important;min-height:34px!important;padding:6px 12px!important;border:1px solid rgba(88,157,184,.2)!important;border-radius:999px!important;background:linear-gradient(145deg,#f8fdff,#dff1f7)!important;box-shadow:inset 0 1px 3px rgba(255,255,255,.9),0 3px 8px rgba(47,104,126,.08)!important;color:#286b87!important;font-size:13px!important}
+#main .timeline-item h3{color:#193849!important;font-size:16px!important}
+#main .timeline-item p{color:#365968!important;font-size:14px!important;line-height:1.6!important}
+#main .timeline-mark{color:#4386a0!important}
+/* Give the family FAQs and duration disclosure comfortable inner spacing. */
+#main>#informationen .family-questions{display:grid!important;gap:14px!important}
+#main>#informationen .family-questions details.site-disclosure,#main .process-detail{padding:0!important;overflow:hidden!important}
+#main>#informationen .family-questions details.site-disclosure>summary,#main .process-detail>summary{display:flex!important;align-items:center!important;min-height:74px!important;padding:21px 26px!important;line-height:1.55!important;color:#193849!important}
+#main>#informationen .family-questions details.site-disclosure>p,#main .process-detail>p{margin:0!important;padding:0 26px 24px!important;color:#254657!important;font-size:15px!important;line-height:1.8!important}
+/* Airy interaction for the main navigation. */
+.site-header .site-nav a{position:relative!important;transition:color .25s ease,transform .25s ease,background-color .25s ease!important}
+.site-header .site-nav a:not(.nav-contact)::after{content:""!important;position:absolute!important;left:50%!important;bottom:-9px!important;width:28px!important;height:8px!important;border-radius:999px!important;background:radial-gradient(ellipse at 32% 28%,#fff 0%,#d9f0f7 40%,#88c6db 100%)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 3px 7px rgba(48,117,143,.18)!important;opacity:0!important;transform:translate(-50%,5px) scale(.55)!important;transition:opacity .24s ease,transform .24s ease!important;pointer-events:none!important}
+.site-header .site-nav a:not(.nav-contact):hover,.site-header .site-nav a:not(.nav-contact):focus-visible{color:#286b87!important;transform:translateY(-2px)!important}
+.site-header .site-nav a:not(.nav-contact):hover::after,.site-header .site-nav a:not(.nav-contact):focus-visible::after{opacity:1!important;transform:translate(-50%,0) scale(1)!important;animation:nav-cloud-float 2.8s ease-in-out infinite alternate!important}
+.site-header .site-nav .nav-contact{transition:transform .24s ease,box-shadow .24s ease,background .24s ease!important}
+.site-header .site-nav .nav-contact:hover,.site-header .site-nav .nav-contact:focus-visible{transform:translateY(-2px)!important;background:#235c76!important;box-shadow:0 8px 18px rgba(31,83,106,.22)!important}
+.site-header .site-nav a:focus-visible{outline:2px solid #65a9c2!important;outline-offset:4px!important}
+@keyframes nav-cloud-float{from{transform:translate(-50%,0) scale(1)}to{transform:translate(-50%,-3px) scale(1.08)}}
+/* Legal pages share the sky palette and capsule header. */
+body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7 100%)!important;color:#193849!important}
+.legal-page .legal-header{position:absolute!important;top:22px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(calc(100% - 48px),1060px)!important;min-height:70px!important;height:auto!important;padding:10px 20px!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:999px!important;background:rgba(247,252,254,.9)!important;box-shadow:0 12px 35px rgba(27,76,96,.14)!important;backdrop-filter:blur(16px)!important}
+.legal-page .legal-header .brand-copy,.legal-page .legal-header .brand-copy strong,.legal-page .legal-header .brand-copy small{color:#193849!important}
+.legal-page .legal-document{width:min(calc(100% - 48px),900px)!important;max-width:none!important;min-height:0!important;margin:132px auto 72px!important;padding:clamp(32px,6vw,68px)!important;border:1px solid rgba(88,157,184,.18)!important;border-radius:30px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 20px 55px rgba(47,104,126,.11)!important}
+.legal-page .legal-document :is(h1,h2,h3){color:#193849!important}
+.legal-page .legal-document .eyebrow{color:#2e657a!important}
+.legal-page .legal-document p,.legal-page .legal-document li{max-width:none!important;color:#254657!important;font-size:16px!important;line-height:1.8!important}
+.legal-page .legal-document section{padding:25px 0!important;border-top:1px solid rgba(76,143,169,.22)!important}
+.legal-page .legal-document a:not(.text-link){color:#286b87!important;text-decoration-thickness:1px!important}
+.legal-page .legal-document .legal-back a{display:inline-flex!important;align-items:center!important;min-height:46px!important;padding:11px 18px!important;border:1px solid rgba(88,157,184,.28)!important;border-radius:999px!important;background:#edf7fa!important;color:#205d78!important;text-decoration:none!important}
+.legal-page .legal-footer{background:#e5f2f6!important;color:#365563!important}
+.legal-page .legal-footer :is(span,a){color:#365563!important}
+@media(max-width:760px){
+#main>#person .person-layout{grid-template-columns:1fr!important;gap:34px!important}
+#main>#person .person-visual{width:min(100%,500px)!important;max-width:500px!important;margin-inline:auto!important}
+#main .process-steps{gap:26px!important}
+#main .process-steps article p{max-width:none!important}
+#main>#informationen .family-questions details.site-disclosure>summary,#main .process-detail>summary{min-height:72px!important;padding:20px!important}
+#main>#informationen .family-questions details.site-disclosure>p,#main .process-detail>p{padding:0 20px 21px!important}
+.site-header .site-nav a:not(.nav-contact)::after{display:none!important}
+.legal-page .legal-header{top:12px!important;width:calc(100% - 24px)!important;padding:9px 14px!important;border-radius:22px!important}
+.legal-page .legal-header .brand{min-width:0!important}
+.legal-page .legal-document{width:calc(100% - 28px)!important;margin:104px auto 48px!important;padding:27px 21px!important;border-radius:23px!important}
+.legal-page .legal-document h1{font-size:clamp(38px,11vw,56px)!important;margin-bottom:30px!important}
+.legal-page .legal-document p,.legal-page .legal-document li{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){.site-header .site-nav a,.site-header .site-nav a::after{transition:none!important;animation:none!important}}
