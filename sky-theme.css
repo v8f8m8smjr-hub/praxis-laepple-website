@@ -330,3 +330,14 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 .reveal-ready #person .qualification-extras>:is(.additional-qualifications,.languages,.memberships){transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1),box-shadow .35s ease,border-color .35s ease!important}
 @media(max-width:760px){#main .qualification-sky{height:82px!important;margin:-16px -16px 15px!important}#main .qualification-sky-cloud--near{width:128px!important;height:84px!important}#main .qualification-sky-cloud--far{width:112px!important;height:74px!important}}
 @media(prefers-reduced-motion:reduce){#main .qualification-sky-cloud{animation:none!important;left:24%!important;right:13%!important;transform:none!important}}
+
+
+/* Keep both clouds visible in each compact sky window while they drift gently. */
+#main .qualification-sky-cloud{z-index:1!important;filter:drop-shadow(0 6px 7px rgba(34,75,97,.14)) saturate(.82)!important}
+#main .qualification-sky::after{z-index:2!important}
+#main .qualification-sky-cloud--near{left:7%!important;right:auto!important;top:0!important;width:clamp(128px,42%,170px)!important;height:90px!important;animation:qualification-cloud-sway 12s ease-in-out -4s infinite alternate!important}
+#main .qualification-sky-cloud--far{left:auto!important;right:4%!important;top:-10px!important;width:clamp(106px,35%,140px)!important;height:82px!important;animation:qualification-cloud-sway-reverse 16s ease-in-out -7s infinite alternate!important}
+@keyframes qualification-cloud-sway{from{transform:translate3d(-12px,4px,0) scale(.96)}to{transform:translate3d(20px,-5px,0) scale(1.02)}}
+@keyframes qualification-cloud-sway-reverse{from{transform:translate3d(10px,-3px,0) scale(.96)}to{transform:translate3d(-17px,5px,0) scale(1.03)}}
+@media(max-width:760px){#main .qualification-sky-cloud--near{width:clamp(120px,46%,160px)!important;height:82px!important}#main .qualification-sky-cloud--far{width:clamp(100px,37%,130px)!important;height:74px!important}}
+@media(prefers-reduced-motion:reduce){#main .qualification-sky-cloud--near,#main .qualification-sky-cloud--far{animation:none!important;transform:none!important}}
