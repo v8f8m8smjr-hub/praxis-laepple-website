@@ -2216,3 +2216,19 @@ body{font-size:var(--site-size-body)!important}
   #main>#person .person-bio h2{font-size:clamp(20px,6vw,24px)!important;line-height:1.16!important}
 }
 #main .process-steps h3 .process-number{color:inherit!important}
+
+
+/* Feinanpassungen: Hero, Werdegang und dezente Krisenhilfe */
+.career-details .timeline-item h3 .career-org-note {
+  font-size: .88em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.crisis-note .mini-label { font-size: 12px !important; }
+.crisis-note h2 { font-size: clamp(22px, 2.8vw, 28px) !important; }
+.crisis-note h3 { font-size: 15px !important; }
+.crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
+#start .hero-actions { margin-top: 104px !important; }
+@media (max-width: 760px) {
+  #start .hero-actions { margin-top: 148px !important; }
+}
