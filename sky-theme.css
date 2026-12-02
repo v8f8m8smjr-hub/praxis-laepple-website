@@ -2284,3 +2284,15 @@ body{font-size:var(--site-size-body)!important}
   }
   #main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
 }
+
+/* Keep the compact third process heading on one line at phone sizes. */
+#main .process-steps .process-step--practice h3{font-size:16px!important;white-space:nowrap!important}
+@media(max-width:760px){
+  #main .process-steps .process-step--practice h3{font-size:clamp(14px,4vw,16px)!important}
+}
+
+/* Tighten the membership rows around the middle entries. */
+#main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{row-gap:6px!important}
+@media(max-width:760px){
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .qualification-cloud-shape--mobile{left:-2%!important;width:104%!important}
+}
