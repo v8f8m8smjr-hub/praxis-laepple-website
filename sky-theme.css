@@ -1816,9 +1816,9 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 @keyframes qualification-cloud-phone-drift{
   0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
-  24%{transform:translate3d(-1px,-4px,0) rotate(-.12deg) scale(1.003)}
-  50%{transform:translate3d(1px,-8px,0) rotate(.12deg) scale(1.008)}
-  76%{transform:translate3d(2px,-3px,0) rotate(0) scale(1.002)}
+  24%{transform:translate3d(-2px,-5px,0) rotate(-.16deg) scale(1.003)}
+  50%{transform:translate3d(2px,-12px,0) rotate(.16deg) scale(1.009)}
+  76%{transform:translate3d(3px,-4px,0) rotate(0) scale(1.002)}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-phone-reduced 14s ease-in-out 0s infinite!important}
@@ -1828,4 +1828,13 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @keyframes qualification-cloud-phone-reduced{
   0%,100%{transform:translate3d(0,0,0)}
   50%{transform:translate3d(0,-2px,0)}
+}
+
+
+/* Keep the membership cloud centered around its complete text on phones. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+    width:116%!important;height:84%!important;transform:translate(-50%,-50%)!important
+  }
 }
