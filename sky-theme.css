@@ -1925,3 +1925,12 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     animation:none!important;transition:none!important;opacity:1!important;stroke-dashoffset:0!important
   }
 }
+
+/* Anchor the membership cloud directly to its card at every phone width. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{position:relative!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    position:absolute!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:100%!important;max-width:100%!important;transform:none!important
+  }
+}
