@@ -814,3 +814,46 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   transform:scale(.92,1.05)!important;
   transform-origin:center center!important;
 }
+
+/* Softer sky extension through the family information section. */
+#main .family-section{
+  background:linear-gradient(180deg,rgba(224,241,247,.82) 0,rgba(234,246,250,.56) 175px,rgba(248,252,253,.18) 390px,transparent 560px)!important;
+  position:relative!important;
+}
+#main .person-section{
+  background:linear-gradient(180deg,#e7f4f8 0%,#f8fcfd 55%,#eaf6fa 100%)!important;
+}
+/* Calm cloud-blue canvas, with no scenic overlay: form and horizontal yaw carry the motion. */
+#main .qualification-extras .qualification-sky{
+  height:126px!important;
+  margin:-16px -16px 17px!important;
+  overflow:visible!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#main .qualification-extras .qualification-sky::before,
+#main .qualification-extras .qualification-sky::after{content:none!important;display:none!important}
+#main .qualification-extras .qualification-sky--webgl-active{
+  filter:drop-shadow(0 10px 10px rgba(67,105,127,.10)) drop-shadow(0 20px 20px rgba(67,105,127,.07))!important;
+}
+#main .qualification-extras .qualification-sky--webgl-active .qualification-cloud-webgl{overflow:visible!important}
+@media(max-width:760px){
+  #main .qualification-extras .qualification-sky{height:112px!important}
+}
+/* Repair the two overlapping speech balloons with independent round bodies and tails. */
+#main .conversation-bubble{transform-box:fill-box;transform-origin:center;overflow:visible}
+#main .conversation-bubble--second{animation-delay:-1.7s!important}
+/* Animated, clearer back-to-top control. */
+.site-footer .footer-top{
+  display:inline-flex!important;align-items:center!important;gap:10px!important;
+  padding:10px 15px!important;border:1px solid rgba(79,142,163,.22)!important;
+  border-radius:999px!important;color:#285d72!important;
+  background:rgba(255,255,255,.62)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(49,102,124,.10)!important;
+  text-decoration:none!important;transition:background .25s ease,box-shadow .25s ease,transform .25s ease!important;
+}
+.site-footer .footer-top svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;animation:footer-arrow-rise 1.8s ease-in-out infinite!important}
+.site-footer .footer-top:hover{transform:translateY(-2px)!important;background:#fff!important;box-shadow:0 10px 22px rgba(49,102,124,.15)!important}
+@keyframes footer-arrow-rise{0%,100%{transform:translateY(2px);opacity:.72}50%{transform:translateY(-3px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-footer .footer-top,.site-footer .footer-top svg{animation:none!important;transition:none!important}}
