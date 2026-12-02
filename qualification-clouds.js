@@ -42,7 +42,7 @@
     "}",
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
-    "  float horizontalFit=mix(0.94,0.86,step(4.0,u_seed));",
+    "  float horizontalFit=mix(1.03,0.96,step(4.0,u_seed));",
     "  q.x*=u_resolution.x/u_resolution.y*horizontalFit;",
     "  q.y*=0.84;",
     "  float angle=u_time*0.12+u_seed*0.7;",
