@@ -583,3 +583,16 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   transform:none!important;border-color:rgba(79,159,192,.18)!important;
   box-shadow:none!important;
 }
+
+
+/* Real-time volumetric cloud canvas: the cloud turns in 3D instead of tilting a flat picture. */
+#main .qualification-extras .qualification-sky--webgl-active{
+  background:none!important;background-image:none!important;
+  animation:none!important;transform:none!important;
+  filter:drop-shadow(0 13px 10px rgba(48,82,103,.13)) drop-shadow(0 28px 27px rgba(76,127,148,.11))!important;
+}
+#main .qualification-extras .qualification-cloud-webgl{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  pointer-events:none!important;filter:none!important;
+}
