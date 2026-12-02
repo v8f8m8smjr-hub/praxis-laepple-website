@@ -2239,3 +2239,27 @@ body{font-size:var(--site-size-body)!important}
 #main .crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
 
 #main #krisenhilfe .crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
+
+
+/* Move the hero copy into the calm gap between the cloud layers. */
+#main>#start .hero-copy{transform:translateY(28px)!important}
+@media(max-width:760px){#main>#start .hero-copy{transform:translateY(28px)!important}}
+
+/* Let the step numbers settle softly instead of wobbling. */
+@media(prefers-reduced-motion:no-preference){
+  #main .process-steps .process-step.is-visible h3 .process-number{
+    animation:process-number-drop-wobble .78s cubic-bezier(.2,.75,.3,1) var(--sequence-delay,0s) both!important
+  }
+}
+@keyframes process-number-drop-wobble{
+  0%{opacity:0;transform:translateY(-13px) rotate(0) scale(.98)}
+  64%{opacity:1;transform:translateY(1.5px) rotate(0) scale(1)}
+  84%{transform:translateY(-.5px) rotate(-1deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+
+/* Keep the compact third process heading on one line. */
+#main .process-step--practice h3{font-size:16px!important;white-space:nowrap!important}
+@media(max-width:760px){
+  #main .process-step--practice h3{font-size:clamp(14px,4vw,16px)!important}
+}
