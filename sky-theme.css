@@ -872,3 +872,85 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(max-width:760px){
   #main .qualification-extras .qualification-sky{height:112px!important}
 }
+
+
+/* A few softer cloud layers fill out the transition above the process section. */
+#main>.cloud-transition .transition-cloud--above-left{
+  left:27%!important;top:-14%!important;width:clamp(160px,24vw,300px)!important;height:clamp(95px,15vw,170px)!important;
+  background-image:url("/images/cloud-c.svg")!important;opacity:calc(.64 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-150px;--cloud-dy:-120px
+}
+#main>.cloud-transition .transition-cloud--above-right{
+  left:63%!important;top:34%!important;width:clamp(150px,21vw,265px)!important;height:clamp(90px,14vw,160px)!important;
+  background-image:url("/images/cloud-a.svg")!important;opacity:calc(.62 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:140px;--cloud-dy:-58px
+}
+#main>.cloud-transition .transition-cloud--middle{
+  left:47%!important;top:59%!important;width:clamp(125px,18vw,220px)!important;height:clamp(78px,12vw,138px)!important;
+  background-image:url("/images/cloud-b.svg")!important;opacity:calc(.5 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-75px;--cloud-dy:-22px
+}
+@media(max-width:760px){
+  #main>.cloud-transition .transition-cloud--above-left{left:10%!important;top:-16%!important;width:42vw!important;height:28vw!important}
+  #main>.cloud-transition .transition-cloud--above-right{left:54%!important;top:36%!important;width:43vw!important;height:29vw!important}
+  #main>.cloud-transition .transition-cloud--middle{left:33%!important;top:61%!important;width:36vw!important;height:24vw!important}
+}
+
+/* Match the legal return arrow to the animated back-to-top control. */
+.legal-page .legal-document .legal-back a .legal-back-arrow{
+  width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+  animation:legal-back-arrow-slide 1.8s ease-in-out infinite;
+}
+@keyframes legal-back-arrow-slide{
+  0%,100%{transform:translateX(1px);opacity:.72}
+  50%{transform:translateX(-3px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .legal-page .legal-document .legal-back a .legal-back-arrow{animation:none}
+}
+
+/* Simple floating cloud cards replace the earlier volumetric qualification clouds. */
+#main .qualification-extras.qualification-cloud-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;
+  gap:clamp(8px,1.8vw,22px)!important;margin:24px 0 0!important;padding:24px!important;
+  border:0!important;border-radius:28px!important;
+  background:linear-gradient(180deg,#8ebbd5 0%,#a8cde0 55%,#c9e2e8 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 12px 30px rgba(48,94,117,.08)!important;
+}
+#main .qualification-cloud-grid .qualification-cloud-card{
+  position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;
+  min-width:0!important;min-height:258px!important;padding:25px 20px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#344f5b!important;animation:qualification-cloud-float 6.4s ease-in-out infinite!important;
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation-delay:-2.1s!important}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation-delay:-4s!important}
+#main .qualification-cloud-shape{
+  position:absolute!important;z-index:-1!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;
+  filter:drop-shadow(0 10px 12px rgba(42,91,114,.13))!important;
+}
+#main .qualification-cloud-shape path{
+  fill:#fff!important;stroke:rgba(255,255,255,.78)!important;stroke-width:2!important;stroke-linejoin:round!important;
+}
+#main .qualification-cloud-content{position:relative!important;z-index:1!important;width:min(78%,330px)!important;text-align:center!important}
+#main .qualification-cloud-content .mini-label{
+  display:block!important;margin:0 0 10px!important;color:#285d72!important;font-size:10px!important;
+  font-weight:800!important;letter-spacing:.13em!important;line-height:1.35!important;
+}
+#main .qualification-cloud-content p,#main .qualification-cloud-content ul{
+  margin:0!important;color:#435963!important;font-size:13px!important;line-height:1.55!important;
+}
+#main .qualification-cloud-content ul{padding:0!important;list-style:none!important}
+#main .qualification-cloud-content li{margin:0 0 5px!important}
+#main .qualification-cloud-content li:last-child{margin-bottom:0!important}
+#main .qualification-cloud-card--memberships .qualification-cloud-content{width:min(80%,350px)!important}
+#main .qualification-cloud-card--memberships .qualification-cloud-content li{font-size:11.5px!important;line-height:1.35!important}
+@keyframes qualification-cloud-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:760px){
+  #main .qualification-extras.qualification-cloud-grid{grid-template-columns:1fr!important;gap:4px!important;padding:17px 10px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card{min-height:218px!important;padding:18px 14px!important}
+  #main .qualification-cloud-content{width:min(78%,360px)!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content{width:min(82%,390px)!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content li{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card{animation:none!important}
+}
