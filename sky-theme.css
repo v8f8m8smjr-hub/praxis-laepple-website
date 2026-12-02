@@ -1753,3 +1753,79 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .process-character .line-art{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
 }
+
+/* Soft geometric characters with quiet, natural gestures. */
+#main .process-character .shape-character{
+  transform-box:fill-box;transform-origin:center bottom;
+  animation:shape-character-bob 3.2s ease-in-out infinite
+}
+#main .process-character .shape-character--first{animation-delay:-.8s}
+#main .process-character .shape-character--second{animation-delay:-2.1s}
+#main .process-character .shape-arm,
+#main .process-character .shape-leg{transform-box:fill-box;transform-origin:top center}
+#main .process-character .shape-arm--wave{animation:shape-wave 3.4s ease-in-out infinite}
+#main .process-character .shape-character--first .shape-arm{animation:shape-chat-gesture 3.8s ease-in-out infinite}
+#main .process-character .shape-character--second .shape-arm{animation:shape-chat-gesture 3.8s ease-in-out -1.7s infinite}
+#main .process-character .shape-arm--practice{animation:shape-wave 3.2s ease-in-out infinite}
+#main .process-character .shape-leg--one{animation:shape-step 2.4s ease-in-out infinite}
+#main .process-character .shape-leg--two{animation:shape-step 2.4s ease-in-out -1.2s infinite}
+@keyframes shape-character-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes shape-wave{0%,100%{transform:rotate(0)}42%{transform:rotate(-9deg)}64%{transform:rotate(5deg)}}
+@keyframes shape-chat-gesture{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes shape-step{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){
+  #main .process-character .shape-character,
+  #main .process-character .shape-arm,
+  #main .process-character .shape-leg{animation:none!important}
+}
+
+/* Make the phone motion visible while keeping each cloud separate. */
+@media(max-width:760px){
+  #main .qualification-extras.qualification-cloud-grid{row-gap:14px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-phone-drift 7.2s ease-in-out 0s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:qualification-cloud-phone-drift 7.2s ease-in-out -2.4s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation:qualification-cloud-phone-drift 7.2s ease-in-out -4.8s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:clamp(345px,96vw,390px)!important;height:auto!important;padding:22px 10px!important;
+    display:grid!important;place-items:center!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    position:absolute!important;left:50%!important;top:50%!important;inset:auto!important;
+    width:116%!important;height:84%!important;aspect-ratio:auto!important;
+    transform:translate(-50%,-50%)!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    position:relative!important;width:min(78%,320px)!important;max-width:100%!important;
+    margin:0 auto!important;text-align:left!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .mini-label{
+    margin-bottom:9px!important;text-align:center!important;font-size:10px!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{
+    display:grid!important;gap:6px!important;width:100%!important;margin:0!important;padding:0!important;list-style:none!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    display:grid!important;grid-template-columns:9px minmax(0,1fr)!important;column-gap:5px!important;
+    align-items:start!important;margin:0!important;padding:0!important;
+    font-size:clamp(11px,3vw,11.8px)!important;line-height:1.32!important;
+    overflow-wrap:anywhere!important;word-break:normal!important;hyphens:auto!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li>span:last-child{
+    display:block!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+}
+@keyframes qualification-cloud-phone-drift{
+  0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  24%{transform:translate3d(-1px,-4px,0) rotate(-.12deg) scale(1.003)}
+  50%{transform:translate3d(1px,-8px,0) rotate(.12deg) scale(1.008)}
+  76%{transform:translate3d(2px,-3px,0) rotate(0) scale(1.002)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-phone-reduced 14s ease-in-out 0s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:qualification-cloud-phone-reduced 14s ease-in-out -4.6s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation:qualification-cloud-phone-reduced 14s ease-in-out -9.2s infinite!important}
+}
+@keyframes qualification-cloud-phone-reduced{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
