@@ -1298,3 +1298,41 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1),
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:none!important}
 }
+
+
+/* Ensure the qualification and language clouds visibly meet, with a soft rebound. */
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){
+  animation:qualification-cloud-touch-left 5.4s cubic-bezier(.42,0,.58,1) -1.6s infinite!important
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){
+  animation:qualification-cloud-touch-right 5.4s cubic-bezier(.42,0,.58,1) -1.6s infinite!important
+}
+@keyframes qualification-cloud-touch-left{
+  0%,12%,70%,100%{transform:translate3d(0,0,0) scale(1)}
+  26%{transform:translate3d(22px,-4px,0) rotate(.3deg)}
+  40%{transform:translate3d(42px,0,0) scale(.982)}
+  47%{transform:translate3d(39px,2px,0) scale(.99)}
+  58%{transform:translate3d(17px,-3px,0)}
+}
+@keyframes qualification-cloud-touch-right{
+  0%,12%,70%,100%{transform:translate3d(0,0,0) scale(1)}
+  26%{transform:translate3d(-22px,-4px,0) rotate(-.3deg)}
+  40%{transform:translate3d(-42px,0,0) scale(.982)}
+  47%{transform:translate3d(-39px,2px,0) scale(.99)}
+  58%{transform:translate3d(-17px,-3px,0)}
+}
+/* Airier, roomier thought clouds that keep longer questions comfortably inside. */
+#main>#informationen .family-questions{gap:26px!important}
+#main>#informationen .family-questions details.site-disclosure{min-height:188px!important}
+#main>#informationen .family-questions details.site-disclosure>summary{min-height:158px!important;padding:34px 58px 34px 43px!important}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{filter:drop-shadow(0 0 10px rgba(255,255,255,.92)) drop-shadow(0 12px 20px rgba(68,139,160,.10))!important}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud path{fill:#fff!important;stroke:#eaf6f9!important;stroke-width:3.4!important}
+@media(max-width:760px){
+  #main>#informationen .family-questions{gap:22px!important}
+  #main>#informationen .family-questions details.site-disclosure{min-height:164px!important}
+  #main>#informationen .family-questions details.site-disclosure>summary{min-height:138px!important;padding:29px 47px 29px 31px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1),
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:none!important}
+}
