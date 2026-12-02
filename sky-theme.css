@@ -808,3 +808,9 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   transform:scaleY(1.05)!important;
   transform-origin:center center!important;
 }
+
+/* Keep the rotating lobes inside the canvas with a soft margin on both sides. */
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  transform:scale(.92,1.05)!important;
+  transform-origin:center center!important;
+}
