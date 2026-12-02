@@ -391,3 +391,11 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 #main .timeline-item h3{margin-block:0 3px!important}
 #main .timeline-item p{margin-block:0!important;line-height:1.45!important}
+
+
+/* Preserve soft cloud shading while keeping the cloud tops bright white. */
+#main .qualification-extras .qualification-sky,
+#main>#start .sky-cloud,
+#main>.cloud-transition .transition-cloud{
+  filter:brightness(1.22) saturate(.5) contrast(1.1) drop-shadow(0 13px 15px rgba(54,91,110,.12))!important;
+}
