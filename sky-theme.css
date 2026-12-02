@@ -373,3 +373,21 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships)::before{content:none!important;display:none!important;background:none!important;filter:none!important;box-shadow:none!important}
 #main .qualification-extras>:is(.additional-qualifications,.languages,.memberships):hover{background:transparent!important;box-shadow:none!important;border:0!important}
 #main .qualification-extras .qualification-sky{z-index:-1!important;box-shadow:none!important;background-color:transparent!important}
+
+
+/* Brighter, softer cloud photographs, closer to the supplied reference. */
+#main .qualification-extras .qualification-sky,
+#main>#start .sky-cloud,
+#main>.cloud-transition .transition-cloud{
+  filter:brightness(1.42) saturate(.42) contrast(.92) drop-shadow(0 12px 16px rgba(54,91,110,.10))!important;
+}
+/* Compact career timeline: dates read as plain text, with tighter rows. */
+#main .timeline{gap:0!important}
+#main .timeline-item{margin:0!important;padding-block:8px!important}
+#main .timeline-date{
+  display:inline!important;min-height:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#286b87!important;font-size:13px!important;
+}
+#main .timeline-item h3{margin-block:0 3px!important}
+#main .timeline-item p{margin-block:0!important;line-height:1.45!important}
