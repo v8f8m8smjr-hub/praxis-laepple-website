@@ -1929,3 +1929,56 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     width:130%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important
   }
 }
+
+/* Comfortable membership cloud on phone screens, with a plump SVG silhouette. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    position:relative!important;box-sizing:border-box!important;min-height:390px!important;height:auto!important;
+    padding:24px 12px!important;display:grid!important;place-items:center!important;overflow:visible!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    position:absolute!important;left:-15%!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:130%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    position:relative!important;width:88%!important;max-width:100%!important;margin:0 auto!important;padding:8px 0!important;
+    text-align:left!important;box-sizing:border-box!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{
+    display:grid!important;gap:8px!important;width:100%!important;margin:0!important;padding:0!important;list-style:none!important;border:0!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    display:grid!important;grid-template-columns:10px minmax(0,1fr)!important;column-gap:5px!important;align-items:start!important;
+    width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0!important;
+    border-bottom:0!important;box-shadow:none!important;font-size:12px!important;line-height:1.38!important;
+    overflow-wrap:anywhere!important;word-break:normal!important;hyphens:auto!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li::before,
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li::after{content:none!important;display:none!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li>span:last-child{
+    display:block!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+}
+@media(max-width:360px){#main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:400px!important}}
+
+/* Keep the step numbers inline with their headings and reveal each on scroll. */
+#main .process-steps h3 .process-number{
+  display:inline-block!important;width:auto!important;height:auto!important;margin:0 .45em 0 0!important;
+  padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  color:#4e3b32!important;font-family:var(--serif)!important;font-size:1.18em!important;font-weight:400!important;
+  line-height:1!important;letter-spacing:-.035em!important;vertical-align:baseline!important
+}
+#main .process-step--contact{--sequence-delay:.05s}
+#main .process-step--conversation{--sequence-delay:.32s}
+#main .process-step--practice{--sequence-delay:.59s}
+@media(prefers-reduced-motion:no-preference){
+  #main .process-steps h3 .process-number{opacity:0;transform:translateY(4px)}
+  #main .process-steps .process-step.is-visible h3 .process-number{
+    animation:inline-number-enter .5s ease var(--sequence-delay,0s) both
+  }
+}
+@keyframes inline-number-enter{to{opacity:1;transform:translateY(0)}}
+
+/* Black lettering keeps the hero introduction clear over the clouds. */
+#start .hero-copy .eyebrow,
+#start .hero-copy .hero-intro{color:#111!important}
