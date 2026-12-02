@@ -2322,3 +2322,17 @@ body{font-size:var(--site-size-body)!important}
 /* Smooth white cloud lobes without clipping at the membership card edges. */
 #main .qualification-cloud-card--skills .qualification-cloud-shape,
 #main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
+
+
+/* Move the lowest hero cloud above the mobile contact button. */
+@media(max-width:760px){
+  #main>#start .sky-cloud-field .sky-cloud-e{top:70%!important}
+}
+
+/* Extend the duration card toward the viewport edge while retaining a safe gutter. */
+@media(min-width:761px){
+  #main .process-detail{width:calc(100% + min(64px, 4vw))!important;margin-right:calc(-1 * min(64px, 4vw))!important}
+}
+@media(max-width:760px){
+  #main .process-detail{width:calc(100% + 16px)!important;margin-right:-16px!important}
+}
