@@ -2309,3 +2309,16 @@ body{font-size:var(--site-size-body)!important}
 
 /* Smooth white lobes widen the membership silhouette at the two crowded rows. */
 #main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
+
+
+/* Keep the compact Probatorik note on the same line as the third process step. */
+#main .process-steps .process-note{font-size:.72em!important;font-weight:400!important;white-space:nowrap!important}
+
+/* Give the duration disclosure a little more width toward the right on desktop. */
+@media(min-width:761px){
+  #main .process-detail{width:calc(100% + 28px)!important;margin-right:-28px!important}
+}
+
+/* Smooth white cloud lobes without clipping at the membership card edges. */
+#main .qualification-cloud-card--skills .qualification-cloud-shape,
+#main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
