@@ -780,3 +780,11 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(max-width:520px){
   #main .qualification-extras{gap:8px!important}
 }
+
+
+/* Let the fuller cloud lobes breathe vertically without widening into neighboring clouds. */
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active{overflow:visible!important}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  transform:scaleY(1.10)!important;
+  transform-origin:center center!important;
+}
