@@ -1920,3 +1920,12 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .process-character.process-number span{opacity:1!important;transform:none!important;animation:none!important}
 }
+
+/* Keep the widened membership cloud centered within the card's padding box. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{position:relative!important;overflow:visible!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    position:absolute!important;left:-15%!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:130%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important
+  }
+}
