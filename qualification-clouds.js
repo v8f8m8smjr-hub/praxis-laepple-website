@@ -11,61 +11,64 @@
     "uniform vec2 u_resolution;",
     "uniform float u_time;",
     "uniform float u_seed;",
-    "float hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }",
-    "float noise2(vec2 p){",
-    "  vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);",
-    "  float a=hash21(i), b=hash21(i+vec2(1.0,0.0));",
-    "  float c=hash21(i+vec2(0.0,1.0)), d=hash21(i+vec2(1.0,1.0));",
-    "  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);",
+    "float hash31(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }",
+    "float noise3(vec3 p){",
+    "  vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);",
+    "  float n000=hash31(i), n100=hash31(i+vec3(1,0,0));",
+    "  float n010=hash31(i+vec3(0,1,0)), n110=hash31(i+vec3(1,1,0));",
+    "  float n001=hash31(i+vec3(0,0,1)), n101=hash31(i+vec3(1,0,1));",
+    "  float n011=hash31(i+vec3(0,1,1)), n111=hash31(i+vec3(1,1,1));",
+    "  return mix(mix(mix(n000,n100,f.x),mix(n010,n110,f.x),f.y),mix(mix(n001,n101,f.x),mix(n011,n111,f.x),f.y),f.z);",
     "}",
-    "float fbm(vec2 p){",
-    "  float v=0.0, a=0.58;",
-    "  for(int i=0;i<2;i++){ v+=a*noise2(p); p=p*2.03+vec2(3.1,-1.7); a*=0.48; }",
-    "  return v;",
+    "float fbm(vec3 p){",
+    "  float v=0.0, a=0.57;",
+    "  for(int i=0;i<3;i++){ v+=a*noise3(p); p=p*2.03+vec3(2.7,-1.9,3.3); a*=0.48; }",
+    "  return v/1.05;",
     "}",
     "float ellipsoid(vec3 p, vec3 c, vec3 r){ return 1.0-length((p-c)/r); }",
+    "float cloudShape(vec3 p){",
+    "  float d=ellipsoid(p,vec3(0.0,-0.23,0.0),vec3(0.98,0.43,0.58));",
+    "  d=max(d,ellipsoid(p,vec3(-0.67,-0.08,0.0),vec3(0.43,0.38,0.45)));",
+    "  d=max(d,ellipsoid(p,vec3(-0.43,0.16,-0.02),vec3(0.46,0.43,0.50)));",
+    "  d=max(d,ellipsoid(p,vec3(-0.08,0.29,0.02),vec3(0.48,0.47,0.50)));",
+    "  d=max(d,ellipsoid(p,vec3(0.34,0.18,-0.01),vec3(0.49,0.43,0.49)));",
+    "  d=max(d,ellipsoid(p,vec3(0.66,-0.03,0.01),vec3(0.40,0.37,0.44)));",
+    "  return d;",
+    "}",
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
     "  q.x*=u_resolution.x/u_resolution.y;",
-    "  float angle=sin(u_time*0.34+u_seed)*0.88;",
+    "  float angle=u_time*0.34+u_seed*0.7;",
     "  float ca=cos(angle), sa=sin(angle);",
-    "  vec4 sum=vec4(0.0);",
+    "  vec3 sun=normalize(vec3(-0.45,0.82,0.56));",
+    "  vec3 colorSum=vec3(0.0);",
     "  float trans=1.0;",
-    "  for(int i=0;i<24;i++){",
-    "    float z=1.42-(float(i)+0.5)*0.12;",
+    "  for(int i=0;i<32;i++){",
+    "    float z=1.52-(float(i)+0.5)*0.095;",
     "    vec3 p=vec3(ca*q.x+sa*z,q.y,-sa*q.x+ca*z);",
-    "    float body=ellipsoid(p,vec3(0.0,-0.23,0.0),vec3(0.96,0.58,0.73))*0.84;",
-    "    float puff=max(ellipsoid(p,vec3(-0.57,-0.02,0.03),vec3(0.48,0.43,0.48)),",
-    "      ellipsoid(p,vec3(-0.27,0.23,-0.07),vec3(0.48,0.50,0.46)));",
-    "    puff=max(puff,ellipsoid(p,vec3(0.12,0.34,0.05),vec3(0.48,0.48,0.49)));",
-    "    puff=max(puff,ellipsoid(p,vec3(0.53,0.12,-0.02),vec3(0.44,0.39,0.45)));",
-    "    puff=max(puff,ellipsoid(p,vec3(-0.82,-0.15,-0.02),vec3(0.31,0.29,0.34)));",
-    "    float shape=max(body,puff);",
-    "    vec2 tex=p.xy*6.6+vec2(p.z*2.1+u_seed,p.z*-1.4-u_time*0.022);",
-    "    float detail=fbm(tex);",
-    "    float density=smoothstep(-0.04,0.24,shape+(detail-0.5)*0.66);",
-    "    density*=smoothstep(-1.52,-1.16,z)*(1.0-smoothstep(1.16,1.5,z));",
-    "    float upper=clamp((p.y+0.58)*0.75,0.0,1.0);",
-    "    float depthLight=clamp(0.70-trans*0.18,0.42,0.78);",
-    "    float light=clamp(0.20+upper*0.63+depthLight*0.12,0.0,1.0);",
-    "    vec3 cloudColor=mix(vec3(0.48,0.61,0.70),vec3(1.0,0.998,0.99),light);",
-    "    float a=density*0.23;",
-    "    sum.rgb+=trans*a*cloudColor;",
+    "    float shape=cloudShape(p);",
+    "    float detail=fbm(p*5.7+vec3(u_seed,0.0,u_time*0.008));",
+    "    float density=smoothstep(-0.075,0.16,shape+(detail-0.5)*0.34);",
+    "    float height=clamp((p.y+0.43)*1.12,0.0,1.0);",
+    "    float light=clamp(0.30+height*0.62+max(dot(normalize(vec3(p.x,p.y+0.4,p.z)),sun),0.0)*0.12-(1.0-trans)*0.08,0.20,1.0);",
+    "    vec3 cloudColor=mix(vec3(0.50,0.63,0.73),vec3(1.0,0.998,0.99),light);",
+    "    float a=density*0.20;",
+    "    colorSum+=trans*a*cloudColor;",
     "    trans*=1.0-a;",
     "  }",
     "  float alpha=1.0-trans;",
-    "  gl_FragColor=vec4(sum.rgb/max(alpha,0.001),alpha);",
+    "  gl_FragColor=vec4(colorSum/max(alpha,0.001),alpha);",
     "}"
   ].join("\n");
 
-  function compile(gl, type, source) {
+  function compile(gl,type,source){
     const shader=gl.createShader(type);
     gl.shaderSource(shader,source);
     gl.compileShader(shader);
     if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){
       const message=gl.getShaderInfoLog(shader);
       gl.deleteShader(shader);
-      throw new Error(message||"Cloud shader compilation failed");
+      throw new Error(message||"Cloud volume shader compilation failed");
     }
     return shader;
   }
@@ -75,9 +78,8 @@
     canvas.className="qualification-cloud-webgl";
     canvas.setAttribute("aria-hidden","true");
     host.appendChild(canvas);
-    let gl;
     try{
-      gl=canvas.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
+      const gl=canvas.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
       if(!gl) throw new Error("WebGL is unavailable");
       const vertex=compile(gl,gl.VERTEX_SHADER,vertexSource);
       const fragment=compile(gl,gl.FRAGMENT_SHADER,fragmentSource);
@@ -98,11 +100,11 @@
       const seed=gl.getUniformLocation(program,"u_seed");
       gl.uniform1f(seed,[0.25,2.4,4.7][index%3]);
       host.classList.add("qualification-sky--webgl-active");
-      let frame=0,last=0;
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+      let frame=0,last=0,started=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.2)*0.66;
+        const scale=Math.min(window.devicePixelRatio||1,1.25)*(window.matchMedia("(max-width:760px)").matches?0.42:0.54);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
@@ -111,47 +113,51 @@
           gl.uniform2f(resolution,w,h);
         }
       };
-      const draw=(now=performance.now())=>{
+      const draw=(now)=>{
         resize();
         gl.clearColor(0,0,0,0);
         gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform1f(time,reduced.matches?0:now*0.001);
+        gl.uniform1f(time,reduced.matches?0:now);
         gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       };
+      const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
       const loop=(now)=>{
-        if(document.hidden){frame=0;return;}
-        if(now-last>42){draw(now);last=now;}
+        if(!visible||document.hidden||reduced.matches){frame=0;return;}
+        if(now-last>=50){draw((now-started)*0.001);last=now;}
         frame=requestAnimationFrame(loop);
       };
       const begin=()=>{
-        if(frame) cancelAnimationFrame(frame);
-        frame=0;
+        stop();
         if(reduced.matches){draw(0);return;}
-        frame=requestAnimationFrame(loop);
+        if(visible&&!document.hidden){started=performance.now();last=0;frame=requestAnimationFrame(loop);}
       };
-      const observer=new ResizeObserver(()=>draw());
+      const observer=new ResizeObserver(()=>draw((performance.now()-started)*0.001));
       observer.observe(host);
+      if("IntersectionObserver" in window){
+        const visibility=new IntersectionObserver(entries=>{
+          visible=entries[0].isIntersecting;
+          if(visible) begin(); else stop();
+        },{rootMargin:"180px"});
+        visibility.observe(host);
+      }
       reduced.addEventListener?.("change",begin);
-      document.addEventListener("visibilitychange",()=>{
-        if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;}
-        else begin();
-      });
+      document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else begin();});
       canvas.addEventListener("webglcontextlost",event=>{
         event.preventDefault();
         host.classList.remove("qualification-sky--webgl-active");
+        canvas.remove();
       });
       begin();
     }catch(error){
       canvas.remove();
       host.classList.remove("qualification-sky--webgl-active");
-      console.warn("Photorealistic cloud fallback active:",error);
+      console.warn("3D cloud fallback active:",error);
     }
   }
 
   function init(){
     document.querySelectorAll(".qualification-extras .qualification-sky").forEach((host,index)=>startCloud(host,index));
   }
-
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
