@@ -2123,3 +2123,52 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(max-width:360px){
   #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:490px!important}
 }
+
+
+/* Shared type scale: section titles, readable body copy and restrained labels. */
+:root{
+  --site-size-body:16px;
+  --site-size-label:13px;
+  --site-size-card-heading:20px;
+  --site-size-section-heading:clamp(34px,4.2vw,50px)
+}
+body{font-size:var(--site-size-body)!important}
+#main .section-kicker,#main .section-kicker span,
+.legal-page .legal-document>.eyebrow{
+  font-size:var(--site-size-label)!important
+}
+#main section h2{
+  font-size:var(--site-size-section-heading)!important;line-height:1.14!important
+}
+#main section h3{
+  font-size:var(--site-size-card-heading)!important;line-height:1.35!important
+}
+#main p:not(.eyebrow),#main li,
+.legal-page .legal-document p,.legal-page .legal-document li{
+  font-size:var(--site-size-body)!important;line-height:1.7!important
+}
+#main .offer-wait-note{font-size:14px!important}
+#main .mini-label{font-size:var(--site-size-label)!important}
+#main .button,.legal-page .button{font-size:14px!important}
+#main .qualification-cloud-content li{font-size:16px!important;line-height:1.42!important}
+#main .qualification-cloud-content .qualification-bullet,
+#main .membership-list li::marker,
+#main li::marker{color:#254657!important}
+#main .offer-section .membership-note .mini-label{color:#254657!important}
+
+/* Keep the joined welcome sentence flowing directly after the colon. */
+#main .welcome .welcome-intro-text{font-size:16px!important;line-height:1.75!important}
+#main .welcome .welcome-ethos{display:inline!important;font-size:inherit!important;font-weight:600!important}
+
+/* Let the larger membership copy breathe inside its taller, vector mobile cloud. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:520px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{width:88%!important;padding:14px 0!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    font-size:16px!important;line-height:1.42!important
+  }
+  #main>.hero#start .hero-actions{margin-top:60px!important}
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:540px!important}
+}
