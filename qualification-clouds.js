@@ -41,7 +41,7 @@
     "  vec2 q=v_uv*2.0-1.0;",
     "  float horizontalFit=mix(0.88,0.78,step(4.0,u_seed));",
     "  q.x*=u_resolution.x/u_resolution.y*horizontalFit;",
-    "  q.y*=0.74;",
+    "  q.y*=0.84;",
     "  float angle=u_time*0.12+u_seed*0.7;",
     "  float ca=cos(angle), sa=sin(angle);",
     "  vec3 sun=normalize(vec3(-0.48,0.82,0.48));",
