@@ -2000,3 +2000,77 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 /* Increase specificity over the hero's white eyebrow style. */
 #main > #start .hero-copy .eyebrow,
 #main > #start .hero-copy .hero-intro{color:#111!important}
+
+
+/* Mobile membership cloud stays inside its card while retaining generous reading space. */
+#main .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{display:none!important}
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    position:relative!important;box-sizing:border-box!important;min-height:440px!important;height:auto!important;
+    padding:24px 12px!important;display:grid!important;place-items:center!important;overflow:hidden!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{display:none!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{
+    display:block!important;position:absolute!important;z-index:-1!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:100%!important;height:100%!important;max-width:none!important;transform:none!important;inset:auto!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    position:relative!important;z-index:1!important;width:88%!important;max-width:100%!important;margin:0 auto!important;
+    padding:12px 0!important;box-sizing:border-box!important;text-align:left!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    font-size:13px!important;line-height:1.4!important
+  }
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:460px!important}
+}
+
+/* Match the step labels to their numbers and give the numbers a soft drop-and-wobble on scroll. */
+#main .process-steps article h3{
+  font-family:var(--serif)!important;font-weight:400!important
+}
+#main .process-steps h3 .process-number{
+  font-family:var(--serif)!important;transform-origin:50% 100%!important
+}
+@media(prefers-reduced-motion:no-preference){
+  #main .process-steps h3 .process-number{opacity:0;transform:translateY(-22px) rotate(0) scale(.94)}
+  #main .process-steps .process-step.is-visible h3 .process-number{
+    animation:process-number-drop-wobble .88s cubic-bezier(.22,.82,.28,1.12) var(--sequence-delay,0s) both!important
+  }
+}
+@keyframes process-number-drop-wobble{
+  0%{opacity:0;transform:translateY(-22px) rotate(0) scale(.94)}
+  56%{opacity:1;transform:translateY(3px) rotate(0) scale(1.04)}
+  68%{transform:translateY(-1px) rotate(-8deg) scale(1)}
+  79%{transform:translateY(0) rotate(6deg)}
+  89%{transform:translateY(0) rotate(-3deg)}
+  96%{transform:translateY(0) rotate(1.5deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-steps h3 .process-number{opacity:1!important;transform:none!important;animation:none!important}
+}
+
+/* Keep the legal header's contact button beside, not over, the practice descriptor. */
+.legal-page .legal-header{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:12px!important
+}
+.legal-page .legal-header .brand{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 84px)!important}
+.legal-page .legal-header .brand-copy{flex:1 1 auto!important;min-width:0!important}
+.legal-page .legal-header .brand-copy small{
+  display:block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.15!important
+}
+.legal-page .legal-header>.button-dark{
+  position:relative!important;z-index:5!important;flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important
+}
+@media(max-width:760px){
+  .legal-page .legal-header{width:calc(100% - 24px)!important;padding:9px 12px!important;gap:8px!important}
+  .legal-page .legal-header .brand{gap:8px!important;max-width:calc(100% - 76px)!important}
+  .legal-page .legal-header .brand-mark{flex:0 0 30px!important;width:30px!important;height:30px!important}
+  .legal-page .legal-header .brand-copy small{font-size:8.5px!important;letter-spacing:.02em!important;line-height:1.12!important}
+  .legal-page .legal-header>.button-dark{margin-left:0!important;padding:9px 12px!important}
+  .legal-page.privacy-page .legal-document>h1{
+    font-size:clamp(23px,7.6vw,34px)!important;letter-spacing:-.045em!important;white-space:nowrap!important
+  }
+}
