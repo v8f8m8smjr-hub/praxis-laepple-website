@@ -1426,3 +1426,27 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     width:min(100%,450px)!important;font-size:17px!important
   }
 }
+
+/* Smaller cloud puffs fill the gaps so the transition reads as a dense cloud bank. */
+#main>.cloud-transition :is(.transition-cloud--spray-one,.transition-cloud--spray-two,.transition-cloud--spray-three,.transition-cloud--spray-four,.transition-cloud--spray-five,.transition-cloud--spray-six,.transition-cloud--spray-seven,.transition-cloud--spray-eight){
+ opacity:calc(.74 * (1 - var(--scroll-progress,0)))!important;
+ filter:brightness(1.16) saturate(.42) contrast(1.05) drop-shadow(0 11px 14px rgba(54,91,110,.12))!important
+}
+#main>.cloud-transition .transition-cloud--spray-one{left:15%!important;top:15%!important;width:clamp(210px,27vw,350px)!important;height:clamp(130px,18vw,220px)!important;background-image:url("/images/cloud-c.svg")!important;--cloud-dx:-92px;--cloud-dy:-80px}
+#main>.cloud-transition .transition-cloud--spray-two{left:43%!important;top:20%!important;width:clamp(210px,29vw,370px)!important;height:clamp(130px,19vw,230px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:34px;--cloud-dy:-76px}
+#main>.cloud-transition .transition-cloud--spray-three{right:12%!important;top:8%!important;width:clamp(205px,27vw,345px)!important;height:clamp(125px,18vw,215px)!important;background-image:url("/images/cloud-b.svg")!important;--cloud-dx:132px;--cloud-dy:-84px}
+#main>.cloud-transition .transition-cloud--spray-four{left:20%!important;top:43%!important;width:clamp(220px,29vw,375px)!important;height:clamp(135px,19vw,235px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:-105px;--cloud-dy:22px}
+#main>.cloud-transition .transition-cloud--spray-five{left:58%!important;top:40%!important;width:clamp(220px,30vw,390px)!important;height:clamp(135px,20vw,245px)!important;background-image:url("/images/cloud-c.svg")!important;--cloud-dx:118px;--cloud-dy:-10px}
+#main>.cloud-transition .transition-cloud--spray-six{left:38%!important;top:67%!important;width:clamp(210px,28vw,360px)!important;height:clamp(130px,18vw,225px)!important;background-image:url("/images/cloud-b.svg")!important;--cloud-dx:8px;--cloud-dy:112px}
+#main>.cloud-transition .transition-cloud--spray-seven{left:62%!important;top:1%!important;width:clamp(190px,25vw,320px)!important;height:clamp(115px,16vw,200px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:155px;--cloud-dy:-110px}
+#main>.cloud-transition .transition-cloud--spray-eight{left:1%!important;top:39%!important;width:clamp(200px,27vw,350px)!important;height:clamp(125px,18vw,220px)!important;background-image:url("/images/cloud-c.svg")!important;--cloud-dx:-175px;--cloud-dy:26px}
+@media(max-width:760px){
+ #main>.cloud-transition .transition-cloud--spray-one{left:10%!important;top:10%!important;width:57vw!important;height:37vw!important}
+ #main>.cloud-transition .transition-cloud--spray-two{left:42%!important;top:23%!important;width:58vw!important;height:38vw!important}
+ #main>.cloud-transition .transition-cloud--spray-three{right:6%!important;top:3%!important;width:54vw!important;height:35vw!important}
+ #main>.cloud-transition .transition-cloud--spray-four{left:10%!important;top:40%!important;width:59vw!important;height:38vw!important}
+ #main>.cloud-transition .transition-cloud--spray-five{left:51%!important;top:39%!important;width:60vw!important;height:39vw!important}
+ #main>.cloud-transition .transition-cloud--spray-six{left:34%!important;top:66%!important;width:57vw!important;height:37vw!important}
+ #main>.cloud-transition .transition-cloud--spray-seven{left:54%!important;top:-2%!important;width:52vw!important;height:34vw!important}
+ #main>.cloud-transition .transition-cloud--spray-eight{left:-2%!important;top:36%!important;width:55vw!important;height:36vw!important}
+}
