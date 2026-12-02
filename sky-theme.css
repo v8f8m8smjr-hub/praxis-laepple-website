@@ -2215,3 +2215,4 @@ body{font-size:var(--site-size-body)!important}
   }
   #main>#person .person-bio h2{font-size:clamp(20px,6vw,24px)!important;line-height:1.16!important}
 }
+#main .process-steps h3 .process-number{color:inherit!important}
