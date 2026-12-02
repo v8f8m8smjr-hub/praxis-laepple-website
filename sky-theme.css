@@ -280,7 +280,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 
 
 /* Scroll-responsive cloud passage between treatment and the three-step path. */
-#main>.cloud-transition{position:relative!important;z-index:3!important;isolation:isolate!important;height:clamp(340px,36vw,460px)!important;margin:-118px 0 -120px!important;overflow:visible!important;pointer-events:none!important}
+#main>.cloud-transition{position:relative!important;z-index:3!important;isolation:isolate!important;height:clamp(390px,40vw,520px)!important;margin:-180px 0 -120px!important;overflow:visible!important;pointer-events:none!important}
 #main>.cloud-transition .transition-cloud{position:absolute!important;display:block!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;filter:drop-shadow(0 16px 18px rgba(31,83,106,.13))!important;will-change:transform,opacity!important;opacity:calc(.92 * (1 - var(--scroll-progress,0)))!important;transform:translate3d(calc(var(--cloud-dx,0px) * var(--scroll-progress,0)),calc(var(--cloud-dy,0px) * var(--scroll-progress,0)),0) scale(calc(1 - .16 * var(--scroll-progress,0)))!important}
 #main>.cloud-transition .transition-cloud--left{left:7%!important;top:9%!important;width:clamp(230px,36vw,450px)!important;height:clamp(130px,21vw,245px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:-190px;--cloud-dy:-48px}
 #main>.cloud-transition .transition-cloud--high{left:43%!important;top:-23%!important;width:clamp(160px,24vw,300px)!important;height:clamp(100px,16vw,180px)!important;background-image:url("/images/cloud-b.svg")!important;opacity:calc(.7 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:34px;--cloud-dy:-95px}
@@ -909,7 +909,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 
 /* Simple floating cloud cards replace the earlier volumetric qualification clouds. */
 #main .qualification-extras.qualification-cloud-grid{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;
+  display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,.92fr) minmax(0,1.16fr)!important;align-items:center!important;
   gap:clamp(8px,1.8vw,22px)!important;margin:24px 0 0!important;padding:24px!important;
   border:0!important;border-radius:28px!important;
   background:linear-gradient(180deg,#8ebbd5 0%,#a8cde0 55%,#c9e2e8 100%)!important;
