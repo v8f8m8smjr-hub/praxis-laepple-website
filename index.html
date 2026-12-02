@@ -205,7 +205,88 @@
       border-radius: 8px;
       box-shadow: inset 0 -2px 7px rgba(117,104,88,.04), 0 3px 12px rgba(95,80,62,.07);
     }
-  </style>
+  
+    /* Playful, calm character animation for the three treatment steps. */
+    #main .process-section { overflow: clip; }
+    #main .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(22px, 4vw, 56px);
+      align-items: start;
+      margin-top: 20px;
+    }
+    #main .process-steps article,
+    #main .process-steps article:not(:last-child) {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+      padding: 14px clamp(6px, 1.5vw, 20px) 18px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: translateY(0);
+    }
+    #main .process-steps article:not(:last-child)::before { content: none !important; }
+    #main .process-character {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 124px;
+      height: 112px;
+      margin: 0 auto 13px;
+      isolation: isolate;
+    }
+    #main .process-character::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 98px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(207,232,237,.68), rgba(207,232,237,0) 72%);
+      filter: blur(2px);
+    }
+    #main .process-character svg { display: block; width: 120px; height: 108px; overflow: visible; filter: drop-shadow(0 5px 5px rgba(58,91,105,.09)); }
+    #main .process-character .character-float { transform-box: fill-box; transform-origin: center; animation: process-character-bob 4.2s ease-in-out infinite; }
+    #main .process-character--contact .character-arm--wave { transform-box: fill-box; transform-origin: 85% 85%; animation: process-wave 1.55s ease-in-out infinite; }
+    #main .process-character--conversation .character-float--right { animation-delay: -.8s; }
+    #main .process-character--conversation .conversation-bubble { transform-box: fill-box; transform-origin: center; animation: process-bubble 3.6s ease-in-out infinite; }
+    #main .process-character--conversation .conversation-bubble--second { animation-delay: -1.7s; }
+    #main .process-character--practice .character-float--walker { animation-duration: 3.5s; }
+    #main .process-character--practice .walker-leg--one { transform-box: fill-box; transform-origin: 100% 0; animation: process-step-leg 1.8s ease-in-out infinite; }
+    #main .process-character--practice .walker-leg--two { transform-box: fill-box; transform-origin: 0 0; animation: process-step-leg 1.8s ease-in-out -0.9s infinite; }
+    #main .process-character--practice .practice-step-stone { animation: process-stone 3.6s ease-in-out infinite; }
+    #main .process-character--practice .practice-step-stone--two { animation-delay: -.7s; }
+    #main .process-character--practice .practice-step-stone--three { animation-delay: -1.4s; }
+    #main .process-character--practice .practice-spark { transform-box: fill-box; transform-origin: center; animation: process-spark 4s ease-in-out infinite; }
+    #main .process-steps h3 { margin: 2px 0 9px; font-size: clamp(17px, 1.35vw, 20px); }
+    #main .process-steps p { max-width: 34ch; margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+    @media (prefers-reduced-motion: no-preference) {
+      #main .process-steps article { opacity: .48; transform: translateY(20px); transition: opacity .65s ease, transform .7s cubic-bezier(.2,.7,.25,1); }
+      #main .process-steps article.is-visible { opacity: 1; transform: translateY(0); }
+      #main .process-steps article.is-current .process-character::before { opacity: 1; transform: scale(1.12); }
+      #main .process-steps article.is-complete .process-character::before { opacity: .6; }
+    }
+    @keyframes process-character-bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+    @keyframes process-wave { 0%,100% { transform: rotate(0); } 45% { transform: rotate(-18deg); } 70% { transform: rotate(8deg); } }
+    @keyframes process-bubble { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.045); } }
+    @keyframes process-step-leg { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(14deg); } }
+    @keyframes process-stone { 0%,100% { transform: translateY(0); opacity: .8; } 50% { transform: translateY(-3px); opacity: 1; } }
+    @keyframes process-spark { 0%,72%,100% { transform: rotate(0) scale(.86); opacity: .65; } 84% { transform: rotate(45deg) scale(1.15); opacity: 1; } }
+    @media (max-width: 760px) {
+      #main .process-steps { grid-template-columns: 1fr; gap: 12px; }
+      #main .process-steps article { padding: 10px 0 20px; }
+      #main .process-character { margin-bottom: 5px; }
+      #main .process-steps p { max-width: 42ch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #main .process-character *, #main .process-character::before { animation: none !important; transition: none !important; }
+      #main .process-steps article { opacity: 1 !important; transform: none !important; }
+    }
+</style>
   <link rel="stylesheet" href="sky-theme.css?v=20261203-sky39">
 </head>
 <body>
@@ -262,7 +343,68 @@
       <span class="transition-cloud transition-cloud--low"></span>
     </div>
 
-    <section class="section-shell section-pad process-section" id="ablauf"><div class="section-kicker"><span>Ablauf</span></div><div class="process-heading"><h2>Schritt für Schritt.</h2><p>Vom ersten Kontakt bis zur gemeinsamen Entscheidung über eine Behandlung.</p></div><div class="process-steps"><article><span>01</span><h3>Kontakt aufnehmen</h3><p>Rufen Sie zu den Telefonzeiten an oder schreiben Sie eine E-Mail. Wir vereinbaren einen Termin für das erste Gespräch.</p></article><article><span>02</span><h3>Erstgespräch</h3><p>In der psychotherapeutischen Sprechstunde besprechen wir das Anliegen und klären, welche Unterstützung sinnvoll ist.</p></article><article><span>03</span><h3>Probesitzungen (Probatorik)</h3><p>Wir lernen uns besser kennen, klären die Beschwerden genauer und besprechen mögliche Therapieziele. Gemeinsam entscheiden wir, ob eine Behandlung bei mir passt.</p></article></div>
+    <section class="section-shell section-pad process-section" id="ablauf"><div class="section-kicker"><span>Ablauf</span></div><div class="process-heading"><h2>Schritt für Schritt.</h2><p>Vom ersten Kontakt bis zur gemeinsamen Entscheidung über eine Behandlung.</p></div><div class="process-steps">
+        <article class="process-step process-step--contact">
+          <div class="process-character process-character--contact" aria-hidden="true">
+            <svg viewBox="0 0 120 108" role="presentation">
+              <g class="character-float">
+                <path class="character-arm character-arm--wave" d="M32 54 20 42 17 30" fill="none" stroke="#78aeb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M42 77 37 91M72 78 79 90" fill="none" stroke="#78aeb8" stroke-width="5" stroke-linecap="round"/>
+                <path class="character-body" d="M57 15c15-1 27 9 29 22 13 7 15 24 6 34-7 11-21 16-35 15-17 1-31-8-34-21-9-13-3-29 9-35 3-9 12-14 25-15Z" fill="#d9eff0" stroke="#78aeb8" stroke-width="2"/>
+                <circle cx="49" cy="48" r="3.1" fill="#435f69"/><circle cx="68" cy="47" r="3.1" fill="#435f69"/>
+                <path d="M51 58q8 8 16-1" fill="none" stroke="#597d84" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M78 14h21a8 8 0 0 1 8 8v7a8 8 0 0 1-8 8h-8l-7 6v-6a8 8 0 0 1-6-8v-7a8 8 0 0 1 8-8Z" fill="#fffdf9" stroke="#b8d5d9" stroke-width="1.5"/>
+                <circle cx="87" cy="26" r="1.7" fill="#78aeb8"/><circle cx="93" cy="26" r="1.7" fill="#78aeb8"/><circle cx="99" cy="26" r="1.7" fill="#78aeb8"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Kontakt aufnehmen</h3>
+          <p>Rufen Sie zu den Telefonzeiten an oder schreiben Sie eine E-Mail. Wir vereinbaren einen Termin für das erste Gespräch.</p>
+        </article>
+        <article class="process-step process-step--conversation">
+          <div class="process-character process-character--conversation" aria-hidden="true">
+            <svg viewBox="0 0 120 108" role="presentation">
+              <g class="character-float character-float--left">
+                <path class="character-body" d="M37 33c11-8 25-2 27 10 8 9 4 22-4 27-9 8-22 6-28-2-8-10-6-26 5-35Z" fill="#dce8f5" stroke="#91abc2" stroke-width="2"/>
+                <circle cx="43" cy="48" r="2.5" fill="#435f69"/><circle cx="55" cy="48" r="2.5" fill="#435f69"/>
+                <path d="M45 56q5 5 10 0" fill="none" stroke="#597d84" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g class="character-float character-float--right">
+                <path class="character-body" d="M76 37c10-7 23-1 25 10 7 8 3 19-4 25-8 7-20 5-26-2-7-9-5-25 5-33Z" fill="#f3e5d7" stroke="#c89d82" stroke-width="2"/>
+                <circle cx="81" cy="51" r="2.5" fill="#435f69"/><circle cx="92" cy="51" r="2.5" fill="#435f69"/>
+                <path d="M82 58q5 5 10 0" fill="none" stroke="#866857" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path class="conversation-bubble" d="M28 13h22a7 7 0 0 1 7 7v5a7 7 0 0 1-7 7h-7l-6 5v-5a7 7 0 0 1-9-7v-5a7 7 0 0 1 7-7Z" fill="#fffdf9" stroke="#b9c9d8" stroke-width="1.5"/>
+              <path class="conversation-bubble conversation-bubble--second" d="M72 10h20a7 7 0 0 1 7 7v5a7 7 0 0 1-7 7h-6l-6 5v-5a7 7 0 0 1-8-7v-5a7 7 0 0 1 7-7Z" fill="#fffdf9" stroke="#d7bda9" stroke-width="1.5"/>
+              <circle cx="37" cy="23" r="1.4" fill="#91abc2"/><circle cx="42" cy="23" r="1.4" fill="#91abc2"/><circle cx="47" cy="23" r="1.4" fill="#91abc2"/>
+              <path d="M80 20h8" stroke="#c89d82" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Erstgespräch</h3>
+          <p>In der psychotherapeutischen Sprechstunde besprechen wir das Anliegen und klären, welche Unterstützung sinnvoll ist.</p>
+        </article>
+        <article class="process-step process-step--practice">
+          <div class="process-character process-character--practice" aria-hidden="true">
+            <svg viewBox="0 0 120 108" role="presentation">
+              <path class="practice-path" d="M20 84c15-13 25 8 40-3s22-20 40-10" fill="none" stroke="#bed0d4" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
+              <circle class="practice-step-stone practice-step-stone--one" cx="25" cy="75" r="6" fill="#d9eff0"/>
+              <circle class="practice-step-stone practice-step-stone--two" cx="60" cy="76" r="6" fill="#dce8f5"/>
+              <circle class="practice-step-stone practice-step-stone--three" cx="96" cy="67" r="6" fill="#f3e5d7"/>
+              <g class="character-float character-float--walker">
+                <path class="character-arm" d="m43 52-13-5-5-10M73 53l12-9 3-9" fill="none" stroke="#82aeb6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="character-body" d="M59 18c13-1 23 8 23 19 8 10 5 23-4 30-10 8-25 7-33-2-8-9-7-23 1-31 1-9 5-14 13-16Z" fill="#e1edf0" stroke="#82aeb6" stroke-width="2"/>
+                <circle cx="54" cy="43" r="2.7" fill="#435f69"/><circle cx="68" cy="42" r="2.7" fill="#435f69"/>
+                <path d="M56 51q6 6 12 0" fill="none" stroke="#597d84" stroke-width="2" stroke-linecap="round"/>
+                <path class="walker-leg walker-leg--one" d="m51 64-7 13" fill="none" stroke="#82aeb6" stroke-width="4.5" stroke-linecap="round"/>
+                <path class="walker-leg walker-leg--two" d="m69 64 9 10" fill="none" stroke="#82aeb6" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <path class="practice-spark" d="m92 23 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#dfad97"/>
+            </svg>
+          </div>
+          <h3>Probesitzungen (Probatorik)</h3>
+          <p>Wir lernen uns besser kennen, klären die Beschwerden genauer und besprechen mögliche Therapieziele. Gemeinsam entscheiden wir, ob eine Behandlung bei mir passt.</p>
+        </article>
+      </div>
       <details class="site-disclosure process-detail">
         <summary>Wie lange dauern Sprechstunde und Probesitzungen?</summary>
         <p>Eine Einheit der psychotherapeutischen Sprechstunde dauert mindestens 25 Minuten. Für Kinder und Jugendliche sind bis zu 250 Minuten je Krankheitsfall möglich. Vor einer weiteren Behandlung sind in der Regel mindestens 50 Minuten Sprechstunde vorgesehen. Vor einer Kurz- oder Langzeittherapie finden bei Kindern und Jugendlichen zwei bis sechs Probesitzungen statt.</p>
