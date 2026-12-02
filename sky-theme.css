@@ -341,3 +341,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @keyframes qualification-cloud-sway-reverse{from{transform:translate3d(10px,-3px,0) scale(.96)}to{transform:translate3d(-17px,5px,0) scale(1.03)}}
 @media(max-width:760px){#main .qualification-sky-cloud--near{width:clamp(120px,46%,160px)!important;height:82px!important}#main .qualification-sky-cloud--far{width:clamp(100px,37%,130px)!important;height:74px!important}}
 @media(prefers-reduced-motion:reduce){#main .qualification-sky-cloud--near,#main .qualification-sky-cloud--far{animation:none!important;transform:none!important}}
+
+
+/* Keep long German labels and qualifications readable on narrow phones. */
+@media(max-width:520px){#main .qualification-extras{grid-template-columns:1fr!important;gap:12px!important}#main .qualification-extras .memberships{grid-column:auto!important}#main .qualification-extras>:is(.additional-qualifications,.languages,.memberships){min-width:0!important}}
