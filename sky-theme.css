@@ -1001,3 +1001,8 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main>.cloud-transition .transition-cloud--above-right{left:54%!important;top:37%!important;width:43vw!important;height:29vw!important}
   #main>.cloud-transition .transition-cloud--middle{left:32%!important;top:64%!important;width:36vw!important;height:24vw!important}
 }
+
+
+/* Keep the transition clear of the final treatment card and the free-spaces line. */
+#main>.cloud-transition{margin-top:0!important}
+@media(max-width:760px){#main>.cloud-transition{margin-top:0!important}}
