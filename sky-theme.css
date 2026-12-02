@@ -1450,3 +1450,101 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
  #main>.cloud-transition .transition-cloud--spray-seven{left:54%!important;top:-2%!important;width:52vw!important;height:34vw!important}
  #main>.cloud-transition .transition-cloud--spray-eight{left:-2%!important;top:36%!important;width:55vw!important;height:36vw!important}
 }
+
+
+/* Gentle, synchronized nudges: all three qualification clouds now meet lightly. */
+@media(min-width:761px){
+  #main .qualification-extras.qualification-cloud-grid{gap:clamp(2px,.4vw,6px)!important}
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){
+  animation:qualification-cloud-nudge-left 9.4s cubic-bezier(.42,0,.58,1) 0s infinite!important;
+  transform-origin:center center!important
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){
+  animation:qualification-cloud-nudge-middle 9.4s cubic-bezier(.42,0,.58,1) 0s infinite!important;
+  transform-origin:center center!important
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){
+  animation:qualification-cloud-nudge-right 9.4s cubic-bezier(.42,0,.58,1) 0s infinite!important;
+  transform-origin:center center!important
+}
+@keyframes qualification-cloud-nudge-left{
+  0%,16%,70%,100%{transform:translate3d(0,0,0) scale(1)}
+  30%{transform:translate3d(6px,-3px,0)}
+  42%{transform:translate3d(12px,0,0) scale(.997)}
+  48%{transform:translate3d(9px,1px,0) scale(.999)}
+  62%{transform:translate3d(2px,-2px,0)}
+}
+@keyframes qualification-cloud-nudge-middle{
+  0%,16%,70%,100%{transform:translate3d(0,0,0) scale(1)}
+  30%{transform:translate3d(-6px,-2px,0)}
+  42%{transform:translate3d(-12px,0,0) scale(1.002)}
+  48%{transform:translate3d(-8px,1px,0)}
+  55%{transform:translate3d(6px,-2px,0)}
+  66%{transform:translate3d(12px,0,0) scale(.997)}
+  72%{transform:translate3d(8px,1px,0) scale(.999)}
+  84%{transform:translate3d(1px,-2px,0)}
+}
+@keyframes qualification-cloud-nudge-right{
+  0%,25%,84%,100%{transform:translate3d(0,0,0) scale(1)}
+  45%{transform:translate3d(-6px,-2px,0)}
+  58%{transform:translate3d(-12px,0,0) scale(.997)}
+  64%{transform:translate3d(-8px,1px,0) scale(.999)}
+  76%{transform:translate3d(-2px,-2px,0)}
+}
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-breathe 8.8s ease-in-out 0s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:qualification-cloud-breathe 8.8s ease-in-out -2.6s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation:qualification-cloud-breathe 8.8s ease-in-out -5.2s infinite!important}
+}
+@keyframes qualification-cloud-breathe{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(0,-3px,0) scale(1.004)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card{animation:none!important;transform:none!important}
+}
+
+/* Lighter, smaller thought bubbles with centered, fine typography. */
+#main>#informationen .family-questions{gap:21px!important}
+#main>#informationen .family-questions details.site-disclosure{
+  min-height:158px!important;padding:7px 4px 13px!important;
+  animation-duration:8.6s!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  min-height:136px!important;padding:21px 42px!important;justify-content:center!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+  inset:-3% -1%!important;width:102%!important;height:106%!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+  width:min(100%,520px)!important;margin:0 auto!important;text-align:center!important;
+  font-size:clamp(15px,1.35vw,16.5px)!important;font-weight:500!important;
+  line-height:1.5!important;letter-spacing:0!important
+}
+#main>#informationen .family-questions details.site-disclosure::after{
+  left:18%!important;bottom:-2px!important;width:29px!important;height:31px!important
+}
+#main>#informationen .family-questions details.site-disclosure:nth-child(2)::after{left:45%!important}
+#main>#informationen .family-questions details.site-disclosure:nth-child(3)::after{left:69%!important}
+@keyframes family-thought-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  38%{transform:translate3d(0,-2px,0) rotate(-.12deg)}
+  70%{transform:translate3d(0,-4px,0) rotate(.12deg)}
+}
+@media(max-width:760px){
+  #main>#informationen .family-questions{gap:17px!important}
+  #main>#informationen .family-questions details.site-disclosure{min-height:140px!important;padding:6px 0 11px!important}
+  #main>#informationen .family-questions details.site-disclosure>summary{
+    min-height:119px!important;padding:18px 26px!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+    inset:-2% 0!important;width:100%!important;height:104%!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+    width:min(100%,440px)!important;font-size:15px!important;line-height:1.48!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #main>#informationen .family-questions details.site-disclosure{animation:none!important}
+}
