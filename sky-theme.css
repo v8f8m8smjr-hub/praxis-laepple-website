@@ -1073,3 +1073,107 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     font-size:11px!important;line-height:1.3!important
   }
 }
+
+
+/* More movement in the three qualification clouds, with a soft shared bump. */
+#main .qualification-cloud-grid .qualification-cloud-card{
+  animation-duration:8.2s!important;
+  animation-timing-function:cubic-bezier(.42,0,.58,1)!important;
+  transform-origin:center center!important;
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){
+  animation-name:qualification-cloud-bump-left!important;
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){
+  animation-name:qualification-cloud-bump-middle!important;
+}
+#main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){
+  animation-name:qualification-cloud-bump-right!important;
+}
+@keyframes qualification-cloud-bump-left{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  22%{transform:translate3d(10px,-7px,0) rotate(.25deg)}
+  37%{transform:translate3d(19px,-3px,0) rotate(.65deg)}
+  43%{transform:translate3d(22px,0,0) scale(.985)}
+  49%{transform:translate3d(17px,2px,0) scale(.992)}
+  67%{transform:translate3d(5px,-5px,0)}
+}
+@keyframes qualification-cloud-bump-middle{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  20%{transform:translate3d(-4px,-5px,0)}
+  36%{transform:translate3d(-9px,-2px,0) rotate(-.35deg)}
+  43%{transform:translate3d(-12px,1px,0) scale(1.012)}
+  50%{transform:translate3d(-7px,2px,0) scale(1.006)}
+  68%{transform:translate3d(2px,-4px,0)}
+}
+@keyframes qualification-cloud-bump-right{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  23%{transform:translate3d(-9px,-6px,0) rotate(-.2deg)}
+  38%{transform:translate3d(-18px,-3px,0) rotate(-.55deg)}
+  44%{transform:translate3d(-22px,0,0) scale(.986)}
+  50%{transform:translate3d(-16px,2px,0) scale(.992)}
+  67%{transform:translate3d(-4px,-5px,0)}
+}
+
+/* The three questions become floating thought-clouds. */
+#main>#informationen .family-questions{gap:20px!important}
+#main>#informationen .family-questions details.site-disclosure{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-height:112px!important;padding:5px 8px 15px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  animation:family-thought-float 7.6s ease-in-out infinite!important;
+}
+#main>#informationen .family-questions details.site-disclosure:nth-child(2){animation-delay:-2.4s!important}
+#main>#informationen .family-questions details.site-disclosure:nth-child(3){animation-delay:-4.8s!important}
+#main>#informationen .family-questions details.site-disclosure::before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0 3px 12px!important;
+  display:block!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Cpath%20d%3D%22M54%20177%20C29%20177%2012%20159%2012%20136%20C12%20114%2028%2096%2051%2091%20C54%2056%2082%2031%20116%2031%20C143%2031%20165%2047%20175%2072%20C187%2045%20211%2030%20239%2032%20C266%2034%20286%2050%20294%2075%20C311%2057%20337%2056%20355%2071%20C367%2081%20375%2094%20375%20110%20C388%20114%20392%20129%20388%20146%20C384%20163%20370%20174%20353%20175%20C352%20196%20336%20210%20315%20210%20C309%20229%20291%20240%20271%20237%20C254%20235%20243%20224%20239%20207%20C233%20228%20215%20240%20194%20235%20C174%20231%20162%20215%20155%20198%20C145%20214%20125%20220%20108%20213%20C91%20206%2081%20191%2080%20174%20C72%20176%2063%20177%2054%20177%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cfe7ef%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 9px 13px rgba(49,105,126,.13))!important;pointer-events:none!important;
+  transition:filter .35s ease!important;
+}
+#main>#informationen .family-questions details.site-disclosure::after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  left:17%!important;bottom:-2px!important;width:29px!important;height:32px!important;
+  background:
+    radial-gradient(circle at 72% 9px,#fff 0 6px,#cfe7ef 6.8px 7.8px,transparent 8.5px),
+    radial-gradient(circle at 32% 23px,#fff 0 3px,#cfe7ef 3.7px 4.7px,transparent 5.4px)!important;
+  filter:drop-shadow(0 4px 4px rgba(49,105,126,.08))!important;
+  pointer-events:none!important;
+}
+#main>#informationen .family-questions details.site-disclosure:nth-child(2)::after{left:43%!important}
+#main>#informationen .family-questions details.site-disclosure:nth-child(3)::after{left:68%!important}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  position:relative!important;min-height:98px!important;padding:25px 48px 25px 32px!important;
+  background:transparent!important;border:0!important;line-height:1.55!important;
+}
+#main>#informationen .family-questions details.site-disclosure>p{
+  position:relative!important;margin:0!important;padding:0 32px 22px!important;
+  background:transparent!important;line-height:1.75!important;
+}
+@keyframes family-thought-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  35%{transform:translate3d(0,-5px,0) rotate(-.25deg)}
+  68%{transform:translate3d(0,-9px,0) rotate(.2deg)}
+}
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card{
+    animation-name:qualification-cloud-gentle-mobile!important;animation-duration:8.8s!important
+  }
+  #main>#informationen .family-questions{gap:17px!important}
+  #main>#informationen .family-questions details.site-disclosure{min-height:104px!important}
+  #main>#informationen .family-questions details.site-disclosure>summary{
+    min-height:90px!important;padding:22px 43px 22px 25px!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>p{padding:0 25px 20px!important}
+}
+@keyframes qualification-cloud-gentle-mobile{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  27%{transform:translate3d(5px,-5px,0) rotate(.25deg)}
+  52%{transform:translate3d(-4px,-8px,0) scale(1.006)}
+  76%{transform:translate3d(2px,-3px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card,
+  #main>#informationen .family-questions details.site-disclosure{animation:none!important}
+  #main>#informationen .family-questions details.site-disclosure::before{transition:none!important}
+}
