@@ -1838,35 +1838,48 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 
 
-/* Quiet, non-character illustrations for the three treatment steps. */
+
+/* Three gentle stages of a flower growing with the treatment process. */
 #main .process-character:before{display:none!important}
-#main .process-character .process-illustration-svg{
+#main .process-character .flower-stage{
   width:144px!important;height:124px!important;overflow:visible!important;
-  filter:drop-shadow(0 4px 5px rgba(58,91,105,.07))!important
+  filter:drop-shadow(0 4px 5px rgba(58,91,105,.06))!important
 }
-#main .process-character .step-art{
-  stroke-dasharray:260;stroke-dashoffset:260;
-  transition:stroke-dashoffset 1.15s cubic-bezier(.35,.05,.2,1)
+#main .process-character .flower-stroke{
+  stroke-dasharray:180;stroke-dashoffset:180;
+  transition:stroke-dashoffset 1.05s cubic-bezier(.35,.05,.2,1)
 }
-#main .process-step.is-visible .step-art{stroke-dashoffset:0}
-#main .process-character .step-art-accent{stroke:#b88770}
-#main .process-character .step-art--bubble-two,
-#main .process-character .step-art--check{stroke-dasharray:120;stroke-dashoffset:120}
-#main .process-step.is-visible .step-art--bubble-two,
-#main .process-step.is-visible .step-art--check{stroke-dashoffset:0;transition-delay:.22s}
-#main .process-character .step-art--route{stroke-dasharray:180;stroke-dashoffset:180}
-#main .process-step.is-visible .step-art--route{stroke-dashoffset:0}
-#main .process-character .milestone{opacity:.35;transform-box:fill-box;transform-origin:center;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-#main .process-step.is-visible .milestone{opacity:1;transform:scale(1)}
-#main .process-character .milestone--two{transition-delay:.18s}
-#main .process-character .milestone--three{transition-delay:.38s}
-#main .process-character .milestone--goal{transition-delay:.58s}
-#main .process-character .step-art--bubble-one{transform-box:fill-box;transform-origin:center;animation:conversation-bubble-float 5.2s ease-in-out infinite}
-#main .process-character .step-art--bubble-two{transform-box:fill-box;transform-origin:center;animation:conversation-bubble-float 5.2s ease-in-out -2.6s infinite}
-@keyframes conversation-bubble-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#main .process-step.is-visible .flower-stroke{stroke-dashoffset:0}
+#main .process-character .flower-ground{stroke-dasharray:90;stroke-dashoffset:90}
+#main .process-character .flower-leaf{
+  transform-box:fill-box;transform-origin:bottom center;opacity:.38;
+  transform:scale(.72);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)
+}
+#main .process-step.is-visible .flower-leaf{opacity:1;transform:scale(1);transition-delay:.42s}
+#main .process-character .flower-leaf--right{transition-delay:.58s}
+#main .process-character .flower-seed{transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s ease}
+#main .process-step.is-visible .flower-seed{transform:scale(.72);opacity:.65}
+#main .process-character .flower-bud{
+  transform-box:fill-box;transform-origin:center bottom;opacity:.45;
+  transform:scale(.78);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)
+}
+#main .process-step.is-visible .flower-bud{opacity:1;transform:scale(1);transition-delay:.55s}
+#main .process-character .flower-head{
+  transform-box:fill-box;transform-origin:center;opacity:.3;
+  transform:scale(.56) rotate(-16deg);transition:opacity .75s ease,transform .9s cubic-bezier(.2,.8,.2,1)
+}
+#main .process-step.is-visible .flower-head{
+  opacity:1;transform:scale(1) rotate(0);transition-delay:.65s;
+  animation:flower-head-bloom 6.8s ease-in-out 1.5s infinite
+}
+@keyframes flower-head-bloom{
+  0%,100%{transform:scale(1) rotate(0)}
+  50%{transform:scale(1.035) rotate(1.5deg)}
+}
 @media(prefers-reduced-motion:reduce){
-  #main .process-character .step-art,#main .process-character .milestone,
-  #main .process-character .step-art--bubble-one,#main .process-character .step-art--bubble-two{
-    animation:none!important;transition:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important
+  #main .process-character .flower-stroke{stroke-dashoffset:0!important;transition:none!important}
+  #main .process-character .flower-leaf,#main .process-character .flower-bud,
+  #main .process-character .flower-head,#main .process-character .flower-seed{
+    opacity:1!important;transform:none!important;animation:none!important;transition:none!important
   }
 }
