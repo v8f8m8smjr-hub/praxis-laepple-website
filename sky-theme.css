@@ -1336,3 +1336,9 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1),
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:none!important}
 }
+
+/* Reduced-motion users still see the two clouds meeting; only the movement is removed. */
+@media(prefers-reduced-motion:reduce){
+ #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){transform:translate3d(35px,0,0)!important}
+ #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){transform:translate3d(-35px,0,0)!important}
+}
