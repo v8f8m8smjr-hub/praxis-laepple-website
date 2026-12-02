@@ -399,3 +399,24 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 #main>.cloud-transition .transition-cloud{
   filter:brightness(1.22) saturate(.5) contrast(1.1) drop-shadow(0 13px 15px rgba(54,91,110,.12))!important;
 }
+
+
+/* Photographic, separately shaped clouds with dimensional light and shadow. */
+#main .qualification-extras .qualification-sky{
+  background-image:url("/images/clouds-photoreal.svg")!important;
+  background-repeat:no-repeat!important;
+  background-size:300% 100%!important;
+  filter:drop-shadow(0 18px 19px rgba(45,82,104,.16))!important;
+  backface-visibility:visible!important;
+  transform-style:preserve-3d!important;
+}
+#main .qualification-extras .qualification-sky--skills{background-position:0% 50%!important}
+#main .qualification-extras .qualification-sky--languages{background-position:50% 50%!important}
+#main .qualification-extras .qualification-sky--memberships{background-position:100% 50%!important}
+@keyframes qualification-cloud-turn{
+  0%{transform:perspective(900px) translate3d(-2px,4px,0) rotateY(-4deg) rotateZ(-1.4deg) scale(.99)}
+  50%{transform:perspective(900px) translate3d(2px,-3px,0) rotateY(1deg) rotateZ(.4deg) scale(1.012)}
+  100%{transform:perspective(900px) translate3d(-1px,3px,0) rotateY(4deg) rotateZ(1.4deg) scale(1.005)}
+}
+/* Align the study-period label with the other timeline dates. */
+#main .timeline-date{text-align:left!important;justify-content:flex-start!important;justify-self:start!important}
