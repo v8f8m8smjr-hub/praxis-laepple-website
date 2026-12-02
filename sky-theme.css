@@ -1177,3 +1177,19 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main>#informationen .family-questions details.site-disclosure{animation:none!important}
   #main>#informationen .family-questions details.site-disclosure::before{transition:none!important}
 }
+
+
+/* Stretch each thought-cloud behind its full question text. */
+#main>#informationen .family-questions details.site-disclosure{
+  display:block!important;width:100%!important;box-sizing:border-box!important
+}
+#main>#informationen .family-questions details.site-disclosure::before{
+  top:0!important;right:3px!important;bottom:12px!important;left:3px!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Cpath%20d%3D%22M54%20177%20C29%20177%2012%20159%2012%20136%20C12%20114%2028%2096%2051%2091%20C54%2056%2082%2031%20116%2031%20C143%2031%20165%2047%20175%2072%20C187%2045%20211%2030%20239%2032%20C266%2034%20286%2050%20294%2075%20C311%2057%20337%2056%20355%2071%20C367%2081%20375%2094%20375%20110%20C388%20114%20392%20129%20388%20146%20C384%20163%20370%20174%20353%20175%20C352%20196%20336%20210%20315%20210%20C309%20229%20291%20240%20271%20237%20C254%20235%20243%20224%20239%20207%20C233%20228%20215%20240%20194%20235%20C174%20231%20162%20215%20155%20198%20C145%20214%20125%20220%20108%20213%20C91%20206%2081%20191%2080%20174%20C72%20176%2063%20177%2054%20177%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cfe7ef%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")!important;background-position:center center!important;
+  background-size:100% 100%!important;background-repeat:no-repeat!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  display:flex!important;width:100%!important;box-sizing:border-box!important;
+  white-space:normal!important
+}
