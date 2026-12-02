@@ -38,17 +38,17 @@
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
     "  q.x*=u_resolution.x/u_resolution.y;",
-    "  float angle=u_time*0.30+u_seed*0.7;",
+    "  float angle=u_time*0.12+u_seed*0.7;",
     "  float ca=cos(angle), sa=sin(angle);",
     "  vec3 sun=normalize(vec3(-0.48,0.82,0.48));",
     "  float travel=0.0;",
     "  float hit=0.0;",
     "  vec3 hitP=vec3(0.0);",
-    "  for(int i=0;i<32;i++){",
+    "  for(int i=0;i<24;i++){",
     "    float z=1.55-travel;",
     "    vec3 p=vec3(ca*q.x+sa*z,q.y,-sa*q.x+ca*z);",
     "    float d=cloudSdf(p);",
-    "    if(d<0.012){ hit=1.0; hitP=p; break; }",
+    "    if(d<0.018){ hit=1.0; hitP=p; break; }",
     "    travel+=clamp(d*0.78,0.025,0.20);",
     "    if(travel>3.20) break;",
     "  }",
@@ -64,16 +64,17 @@
     "    float sd=cloudSdf(hitP+sun*(0.12*float(j)));",
     "    shadow+=1.0-smoothstep(-0.025,0.14,sd);",
     "  }",
-    "  shadow=clamp(shadow*0.13,0.0,0.34);",
-    "  float detail=noise3(hitP*17.0+vec3(u_seed,0.0,0.0));",
-    "  float micro=noise3(hitP*39.0+vec3(0.0,u_seed,0.0));",
+    "  shadow=clamp(shadow*0.16,0.0,0.45);",
+    "  float detail=noise3(hitP*9.0+vec3(u_seed,0.0,0.0));",
+    "  float micro=noise3(hitP*18.0+vec3(0.0,u_seed,0.0));",
     "  float diffuse=max(dot(normal,sun),0.0);",
     "  float rim=pow(1.0-max(dot(normal,vec3(0.0,0.0,1.0)),0.0),2.0);",
-    "  float light=clamp(0.56+diffuse*0.34+rim*0.10-shadow*0.42+(detail-0.5)*0.12+(micro-0.5)*0.07,0.40,1.0);",
+    "  float light=clamp(0.52+diffuse*0.40+rim*0.12-shadow*0.58+(detail-0.5)*0.08+(micro-0.5)*0.035,0.36,1.0);",
     "  vec3 cloudColor=mix(vec3(0.72,0.82,0.90),vec3(1.0,0.999,0.99),light);",
-    "  float grain=(detail-0.5)*0.045+(micro-0.5)*0.035;",
+    "  float grain=(detail-0.5)*0.022+(micro-0.5)*0.014;",
     "  cloudColor=clamp(cloudColor+vec3(grain),0.0,1.0);",
-    "  gl_FragColor=vec4(cloudColor,0.98);",
+    "  float edge=smoothstep(-0.025,0.20,normal.z);",
+    "  gl_FragColor=vec4(cloudColor,edge);",
     "}"
   ].join("\n");
 
@@ -121,7 +122,7 @@
       let frame=0,lastDraw=0,lastTick=0,elapsed=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.1)*(window.matchMedia("(max-width:760px)").matches?0.46:0.62);
+        const scale=Math.min(window.devicePixelRatio||1,1.0)*(window.matchMedia("(max-width:760px)").matches?0.42:0.52);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
