@@ -129,7 +129,8 @@
       let frame=0,lastDraw=0,lastTick=0,elapsed=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const pixelRatio=Math.min(Math.max(window.devicePixelRatio||1,1.25),1.35);\n        const scale=pixelRatio*(window.matchMedia("(max-width:760px)").matches?0.80:1.0);
+        const pixelRatio=Math.min(Math.max(window.devicePixelRatio||1,1.25),1.35);
+        const scale=pixelRatio*(window.matchMedia("(max-width:760px)").matches?0.80:1.0);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
