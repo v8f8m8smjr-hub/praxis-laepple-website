@@ -1924,3 +1924,67 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     opacity:1!important;transform:none!important;animation:none!important;transition:none!important
   }
 }
+
+
+/* More room for the membership list on narrow phone screens. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:390px!important;height:auto!important;padding:24px 12px!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+    width:120%!important;height:90%!important;transform:translate(-50%,-50%)!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    width:min(88%,360px)!important;max-width:100%!important;padding:0 4px!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{
+    gap:7px!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    grid-template-columns:10px minmax(0,1fr)!important;column-gap:5px!important;
+    font-size:12px!important;line-height:1.38!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:410px!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    height:92%!important;width:122%!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    width:min(90%,360px)!important
+  }
+}
+
+/* Cheerful, clearer colors and larger forms for the flower growth stages. */
+#main .process-character .flower-stage{
+  width:164px!important;height:142px!important;filter:drop-shadow(0 5px 7px rgba(139,91,97,.10))!important
+}
+#main .process-character .flower-stem{stroke:#5f9a68!important;stroke-width:3.3!important}
+#main .process-character .flower-ground{stroke:#899d86!important}
+#main .process-character .flower-leaf{fill:#b5df8c!important;stroke:#629764!important;stroke-width:2!important}
+#main .process-character .flower-leaf--right{fill:#d1e99a!important}
+#main .process-character .flower-stage--bud .flower-bud path:first-child{
+  fill:#f6a0a5!important;stroke:#d5757b!important
+}
+#main .process-character .flower-stage--bud .flower-bud path:nth-child(2){
+  fill:#ffd49a!important;stroke:#dc9a68!important
+}
+#main .process-character .flower-stage--bud .flower-bud path:nth-child(3){stroke:#fff8e8!important}
+#main .process-character .flower-stage--bloom .flower-petals{
+  filter:drop-shadow(0 1px 2px rgba(188,108,100,.10))
+}
+#main .process-character .flower-stage--bloom .flower-petals>path:nth-child(odd){
+  fill:#f49ca9!important;stroke:#ce7683!important
+}
+#main .process-character .flower-stage--bloom .flower-petals>path:nth-child(even){
+  fill:#ffc783!important;stroke:#d99555!important
+}
+#main .process-character .flower-stage--bloom .flower-center{
+  fill:#ffd34f!important;stroke:#d59a3d!important;stroke-width:1.8!important
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-character .flower-stage{filter:none!important}
+}
