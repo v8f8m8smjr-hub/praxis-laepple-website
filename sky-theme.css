@@ -2207,3 +2207,11 @@ body{font-size:var(--site-size-body)!important}
   #main>#person .person-bio p,
   #main>#person .qualification-cloud-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 }
+@media(max-width:760px){
+  #main>#person .person-bio h2,
+  #main>#person .person-bio h2 span{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+  #main>#person .person-bio h2{font-size:clamp(20px,6vw,24px)!important;line-height:1.16!important}
+}
