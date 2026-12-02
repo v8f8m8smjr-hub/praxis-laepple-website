@@ -734,3 +734,27 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   isolation:isolate!important;
   background:radial-gradient(ellipse at 50% 48%,rgba(143,198,226,.82) 0%,rgba(173,216,237,.68) 44%,rgba(207,233,245,.38) 70%,rgba(236,247,251,0) 88%)!important;
 }
+
+
+/* Keep each qualification cloud within its own column and make memberships roomier. */
+@media(min-width:761px){
+  #main .qualification-extras{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.18fr)!important;
+    gap:clamp(20px,2.4vw,32px)!important;
+  }
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active{
+  inset:0!important;
+  overflow:hidden!important;
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  image-rendering:auto!important;
+  filter:blur(.28px)!important;
+}
+@media(max-width:760px){
+  #main .qualification-extras{gap:16px!important}
+  #main .qualification-extras .qualification-sky.qualification-sky--webgl-active{inset:0!important}
+}
+@media(max-width:520px){
+  #main .qualification-extras{gap:8px!important}
+}
