@@ -923,6 +923,8 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation-delay:-2.1s!important}
 #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation-delay:-4s!important}
+#main .qualification-cloud-grid .qualification-cloud-card--memberships{align-self:center!important;min-height:320px!important;height:320px!important}
+#main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{inset:-8% -8%!important;width:116%!important;height:116%!important}
 #main .qualification-cloud-shape{
   position:absolute!important;z-index:-1!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;
   filter:drop-shadow(0 10px 12px rgba(42,91,114,.13))!important;
@@ -946,7 +948,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @keyframes qualification-cloud-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:760px){
   #main .qualification-extras.qualification-cloud-grid{grid-template-columns:1fr!important;gap:4px!important;padding:17px 10px!important}
-  #main .qualification-cloud-grid .qualification-cloud-card{min-height:218px!important;padding:18px 14px!important}#main .qualification-cloud-card--memberships{min-height:300px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card{min-height:218px!important;padding:18px 14px!important}#main .qualification-cloud-card--memberships{min-height:300px!important}#main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:300px!important;height:300px!important}#main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{inset:-5% -5%!important;width:110%!important;height:110%!important}
   #main .qualification-cloud-content{width:min(78%,360px)!important}
   #main .qualification-cloud-card--memberships .qualification-cloud-content{width:min(86%,390px)!important}
   #main .qualification-cloud-card--memberships .qualification-cloud-content li{font-size:12px!important}
