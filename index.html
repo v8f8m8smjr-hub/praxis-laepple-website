@@ -286,6 +286,21 @@
       #main .process-character *, #main .process-character::before { animation: none !important; transition: none !important; }
       #main .process-steps article { opacity: 1 !important; transform: none !important; }
     }
+
+    /* Keep the animated illustrations as the only visual step markers. */
+    #main .process-heading { margin: 32px 0 24px; }
+    #main .process-steps { margin-top: 0; background: none !important; }
+    #main .process-steps::before,
+    #main .process-steps::after,
+    #main .process-steps article::before,
+    #main .process-steps article::after { content: none !important; display: none !important; background: none !important; }
+    #main .process-character { width: 144px; height: 128px; margin-bottom: 12px; }
+    #main .process-character svg { width: 138px; height: 124px; }
+    #main .process-character::before { width: 112px; height: 98px; }
+    @media (max-width: 760px) {
+      #main .process-character { width: 124px; height: 112px; margin-bottom: 6px; }
+      #main .process-character svg { width: 120px; height: 108px; }
+    }
 </style>
   <link rel="stylesheet" href="sky-theme.css?v=20261203-sky39">
 </head>
