@@ -1982,3 +1982,21 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 /* Black lettering keeps the hero introduction clear over the clouds. */
 #start .hero-copy .eyebrow,
 #start .hero-copy .hero-intro{color:#111!important}
+
+/* Extra vertical room and a rounded square silhouette keep all membership lines inside the cloud. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:420px!important;padding:24px 12px!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    left:-15%!important;top:0!important;width:130%!important;height:100%!important;
+    right:auto!important;bottom:auto!important;transform:none!important
+  }
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:430px!important}
+}
+
+/* Increase specificity over the hero's white eyebrow style. */
+#main > #start .hero-copy .eyebrow,
+#main > #start .hero-copy .hero-intro{color:#111!important}
