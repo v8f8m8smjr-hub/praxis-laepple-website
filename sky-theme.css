@@ -788,3 +788,23 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   transform:scaleY(1.10)!important;
   transform-origin:center center!important;
 }
+
+
+/* Carry the airy blue sky wash smoothly through the family information section. */
+#main > .person-section{
+  background:linear-gradient(180deg,rgba(234,246,250,0) 0%,rgba(228,243,248,.30) 38%,rgba(220,239,246,.68) 100%)!important;
+}
+#main > .family-section{
+  background:linear-gradient(180deg,rgba(220,239,246,.68) 0%,rgba(225,241,247,.58) 42%,rgba(234,246,250,0) 100%)!important;
+}
+/* Higher-resolution edges stay soft while the silhouettes keep a little breathing room. */
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  filter:blur(.18px)!important;
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active{
+  overflow:visible!important;
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  transform:scaleY(1.05)!important;
+  transform-origin:center center!important;
+}
