@@ -39,7 +39,8 @@
     "}",
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
-    "  q.x*=u_resolution.x/u_resolution.y;",
+    "  float horizontalFit=mix(1.14,0.98,step(4.0,u_seed));",
+    "  q.x*=u_resolution.x/u_resolution.y*horizontalFit;",
     "  float angle=u_time*0.12+u_seed*0.7;",
     "  float ca=cos(angle), sa=sin(angle);",
     "  vec3 sun=normalize(vec3(-0.48,0.82,0.48));",
@@ -64,18 +65,18 @@
     "  float shadow=0.0;",
     "  for(int j=1;j<=3;j++){",
     "    float sd=cloudSdf(hitP+sun*(0.12*float(j)));",
-    "    shadow+=1.0-smoothstep(-0.025,0.14,sd);",
+    "    shadow+=1.0-smoothstep(-0.035,0.20,sd);",
     "  }",
     "  shadow=clamp(shadow*0.21,0.0,0.58);",
     "  float detail=noise3(hitP*9.0+vec3(u_seed,0.0,0.0));",
     "  float micro=noise3(hitP*18.0+vec3(0.0,u_seed,0.0));",
     "  float diffuse=max(dot(normal,sun),0.0);",
     "  float rim=pow(1.0-max(dot(normal,vec3(0.0,0.0,1.0)),0.0),2.0);",
-    "  float light=clamp(0.50+diffuse*0.43+rim*0.13-shadow*0.72+(detail-0.5)*0.08+(micro-0.5)*0.035,0.33,1.0);",
+    "  float light=clamp(0.52+diffuse*0.40+rim*0.13-shadow*0.62+(detail-0.5)*0.07+(micro-0.5)*0.03,0.38,1.0);",
     "  vec3 cloudColor=mix(vec3(0.66,0.78,0.89),vec3(1.0,0.999,0.99),light);",
     "  float grain=(detail-0.5)*0.022+(micro-0.5)*0.014;",
     "  cloudColor=clamp(cloudColor+vec3(grain),0.0,1.0);",
-    "  float edge=smoothstep(-0.02,0.07,dot(normal,vec3(sa,0.0,ca)));",
+    "  float edge=smoothstep(-0.025,0.12,dot(normal,vec3(sa,0.0,ca)));",
     "  gl_FragColor=vec4(cloudColor,edge);",
     "}"
   ].join("\n");
@@ -124,7 +125,7 @@
       let frame=0,lastDraw=0,lastTick=0,elapsed=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.0)*(window.matchMedia("(max-width:760px)").matches?0.42:0.52);
+        const scale=Math.min(window.devicePixelRatio||1,1.25)*(window.matchMedia("(max-width:760px)").matches?0.58:0.72);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
