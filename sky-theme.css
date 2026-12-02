@@ -1193,3 +1193,16 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   display:flex!important;width:100%!important;box-sizing:border-box!important;
   white-space:normal!important
 }
+
+
+/* Keep each thought-cloud wide enough to enclose its question at every viewport. */
+#main>#informationen .family-questions details.site-disclosure::before{
+  top:0!important;left:50%!important;right:auto!important;bottom:12px!important;
+  width:calc(100vw - 48px)!important;max-width:620px!important;height:auto!important;
+  transform:translateX(-50%)!important
+}
+@media(max-width:760px){
+  #main>#informationen .family-questions details.site-disclosure::before{
+    width:calc(100vw - 38px)!important;max-width:620px!important
+  }
+}
