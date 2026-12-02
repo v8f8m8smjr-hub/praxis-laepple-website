@@ -42,7 +42,7 @@
     "}",
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
-    "  float horizontalFit=mix(0.88,0.78,step(4.0,u_seed));",
+    "  float horizontalFit=mix(0.94,0.86,step(4.0,u_seed));",
     "  q.x*=u_resolution.x/u_resolution.y*horizontalFit;",
     "  q.y*=0.84;",
     "  float angle=u_time*0.12+u_seed*0.7;",
@@ -80,7 +80,7 @@
     "  vec3 cloudColor=mix(vec3(0.66,0.78,0.89),vec3(1.0,0.999,0.99),light);",
     "  float grain=(detail-0.5)*0.022+(micro-0.5)*0.014;",
     "  cloudColor=clamp(cloudColor+vec3(grain),0.0,1.0);",
-    "  float edge=smoothstep(-0.03,0.15,dot(normal,vec3(sa,0.0,ca)));",
+    "  float edge=smoothstep(-0.055,0.205,dot(normal,vec3(sa,0.0,ca)));",
     "  gl_FragColor=vec4(cloudColor,edge);",
     "}"
   ].join("\n");
@@ -129,7 +129,7 @@
       let frame=0,lastDraw=0,lastTick=0,elapsed=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.25)*(window.matchMedia("(max-width:760px)").matches?0.62:0.80);
+        const pixelRatio=Math.min(Math.max(window.devicePixelRatio||1,1.25),1.35);\n        const scale=pixelRatio*(window.matchMedia("(max-width:760px)").matches?0.80:1.0);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
