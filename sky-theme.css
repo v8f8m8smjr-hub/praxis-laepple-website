@@ -458,3 +458,112 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
 }
+
+
+/* Cloud photography: wider forms, clear horizontal yaw, and stronger soft volume. */
+#main .qualification-extras .qualification-sky{
+  inset:-12% -18%!important;
+  transform-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  filter:brightness(1.12) contrast(1.03) saturate(.56)
+    drop-shadow(0 12px 10px rgba(47,83,105,.13))
+    drop-shadow(0 28px 27px rgba(76,127,148,.11))!important;
+  animation:qualification-cloud-turn 30s ease-in-out infinite alternate!important;
+}
+#main .qualification-extras .qualification-sky--skills{animation-duration:28s!important;animation-delay:-8s!important}
+#main .qualification-extras .qualification-sky--languages{animation-duration:33s!important;animation-delay:-15s!important}
+#main .qualification-extras .qualification-sky--memberships{animation-duration:31s!important;animation-delay:-21s!important}
+@keyframes qualification-cloud-turn{
+  0%{transform:perspective(760px) rotateY(-28deg) scaleX(.86) scaleY(.98)}
+  50%{transform:perspective(760px) rotateY(0deg) scaleX(1.08) scaleY(1.04)}
+  100%{transform:perspective(760px) rotateY(28deg) scaleX(.86) scaleY(.98)}
+}
+@media(max-width:760px){
+  #main .qualification-extras .qualification-sky{inset:-7% -9%!important}
+}
+@media(max-width:520px){
+  #main .qualification-extras .qualification-sky{inset:-10% -14%!important}
+}
+
+/* Add a fuller, layered cloud bank to the scroll-away transition above Ablauf. */
+#main>.cloud-transition .transition-cloud--mid-left{
+  left:24%!important;top:31%!important;width:clamp(165px,24vw,300px)!important;height:clamp(100px,16vw,180px)!important;
+  background-image:url("/images/cloud-a.svg")!important;opacity:calc(.72 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-105px;--cloud-dy:-68px
+}
+#main>.cloud-transition .transition-cloud--far{
+  left:69%!important;top:-18%!important;width:clamp(145px,21vw,260px)!important;height:clamp(90px,14vw,160px)!important;
+  background-image:url("/images/cloud-b.svg")!important;opacity:calc(.6 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:94px;--cloud-dy:-112px
+}
+#main>.cloud-transition .transition-cloud--low{
+  left:45%!important;top:52%!important;width:clamp(155px,22vw,270px)!important;height:clamp(95px,15vw,165px)!important;
+  background-image:url("/images/cloud-c.svg")!important;opacity:calc(.66 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-22px;--cloud-dy:-32px
+}
+
+/* Open, airy three-step layout with softly floating cloud illustrations. */
+#main .process-steps{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(18px,3.8vw,48px)!important;
+  align-items:stretch!important;
+}
+#main .process-steps article{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  display:block!important;min-width:0!important;min-height:0!important;
+  padding:88px 24px 12px!important;
+  border:0!important;border-radius:0!important;border-right:1px solid rgba(79,159,192,.2)!important;
+  background:transparent!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  text-align:center!important;transform:none!important;
+}
+#main .process-steps article:last-child{border-right:0!important}
+#main .process-steps article>span{display:none!important}
+#main .process-steps article::before{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  top:-5px!important;left:50%!important;right:auto!important;width:clamp(120px,15vw,174px)!important;height:92px!important;
+  border:0!important;border-radius:0!important;
+  background:url("/images/cloud-a.svg") center/contain no-repeat!important;
+  box-shadow:none!important;filter:brightness(1.14) saturate(.62) drop-shadow(0 8px 10px rgba(55,105,126,.13))!important;
+  opacity:.88!important;transform:translateX(-50%)!important;
+  animation:step-cloud-hover 9s ease-in-out infinite alternate!important;pointer-events:none!important;
+}
+#main .process-steps article:nth-child(2)::before{background-image:url("/images/cloud-b.svg")!important;animation-delay:-3s!important}
+#main .process-steps article:nth-child(3)::before{background-image:url("/images/cloud-c.svg")!important;animation-delay:-6s!important}
+#main .process-steps article::after{content:none!important;display:none!important}
+#main .process-steps article h3,#main .process-steps article p{
+  position:relative!important;z-index:1!important;max-width:38ch!important;margin-inline:auto!important;text-align:center!important;
+}
+#main .process-steps article h3{margin-block:0 12px!important;color:#193849!important;font-size:clamp(19px,2vw,24px)!important;line-height:1.32!important;letter-spacing:-.02em!important}
+#main .process-steps article p{margin-block:0!important;color:#254657!important;font-size:15px!important;line-height:1.75!important}
+@keyframes step-cloud-hover{
+  from{transform:translateX(-50%) translateY(3px) rotateY(-9deg) scale(.98)}
+  to{transform:translateX(-50%) translateY(-4px) rotateY(9deg) scale(1.03)}
+}
+@media(max-width:760px){
+  #main .process-steps{grid-template-columns:1fr!important;gap:0!important}
+  #main .process-steps article{
+    padding:78px 12px 28px!important;border-right:0!important;border-bottom:1px solid rgba(79,159,192,.18)!important
+  }
+  #main .process-steps article:last-child{border-bottom:0!important}
+  #main .process-steps article::before{top:-3px!important;width:138px!important;height:82px!important}
+  #main .process-steps article h3{font-size:21px!important}
+  #main .process-steps article p{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-steps article::before{animation:none!important}
+}
+
+/* Align the study-period label with the same left edge as the timeline years. */
+#main .timeline-item-study .timeline-date{
+  display:block!important;width:auto!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;justify-self:start!important;text-align:left!important;
+}
+
+/* Contact links use the cool sky palette throughout the information card. */
+#main>#kontakt .contact-card a:not(.button){
+  color:#286b87!important;text-decoration-line:underline!important;
+  text-decoration-color:rgba(55,137,166,.55)!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;
+}
+#main>#kontakt .contact-card a.whatsapp-contact,
+#main>#kontakt .contact-card a[href*="wa.me"]{text-decoration:none!important}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
+}
