@@ -20,47 +20,60 @@
     "  float n011=hash31(i+vec3(0,1,1)), n111=hash31(i+vec3(1,1,1));",
     "  return mix(mix(mix(n000,n100,f.x),mix(n010,n110,f.x),f.y),mix(mix(n001,n101,f.x),mix(n011,n111,f.x),f.y),f.z);",
     "}",
-    "float fbm(vec3 p){",
-    "  float v=0.0, a=0.57;",
-    "  for(int i=0;i<3;i++){ v+=a*noise3(p); p=p*2.03+vec3(2.7,-1.9,3.3); a*=0.48; }",
-    "  return v/1.05;",
-    "}",
-    "float ellipsoid(vec3 p, vec3 c, vec3 r){ return 1.0-length((p-c)/r); }",
-    "float cloudShape(vec3 p){",
-    "  float d=ellipsoid(p,vec3(0.0,-0.24,0.0),vec3(0.72,0.32,0.38));",
-    "  d=max(d,ellipsoid(p,vec3(-0.57,-0.10,-0.28),vec3(0.36,0.39,0.28)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.40,0.24,0.34),vec3(0.36,0.46,0.31)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.05,0.38,-0.11),vec3(0.40,0.53,0.34)));",
-    "  d=max(d,ellipsoid(p,vec3(0.31,0.21,0.27),vec3(0.39,0.47,0.34)));",
-    "  d=max(d,ellipsoid(p,vec3(0.62,-0.07,-0.34),vec3(0.34,0.38,0.25)));",
-    "  d=max(d,ellipsoid(p,vec3(0.02,-0.18,0.50),vec3(0.43,0.29,0.26)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.23,0.05,-0.52),vec3(0.30,0.32,0.18)));\n    d=max(d,ellipsoid(p,vec3(-0.72,0.02,0.10),vec3(0.28,0.30,0.28)));\n    d=max(d,ellipsoid(p,vec3(-0.18,0.28,0.48),vec3(0.31,0.38,0.24)));\n    d=max(d,ellipsoid(p,vec3(0.45,0.33,-0.43),vec3(0.29,0.34,0.23)));\n    d=max(d,ellipsoid(p,vec3(0.00,0.08,-0.57),vec3(0.38,0.34,0.18)));",
+    "float ellipsoid(vec3 p, vec3 c, vec3 r){ return (length((p-c)/r)-1.0)*min(min(r.x,r.y),r.z); }",
+    "float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.0)/k; return min(a,b)-h*h*k*0.25; }",
+    "float cloudSdf(vec3 p){",
+    "  float d=ellipsoid(p,vec3(0.0,-0.21,0.0),vec3(0.76,0.31,0.43));",
+    "  d=smin(d,ellipsoid(p,vec3(-0.59,-0.02,0.06),vec3(0.36,0.34,0.34)),0.17);",
+    "  d=smin(d,ellipsoid(p,vec3(-0.43,0.20,-0.24),vec3(0.35,0.43,0.35)),0.18);",
+    "  d=smin(d,ellipsoid(p,vec3(-0.12,0.34,0.12),vec3(0.39,0.48,0.39)),0.20);",
+    "  d=smin(d,ellipsoid(p,vec3(0.25,0.24,-0.18),vec3(0.40,0.43,0.36)),0.19);",
+    "  d=smin(d,ellipsoid(p,vec3(0.58,0.08,0.20),vec3(0.34,0.35,0.31)),0.16);",
+    "  d=smin(d,ellipsoid(p,vec3(-0.16,-0.06,0.48),vec3(0.40,0.28,0.25)),0.14);",
+    "  d=smin(d,ellipsoid(p,vec3(0.39,0.35,0.36),vec3(0.29,0.36,0.27)),0.15);",
+    "  d=smin(d,ellipsoid(p,vec3(-0.60,0.04,-0.38),vec3(0.28,0.31,0.25)),0.14);",
+    "  d=smin(d,ellipsoid(p,vec3(0.03,0.04,-0.55),vec3(0.32,0.29,0.18)),0.13);",
     "  return d;",
     "}",
     "void main(){",
     "  vec2 q=v_uv*2.0-1.0;",
     "  q.x*=u_resolution.x/u_resolution.y;",
-    "  float angle=u_time*0.38+u_seed*0.7;",
+    "  float angle=u_time*0.30+u_seed*0.7;",
     "  float ca=cos(angle), sa=sin(angle);",
-    "  vec3 sun=normalize(vec3(-0.45,0.82,0.56));",
-    "  vec3 colorSum=vec3(0.0);",
-    "  float trans=1.0;",
-    "  for(int i=0;i<48;i++){",
-    "    float z=1.50-(float(i)+0.5)*0.0625;",
+    "  vec3 sun=normalize(vec3(-0.48,0.82,0.48));",
+    "  float travel=0.0;",
+    "  float hit=0.0;",
+    "  vec3 hitP=vec3(0.0);",
+    "  for(int i=0;i<32;i++){",
+    "    float z=1.55-travel;",
     "    vec3 p=vec3(ca*q.x+sa*z,q.y,-sa*q.x+ca*z);",
-    "    float shape=cloudShape(p);",
-    "    float detail=fbm(p*10.8+vec3(u_seed,0.0,u_time*0.008));",
-    "    float micro=fbm(p*27.0+vec3(u_seed*2.7,-u_seed,0.0));",
-    "    float density=smoothstep(-0.022,0.105,shape+(detail-0.5)*0.28+(micro-0.5)*0.20);",
-    "    float height=clamp((p.y+0.43)*1.12,0.0,1.0);",
-    "    float light=clamp(0.46+height*0.37+max(dot(normalize(vec3(p.x,p.y+0.4,p.z)),sun),0.0)*0.20-(1.0-trans)*0.18+(detail-0.5)*0.09+(micro-0.5)*0.07,0.34,1.0);",
-    "    vec3 cloudColor=mix(vec3(0.72,0.81,0.89),vec3(1.0,0.998,0.99),light);",
-    "    float a=density*0.21;",
-    "    colorSum+=trans*a*cloudColor;",
-    "    trans*=1.0-a;",
+    "    float d=cloudSdf(p);",
+    "    if(d<0.012){ hit=1.0; hitP=p; break; }",
+    "    travel+=clamp(d*0.78,0.025,0.20);",
+    "    if(travel>3.20) break;",
     "  }",
-    "  float alpha=1.0-trans;",
-    "  gl_FragColor=vec4(colorSum/max(alpha,0.001),alpha);",
+    "  if(hit<0.5){ gl_FragColor=vec4(0.0); return; }",
+    "  float e=0.012;",
+    "  vec3 normal=normalize(vec3(",
+    "    cloudSdf(hitP+vec3(e,0.0,0.0))-cloudSdf(hitP-vec3(e,0.0,0.0)),",
+    "    cloudSdf(hitP+vec3(0.0,e,0.0))-cloudSdf(hitP-vec3(0.0,e,0.0)),",
+    "    cloudSdf(hitP+vec3(0.0,0.0,e))-cloudSdf(hitP-vec3(0.0,0.0,e))",
+    "  ));",
+    "  float shadow=0.0;",
+    "  for(int j=1;j<=3;j++){",
+    "    float sd=cloudSdf(hitP+sun*(0.12*float(j)));",
+    "    shadow+=1.0-smoothstep(-0.025,0.14,sd);",
+    "  }",
+    "  shadow=clamp(shadow*0.13,0.0,0.34);",
+    "  float detail=noise3(hitP*17.0+vec3(u_seed,0.0,0.0));",
+    "  float micro=noise3(hitP*39.0+vec3(0.0,u_seed,0.0));",
+    "  float diffuse=max(dot(normal,sun),0.0);",
+    "  float rim=pow(1.0-max(dot(normal,vec3(0.0,0.0,1.0)),0.0),2.0);",
+    "  float light=clamp(0.56+diffuse*0.34+rim*0.10-shadow*0.42+(detail-0.5)*0.12+(micro-0.5)*0.07,0.40,1.0);",
+    "  vec3 cloudColor=mix(vec3(0.72,0.82,0.90),vec3(1.0,0.999,0.99),light);",
+    "  float grain=(detail-0.5)*0.045+(micro-0.5)*0.035;",
+    "  cloudColor=clamp(cloudColor+vec3(grain),0.0,1.0);",
+    "  gl_FragColor=vec4(cloudColor,0.98);",
     "}"
   ].join("\n");
 
@@ -71,7 +84,7 @@
     if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){
       const message=gl.getShaderInfoLog(shader);
       gl.deleteShader(shader);
-      throw new Error(message||"Cloud volume shader compilation failed");
+      throw new Error(message||"Cloud surface shader compilation failed");
     }
     return shader;
   }
@@ -82,7 +95,7 @@
     canvas.setAttribute("aria-hidden","true");
     host.appendChild(canvas);
     try{
-      const gl=canvas.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
+      const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
       if(!gl) throw new Error("WebGL is unavailable");
       const vertex=compile(gl,gl.VERTEX_SHADER,vertexSource);
       const fragment=compile(gl,gl.FRAGMENT_SHADER,fragmentSource);
@@ -102,12 +115,13 @@
       const time=gl.getUniformLocation(program,"u_time");
       const seed=gl.getUniformLocation(program,"u_seed");
       gl.uniform1f(seed,[0.25,2.4,4.7][index%3]);
+
       host.classList.add("qualification-sky--webgl-active");
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-      let frame=0,last=0,started=0,visible=true;
+      let frame=0,lastDraw=0,lastTick=0,elapsed=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.35)*(window.matchMedia("(max-width:760px)").matches?0.68:0.9);
+        const scale=Math.min(window.devicePixelRatio||1,1.1)*(window.matchMedia("(max-width:760px)").matches?0.46:0.62);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
@@ -116,25 +130,27 @@
           gl.uniform2f(resolution,w,h);
         }
       };
-      const draw=(now)=>{
+      const draw=(t)=>{
         resize();
         gl.clearColor(0,0,0,0);
         gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform1f(time,reduced.matches?0:now);
+        gl.uniform1f(time,t);
         gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       };
-      const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+      const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;lastTick=0;};
       const loop=(now)=>{
-        if(!visible||document.hidden||reduced.matches){frame=0;return;}
-        if(now-last>=50){draw((now-started)*0.001);last=now;}
+        if(!visible||document.hidden||reduced.matches){frame=0;lastTick=0;return;}
+        if(lastTick) elapsed+=Math.min((now-lastTick)*0.001,0.05);
+        lastTick=now;
+        if(now-lastDraw>=33){draw(elapsed);lastDraw=now;}
         frame=requestAnimationFrame(loop);
       };
       const begin=()=>{
         stop();
-        if(reduced.matches){draw(0);return;}
-        if(visible&&!document.hidden){started=performance.now();last=0;frame=requestAnimationFrame(loop);}
+        if(reduced.matches){draw(elapsed);return;}
+        if(visible&&!document.hidden) frame=requestAnimationFrame(loop);
       };
-      const observer=new ResizeObserver(()=>draw((performance.now()-started)*0.001));
+      const observer=new ResizeObserver(()=>draw(elapsed));
       observer.observe(host);
       if("IntersectionObserver" in window){
         const visibility=new IntersectionObserver(entries=>{
