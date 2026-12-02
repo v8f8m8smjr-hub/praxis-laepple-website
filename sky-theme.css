@@ -758,3 +758,25 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(max-width:520px){
   #main .qualification-extras{gap:8px!important}
 }
+
+
+/* Fill the available space with larger, softly shaded clouds while preserving clear gutters. */
+#main .qualification-extras{
+  width:min(calc(100% + 56px),calc(100vw - 48px))!important;
+  margin-inline:auto!important;
+}
+@media(min-width:761px){
+  #main .qualification-extras{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.18fr)!important;
+    gap:22px!important;
+  }
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active .qualification-cloud-webgl{
+  filter:blur(.45px)!important;
+}
+@media(max-width:760px){
+  #main .qualification-extras{width:100%!important;margin-inline:0!important;gap:14px!important}
+}
+@media(max-width:520px){
+  #main .qualification-extras{gap:8px!important}
+}
