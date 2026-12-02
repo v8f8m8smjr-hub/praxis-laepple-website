@@ -872,3 +872,37 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(max-width:760px){
   #main .qualification-extras .qualification-sky{height:112px!important}
 }
+
+
+/* A few softer cloud layers fill out the transition above the process section. */
+#main>.cloud-transition .transition-cloud--above-left{
+  left:27%!important;top:-14%!important;width:clamp(160px,24vw,300px)!important;height:clamp(95px,15vw,170px)!important;
+  background-image:url("/images/cloud-c.svg")!important;opacity:calc(.64 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-150px;--cloud-dy:-120px
+}
+#main>.cloud-transition .transition-cloud--above-right{
+  left:63%!important;top:34%!important;width:clamp(150px,21vw,265px)!important;height:clamp(90px,14vw,160px)!important;
+  background-image:url("/images/cloud-a.svg")!important;opacity:calc(.62 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:140px;--cloud-dy:-58px
+}
+#main>.cloud-transition .transition-cloud--middle{
+  left:47%!important;top:59%!important;width:clamp(125px,18vw,220px)!important;height:clamp(78px,12vw,138px)!important;
+  background-image:url("/images/cloud-b.svg")!important;opacity:calc(.5 * (1 - var(--scroll-progress,0)))!important;--cloud-dx:-75px;--cloud-dy:-22px
+}
+@media(max-width:760px){
+  #main>.cloud-transition .transition-cloud--above-left{left:10%!important;top:-16%!important;width:42vw!important;height:28vw!important}
+  #main>.cloud-transition .transition-cloud--above-right{left:54%!important;top:36%!important;width:43vw!important;height:29vw!important}
+  #main>.cloud-transition .transition-cloud--middle{left:33%!important;top:61%!important;width:36vw!important;height:24vw!important}
+}
+
+/* Match the legal return arrow to the animated back-to-top control. */
+.legal-page .legal-document .legal-back a .legal-back-arrow{
+  width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+  animation:legal-back-arrow-slide 1.8s ease-in-out infinite;
+}
+@keyframes legal-back-arrow-slide{
+  0%,100%{transform:translateX(1px);opacity:.72}
+  50%{transform:translateX(-3px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .legal-page .legal-document .legal-back a .legal-back-arrow{animation:none}
+}
