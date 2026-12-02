@@ -2074,3 +2074,52 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
     font-size:clamp(23px,7.6vw,34px)!important;letter-spacing:-.045em!important;white-space:nowrap!important
   }
 }
+
+
+/* Mobile top banner: add white breathing room around all three brand lines. */
+@media(max-width:760px){
+  .site-header:not(.legal-header){
+    box-sizing:border-box!important;min-height:90px!important;height:auto!important;
+    padding:14px 14px!important;background:rgba(255,255,255,.96)!important
+  }
+  .site-header:not(.legal-header) .brand-copy{line-height:1.3!important}
+  .site-header:not(.legal-header) .brand-copy strong{display:block!important}
+  .site-header:not(.legal-header) .brand-copy small{line-height:1.22!important}
+}
+
+/* Move the hero's introductory copy below the welcome explanation. */
+#main .welcome .welcome-intro{
+  max-width:58ch!important;margin:16px 0 0!important
+}
+#main .welcome .welcome-intro p{margin:0!important;color:#111!important}
+#main .welcome .welcome-ethos{
+  font-family:var(--sans)!important;font-size:16px!important;font-weight:600!important;line-height:1.6!important
+}
+#main .welcome .welcome-intro-text{
+  font-family:var(--sans)!important;font-size:16px!important;font-weight:400!important;line-height:1.75!important
+}
+
+/* The process description and its three step headings share the same black sans font. */
+#main .process-steps article h3{
+  font-family:var(--sans)!important;font-weight:400!important;color:#000!important
+}
+#main .process-steps h3 .process-number{
+  font-family:var(--sans)!important;font-size:1em!important;font-weight:400!important;color:#000!important
+}
+
+/* Make the career toggle plus lighter and less dominant. */
+#main .career-details>summary::after{
+  font-family:var(--sans)!important;font-weight:300!important;color:#286b87!important;
+  -webkit-text-stroke:0!important
+}
+
+/* Add two soft side lobes beside the upper membership bullets on mobile. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:470px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    width:88%!important;padding:14px 0!important
+  }
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:490px!important}
+}
