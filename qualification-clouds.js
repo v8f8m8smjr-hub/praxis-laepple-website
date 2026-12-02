@@ -27,14 +27,14 @@
     "}",
     "float ellipsoid(vec3 p, vec3 c, vec3 r){ return 1.0-length((p-c)/r); }",
     "float cloudShape(vec3 p){",
-    "  float d=ellipsoid(p,vec3(0.0,-0.23,0.0),vec3(0.98,0.43,0.58));",
-    "  d=max(d,ellipsoid(p,vec3(-0.67,-0.08,0.20),vec3(0.43,0.38,0.42)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.43,0.16,-0.23),vec3(0.46,0.43,0.43)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.08,0.29,0.06),vec3(0.48,0.47,0.52)));",
-    "  d=max(d,ellipsoid(p,vec3(0.34,0.18,0.27),vec3(0.49,0.43,0.43)));",
-    "  d=max(d,ellipsoid(p,vec3(0.66,-0.03,-0.16),vec3(0.40,0.37,0.45)));",
-    "  d=max(d,ellipsoid(p,vec3(0.03,-0.20,0.48),vec3(0.58,0.27,0.26)));",
-    "  d=max(d,ellipsoid(p,vec3(-0.22,0.05,-0.48),vec3(0.42,0.32,0.24)));",
+    "  float d=ellipsoid(p,vec3(0.0,-0.25,0.0),vec3(0.78,0.38,0.48));",
+    "  d=max(d,ellipsoid(p,vec3(-0.57,-0.10,0.18),vec3(0.38,0.40,0.40)));",
+    "  d=max(d,ellipsoid(p,vec3(-0.37,0.23,-0.20),vec3(0.39,0.48,0.39)));",
+    "  d=max(d,ellipsoid(p,vec3(-0.03,0.36,0.02),vec3(0.42,0.52,0.42)));",
+    "  d=max(d,ellipsoid(p,vec3(0.32,0.22,0.22),vec3(0.42,0.48,0.39)));",
+    "  d=max(d,ellipsoid(p,vec3(0.60,-0.08,-0.14),vec3(0.36,0.39,0.39)));",
+    "  d=max(d,ellipsoid(p,vec3(0.04,-0.22,0.40),vec3(0.48,0.25,0.22)));",
+    "  d=max(d,ellipsoid(p,vec3(-0.20,0.12,-0.40),vec3(0.38,0.34,0.20)));",
     "  return d;",
     "}",
     "void main(){",
@@ -45,17 +45,17 @@
     "  vec3 sun=normalize(vec3(-0.45,0.82,0.56));",
     "  vec3 colorSum=vec3(0.0);",
     "  float trans=1.0;",
-    "  for(int i=0;i<32;i++){",
-    "    float z=1.52-(float(i)+0.5)*0.095;",
+    "  for(int i=0;i<48;i++){",
+    "    float z=1.50-(float(i)+0.5)*0.0625;",
     "    vec3 p=vec3(ca*q.x+sa*z,q.y,-sa*q.x+ca*z);",
     "    float shape=cloudShape(p);",
-    "    float detail=fbm(p*8.6+vec3(u_seed,0.0,u_time*0.008));",
-    "    float micro=fbm(p*21.0+vec3(u_seed*2.7,-u_seed,0.0));",
-    "    float density=smoothstep(-0.09,0.15,shape+(detail-0.5)*0.38+(micro-0.5)*0.14);",
+    "    float detail=fbm(p*10.8+vec3(u_seed,0.0,u_time*0.008));",
+    "    float micro=fbm(p*27.0+vec3(u_seed*2.7,-u_seed,0.0));",
+    "    float density=smoothstep(-0.025,0.105,shape+(detail-0.5)*0.23+(micro-0.5)*0.10);",
     "    float height=clamp((p.y+0.43)*1.12,0.0,1.0);",
     "    float light=clamp(0.28+height*0.57+max(dot(normalize(vec3(p.x,p.y+0.4,p.z)),sun),0.0)*0.15-(1.0-trans)*0.06,0.22,1.0);",
     "    vec3 cloudColor=mix(vec3(0.56,0.67,0.75),vec3(1.0,0.998,0.99),light);",
-    "    float a=density*0.20;",
+    "    float a=density*0.12;",
     "    colorSum+=trans*a*cloudColor;",
     "    trans*=1.0-a;",
     "  }",
@@ -107,7 +107,7 @@
       let frame=0,last=0,started=0,visible=true;
       const resize=()=>{
         const rect=host.getBoundingClientRect();
-        const scale=Math.min(window.devicePixelRatio||1,1.25)*(window.matchMedia("(max-width:760px)").matches?0.42:0.54);
+        const scale=Math.min(window.devicePixelRatio||1,1.35)*(window.matchMedia("(max-width:760px)").matches?0.68:0.9);
         const w=Math.max(1,Math.round(rect.width*scale));
         const h=Math.max(1,Math.round(rect.height*scale));
         if(canvas.width!==w||canvas.height!==h){
