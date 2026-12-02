@@ -596,3 +596,32 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   width:100%!important;height:100%!important;max-width:none!important;
   pointer-events:none!important;filter:none!important;
 }
+
+
+/* Photographic cloud texture with a deliberate horizontal 3D yaw. */
+#main .qualification-extras .qualification-sky{
+  background-image:url("/images/clouds-photoreal.svg")!important;
+  background-repeat:no-repeat!important;
+  background-size:300% 100%!important;
+  filter:drop-shadow(0 15px 16px rgba(48,83,103,.13))!important;
+  animation:qualification-cloud-turn 18s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+  backface-visibility:visible!important;
+  transform-style:preserve-3d!important;
+}
+#main .qualification-extras .qualification-sky--skills{background-position:0% 50%!important;animation-duration:17s!important;animation-delay:-7s!important}
+#main .qualification-extras .qualification-sky--languages{background-position:50% 50%!important;animation-duration:21s!important;animation-delay:-13s!important}
+#main .qualification-extras .qualification-sky--memberships{background-position:100% 50%!important;animation-duration:19s!important;animation-delay:-4s!important}
+@keyframes qualification-cloud-turn{
+  0%{transform:perspective(760px) rotateY(-42deg) scaleX(.80)}
+  50%{transform:perspective(760px) rotateY(0deg) scaleX(1.08)}
+  100%{transform:perspective(760px) rotateY(42deg) scaleX(.80)}
+}
+@media(max-width:760px){
+  #main .qualification-extras .qualification-sky{inset:-8% -10%!important;background-size:300% 100%!important}
+}
+@media(max-width:520px){
+  #main .qualification-extras .qualification-sky{inset:-10% -14%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
+}
