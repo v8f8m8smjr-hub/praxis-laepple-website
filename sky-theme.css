@@ -956,3 +956,48 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .qualification-cloud-grid .qualification-cloud-card{animation:none!important}
 }
+
+
+/* Career toggle: calm blue accent and a restrained motion cue. */
+#main .career-details>summary::after{
+  color:#286b87!important;display:inline-block!important;
+  animation:career-plus-bob 2.6s ease-in-out infinite!important;
+}
+@keyframes career-plus-bob{
+  0%,100%{translate:0 0;opacity:.74}
+  50%{translate:0 -2px;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .career-details>summary::after{animation:none!important}
+}
+
+/* Justify paragraphs in the “Was Sie erwartet” treatment cards. */
+#main .offer-cards .offer-card p{
+  text-align:justify!important;text-justify:inter-word!important;hyphens:auto!important
+}
+
+/* Keep the scrolling cloud passage entirely in the gap between sections. */
+#main>.cloud-transition{
+  height:clamp(340px,34vw,440px)!important;margin:-80px 0 -96px!important;
+  overflow:visible!important
+}
+#main>.cloud-transition .transition-cloud{--cloud-dy:0px!important}
+#main>.cloud-transition .transition-cloud--high{top:4%!important}
+#main>.cloud-transition .transition-cloud--far{top:5%!important}
+#main>.cloud-transition .transition-cloud--low{top:54%!important}
+
+/* Give all three information clouds more room and rounder lower lobes. */
+#main .qualification-cloud-grid .qualification-cloud-card{min-height:286px!important;padding:28px 20px!important}
+#main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:340px!important;height:340px!important}
+@media(max-width:760px){
+  #main .qualification-extras.qualification-cloud-grid{margin-top:20px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card{min-height:238px!important;padding:24px 14px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:320px!important;height:320px!important}
+  #main>.cloud-transition{height:360px!important;margin:-55px 0 -80px!important}
+  #main>.cloud-transition .transition-cloud--high{top:4%!important}
+  #main>.cloud-transition .transition-cloud--far{top:5%!important}
+  #main>.cloud-transition .transition-cloud--low{top:54%!important}
+  #main>.cloud-transition .transition-cloud--above-left{left:4%!important;top:7%!important;width:42vw!important;height:28vw!important}
+  #main>.cloud-transition .transition-cloud--above-right{left:54%!important;top:37%!important;width:43vw!important;height:29vw!important}
+  #main>.cloud-transition .transition-cloud--middle{left:32%!important;top:64%!important;width:36vw!important;height:24vw!important}
+}
