@@ -711,3 +711,18 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main .process-steps article{opacity:1!important;transform:none!important;transition:none!important}
   #main .process-steps article>span{transition:none!important}
 }
+
+
+/* The WebGL cloud is the only layer in the qualification cards. */
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active{
+  background:transparent!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  animation:none!important;
+  transform:none!important;
+}
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active::before,
+#main .qualification-extras .qualification-sky.qualification-sky--webgl-active::after{
+  content:none!important;
+  display:none!important;
+}
