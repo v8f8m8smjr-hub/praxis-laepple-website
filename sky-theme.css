@@ -1342,3 +1342,87 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){transform:translate3d(35px,0,0)!important}
  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){transform:translate3d(-35px,0,0)!important}
 }
+
+/* Fill the transition below the free-spaces note with a denser cloud bank. */
+#main>.cloud-transition .transition-cloud--fill-left,
+#main>.cloud-transition .transition-cloud--fill-top,
+#main>.cloud-transition .transition-cloud--fill-center,
+#main>.cloud-transition .transition-cloud--fill-right,
+#main>.cloud-transition .transition-cloud--fill-low-left,
+#main>.cloud-transition .transition-cloud--fill-low-center,
+#main>.cloud-transition .transition-cloud--fill-low-right{
+  opacity:calc(.82 * (1 - var(--scroll-progress,0)))!important;
+  filter:brightness(1.13) saturate(.48) contrast(1.04) drop-shadow(0 13px 15px rgba(54,91,110,.12))!important
+}
+#main>.cloud-transition .transition-cloud--fill-left{left:-7%!important;top:24%!important;width:clamp(280px,42vw,540px)!important;height:clamp(170px,27vw,330px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:-150px;--cloud-dy:-46px}
+#main>.cloud-transition .transition-cloud--fill-top{left:21%!important;top:-8%!important;width:clamp(270px,38vw,470px)!important;height:clamp(165px,25vw,300px)!important;background-image:url("/images/cloud-b.svg")!important;--cloud-dx:-90px;--cloud-dy:-105px}
+#main>.cloud-transition .transition-cloud--fill-center{left:34%!important;top:21%!important;width:clamp(310px,44vw,560px)!important;height:clamp(190px,29vw,350px)!important;background-image:url("/images/cloud-c.svg")!important;--cloud-dx:42px;--cloud-dy:-68px}
+#main>.cloud-transition .transition-cloud--fill-right{right:-8%!important;top:17%!important;width:clamp(280px,41vw,520px)!important;height:clamp(170px,27vw,325px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:170px;--cloud-dy:-28px}
+#main>.cloud-transition .transition-cloud--fill-low-left{left:3%!important;top:56%!important;width:clamp(270px,40vw,500px)!important;height:clamp(165px,26vw,310px)!important;background-image:url("/images/cloud-b.svg")!important;--cloud-dx:-150px;--cloud-dy:82px}
+#main>.cloud-transition .transition-cloud--fill-low-center{left:32%!important;top:57%!important;width:clamp(260px,37vw,465px)!important;height:clamp(160px,24vw,290px)!important;background-image:url("/images/cloud-a.svg")!important;--cloud-dx:-18px;--cloud-dy:112px}
+#main>.cloud-transition .transition-cloud--fill-low-right{right:1%!important;top:55%!important;width:clamp(285px,42vw,530px)!important;height:clamp(170px,27vw,320px)!important;background-image:url("/images/cloud-c.svg")!important;--cloud-dx:160px;--cloud-dy:84px}
+@media(max-width:760px){
+  #main>.cloud-transition .transition-cloud--fill-left{left:-18%!important;top:18%!important;width:69vw!important;height:45vw!important}
+  #main>.cloud-transition .transition-cloud--fill-top{left:17%!important;top:-5%!important;width:69vw!important;height:44vw!important}
+  #main>.cloud-transition .transition-cloud--fill-center{left:32%!important;top:24%!important;width:76vw!important;height:49vw!important}
+  #main>.cloud-transition .transition-cloud--fill-right{right:-21%!important;top:16%!important;width:70vw!important;height:45vw!important}
+  #main>.cloud-transition .transition-cloud--fill-low-left{left:-11%!important;top:57%!important;width:69vw!important;height:45vw!important}
+  #main>.cloud-transition .transition-cloud--fill-low-center{left:23%!important;top:59%!important;width:68vw!important;height:44vw!important}
+  #main>.cloud-transition .transition-cloud--fill-low-right{right:-14%!important;top:56%!important;width:72vw!important;height:46vw!important}
+}
+
+/* Keep the membership silhouette broad and undistorted on phone screens. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:292px!important;height:292px!important;padding:24px 12px!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    inset:auto!important;left:50%!important;top:50%!important;width:112%!important;height:auto!important;
+    aspect-ratio:8 / 5!important;transform:translate(-50%,-50%)!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content{
+    width:min(84%,330px)!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content li{
+    font-size:11.5px!important;line-height:1.28!important
+  }
+}
+@media(max-width:360px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:318px!important;height:318px!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{width:118%!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content{width:min(86%,300px)!important}
+}
+
+/* Make the family question balloons round, spacious, and easy to read. */
+#main>#informationen .family-questions{gap:28px!important}
+#main>#informationen .family-questions details.site-disclosure{
+  min-height:218px!important;padding:10px 4px 18px!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  min-height:190px!important;padding:38px 56px!important;text-align:center!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+  inset:-7% -2%!important;width:104%!important;height:114%!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud path{
+  stroke:#e7f4f8!important;stroke-width:3.6!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+  width:min(100%,540px)!important;text-align:center!important;font-size:clamp(17px,2vw,20px)!important;line-height:1.5!important
+}
+@media(max-width:760px){
+  #main>#informationen .family-questions{gap:22px!important}
+  #main>#informationen .family-questions details.site-disclosure{min-height:184px!important;padding:7px 0 15px!important}
+  #main>#informationen .family-questions details.site-disclosure>summary{
+    min-height:160px!important;padding:30px 34px!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+    inset:-5% -1%!important;width:102%!important;height:110%!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+    width:min(100%,450px)!important;font-size:17px!important
+  }
+}
