@@ -1743,3 +1743,13 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main .process-character .line-art{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
   #main .process-step.is-visible .process-character--practice .walk-line{animation:none!important}
 }
+
+/* Draw continuous line art strokes. */
+#main .process-character .line-art{
+  stroke-dasharray:240!important;stroke-dashoffset:240!important;
+  transition:stroke-dashoffset 1.15s cubic-bezier(.35,.05,.2,1)!important
+}
+#main .process-step.is-visible .process-character .line-art{stroke-dashoffset:0!important}
+@media(prefers-reduced-motion:reduce){
+  #main .process-character .line-art{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
+}
