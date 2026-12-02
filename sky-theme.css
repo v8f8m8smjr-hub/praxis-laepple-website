@@ -436,3 +436,25 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   50%{transform:perspective(900px) translate3d(3px,-4px,0) rotateY(1deg) rotateZ(.4deg) scale(1.02)}
   100%{transform:perspective(900px) translate3d(-2px,4px,0) rotateY(8deg) rotateZ(2.2deg) scale(1)}
 }
+
+
+/* Larger clouds with a clearly visible, slow self-turn; clear the career separators. */
+#main .qualification-extras .qualification-sky{
+  inset:-8% -10%!important;
+  animation-duration:24s!important;
+  animation-timing-function:ease-in-out!important;
+}
+#main .qualification-extras .qualification-sky--skills{animation-duration:22s!important}
+#main .qualification-extras .qualification-sky--languages{animation-duration:27s!important}
+#main .qualification-extras .qualification-sky--memberships{animation-duration:25s!important}
+@keyframes qualification-cloud-turn{
+  0%{transform:perspective(850px) translate3d(-5px,5px,0) rotateY(-17deg) rotateZ(-6deg) scale(.99)}
+  50%{transform:perspective(850px) translate3d(3px,-4px,0) rotateY(2deg) rotateZ(1deg) scale(1.025)}
+  100%{transform:perspective(850px) translate3d(-3px,4px,0) rotateY(17deg) rotateZ(6deg) scale(1)}
+}
+#main .career-details,
+#main .qualification-extras,
+#main .timeline{border-top:0!important;border-bottom:0!important}
+@media(prefers-reduced-motion:reduce){
+  #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
+}
