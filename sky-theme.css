@@ -1548,3 +1548,64 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main>#informationen .family-questions details.site-disclosure{animation:none!important}
 }
+
+
+/* Refine the question bubbles to the lighter hand-drawn Pinterest reference. */
+#main>#informationen .family-questions{gap:17px!important}
+#main>#informationen .family-questions details.site-disclosure{
+  width:min(100%,560px)!important;margin-inline:auto!important;
+  min-height:139px!important;padding:5px 0 11px!important;
+  animation-duration:9s!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  min-height:117px!important;height:117px!important;padding:17px 30px!important;
+  justify-content:center!important;box-sizing:border-box!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+  inset:-2% -1%!important;width:102%!important;height:104%!important;
+  filter:drop-shadow(0 3px 0 rgba(89,112,132,.18)) drop-shadow(0 8px 11px rgba(68,139,160,.09))!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud path{
+  fill:#fff!important;stroke:#a8c1d1!important;stroke-width:2.5!important;
+  stroke-linejoin:round!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+  width:min(100%,485px)!important;margin:0 auto!important;text-align:center!important;
+  color:#254356!important;font-size:15px!important;font-weight:400!important;
+  line-height:1.48!important;letter-spacing:0!important
+}
+#main>#informationen .family-questions details.site-disclosure::after{
+  left:20%!important;bottom:-1px!important;width:27px!important;height:28px!important;
+  background:
+    radial-gradient(circle at 72% 8px,#fff 0 5px,#a8c1d1 5.7px 6.4px,transparent 7px),
+    radial-gradient(circle at 30% 22px,#fff 0 2.8px,#a8c1d1 3.4px 4.1px,transparent 4.8px)!important;
+  filter:drop-shadow(0 3px 3px rgba(68,100,122,.10))!important
+}
+#main>#informationen .family-questions details.site-disclosure:nth-child(2)::after{left:44%!important}
+#main>#informationen .family-questions details.site-disclosure:nth-child(3)::after{left:69%!important}
+@keyframes family-thought-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  38%{transform:translate3d(0,-2px,0) rotate(-.1deg)}
+  70%{transform:translate3d(0,-3px,0) rotate(.1deg)}
+}
+@media(max-width:760px){
+  #main>#informationen .family-questions{gap:14px!important}
+  #main>#informationen .family-questions details.site-disclosure{
+    width:100%!important;min-height:124px!important;padding:4px 0 8px!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary{
+    min-height:104px!important;height:104px!important;padding:15px 24px!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+    inset:-2% 0!important;width:100%!important;height:104%!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+    width:min(100%,410px)!important;font-size:14px!important;line-height:1.45!important
+  }
+  #main>#informationen .family-questions details.site-disclosure::after{
+    width:24px!important;height:25px!important;bottom:0!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #main>#informationen .family-questions details.site-disclosure{animation:none!important}
+}
