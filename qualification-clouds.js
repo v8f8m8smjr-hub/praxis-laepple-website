@@ -48,13 +48,13 @@
     "    float upper=clamp((p.y+0.58)*0.75,0.0,1.0);",
     "    float depthLight=clamp(0.70-trans*0.18,0.42,0.78);",
     "    float light=clamp(0.48+upper*0.39+depthLight*0.22,0.0,1.0);",
-    "    vec3 cloudColor=mix(vec3(0.56,0.68,0.77),vec3(1.0,0.995,0.985),light);",
+    "    vec3 cloudColor=mix(vec3(0.78,0.86,0.92),vec3(1.0,0.998,0.99),light);",
     "    float a=density*0.145;",
     "    sum.rgb+=trans*a*cloudColor;",
     "    trans*=1.0-a;",
     "  }",
     "  float alpha=1.0-trans;",
-    "  gl_FragColor=vec4(sum.rgb,alpha);",
+    "  gl_FragColor=vec4(sum.rgb/max(alpha,0.001),alpha);",
     "}"
   ].join("\n");
 
