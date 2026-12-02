@@ -2172,3 +2172,38 @@ body{font-size:var(--site-size-body)!important}
 @media(max-width:360px){
   #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:540px!important}
 }
+
+
+/* Mobile overflow repair, clearer hero spacing and matching process numbers. */
+#main>.hero#start .hero-actions{margin-top:58px!important}
+#main .process-steps article h3{color:#254657!important}
+#main .process-steps h3 .process-number{color:#254657!important}
+@media(max-width:760px){
+  #main>.hero#start .hero-actions{margin-top:100px!important}
+  .site-header:not(.legal-header){min-height:84px!important;padding:9px 18px!important}
+  #main>#person .person-layout{
+    width:calc(100% - 36px)!important;max-width:560px!important;margin-inline:auto!important;
+    grid-template-columns:minmax(0,1fr)!important;gap:30px!important
+  }
+  #main>#person .person-layout>*,
+  #main>#person .person-intro,
+  #main>#person .person-bio,
+  #main>#person .person-visual,
+  #main>#person .person-image,
+  #main>#person .timeline,
+  #main>#person .timeline-item,
+  #main>#person .qualification-extras,
+  #main>#person .qualification-cloud-grid{
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important
+  }
+  #main>#person .person-visual{width:100%!important;margin-inline:0!important}
+  #main>#person .person-image{display:block!important;width:100%!important;height:auto!important}
+  #main>#person .person-intro,#main>#person .person-bio{grid-column:1!important;width:100%!important}
+  #main>#person .timeline,#main>#person .timeline-item,#main>#person .qualification-extras,#main>#person .qualification-cloud-grid{
+    width:100%!important;grid-template-columns:minmax(0,1fr)!important
+  }
+  #main>#person .timeline-item>*,
+  #main>#person .person-bio h2,
+  #main>#person .person-bio p,
+  #main>#person .qualification-cloud-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+}
