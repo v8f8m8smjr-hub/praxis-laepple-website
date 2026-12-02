@@ -1207,3 +1207,29 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 #main>#informationen .family-questions details.site-disclosure::before{content:none!important}
 #main>#informationen .family-questions details.site-disclosure>summary,
 #main>#informationen .family-questions details.site-disclosure>p{background:transparent!important}
+
+
+/* Inline cloud artwork spans the complete question summary. */
+#main>#informationen .family-questions details.site-disclosure{
+  background-color:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;filter:none!important
+}
+#main>#informationen .family-questions details.site-disclosure::before{content:none!important}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  position:relative!important;display:flex!important;align-items:center!important;
+  width:100%!important;box-sizing:border-box!important;white-space:normal!important;
+  background:transparent!important;border:0!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;z-index:0!important;
+  overflow:visible!important;pointer-events:none!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-cloud path{
+  fill:#fff!important;stroke:#cfe7ef!important;stroke-width:3!important;stroke-linejoin:round!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary .family-question-copy{
+  position:relative!important;z-index:1!important;display:block!important;width:100%!important;
+  color:#193849!important;text-align:left!important
+}
+#main>#informationen .family-questions details.site-disclosure>summary::-webkit-details-marker{display:none!important}
