@@ -1056,7 +1056,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 #main .qualification-cloud-content li{
   display:grid!important;grid-template-columns:12px minmax(0,1fr)!important;column-gap:5px!important;
-  width:min(100%,360px)!important;max-width:100%!important;margin:0 auto!important;
+  width:100%!important;max-width:100%!important;margin:0 auto!important;
   padding:0!important;text-align:left!important;line-height:1.42!important
 }
 #main .qualification-cloud-content li::before{content:none!important;display:none!important}
