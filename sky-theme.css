@@ -1839,6 +1839,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 
 
 
+
 /* Three gentle stages of a flower growing with the treatment process. */
 #main .process-character:before{display:none!important}
 #main .process-character .flower-stage{
@@ -1847,39 +1848,79 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 #main .process-character .flower-stroke{
   stroke-dasharray:180;stroke-dashoffset:180;
-  transition:stroke-dashoffset 1.05s cubic-bezier(.35,.05,.2,1)
+  transition:stroke-dashoffset 1s cubic-bezier(.35,.05,.2,1)
 }
 #main .process-step.is-visible .flower-stroke{stroke-dashoffset:0}
 #main .process-character .flower-ground{stroke-dasharray:90;stroke-dashoffset:90}
+#main .process-character .flower-seed{
+  transform-box:fill-box;transform-origin:center;opacity:.5;transform:scale(.5)
+}
+#main .process-step.is-visible .flower-seed{animation:seed-settle .65s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes seed-settle{
+  0%{opacity:.5;transform:translateY(3px) scale(.5)}
+  70%{opacity:1;transform:translateY(-1px) scale(1.13)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+#main .process-character .flower-stem{stroke-dasharray:180;stroke-dashoffset:180}
+#main .process-step.is-visible .flower-stem{animation:stem-rise 1.15s cubic-bezier(.35,.05,.2,1) .12s both}
+@keyframes stem-rise{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
 #main .process-character .flower-leaf{
-  transform-box:fill-box;transform-origin:bottom center;opacity:.38;
-  transform:scale(.72);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)
+  transform-box:fill-box;transform-origin:bottom center;opacity:.25;
+  transform:scale(.3) rotate(-20deg)
 }
-#main .process-step.is-visible .flower-leaf{opacity:1;transform:scale(1);transition-delay:.42s}
-#main .process-character .flower-leaf--right{transition-delay:.58s}
-#main .process-character .flower-seed{transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s ease}
-#main .process-step.is-visible .flower-seed{transform:scale(.72);opacity:.65}
+#main .process-step.is-visible .flower-leaf{animation:leaf-unfurl .8s cubic-bezier(.2,.8,.2,1) .52s both}
+#main .process-character .flower-leaf--right{transform-origin:bottom left}
+#main .process-step.is-visible .flower-leaf--right{animation-delay:.72s}
+@keyframes leaf-unfurl{
+  0%{opacity:.25;transform:scale(.3) rotate(-20deg)}
+  75%{opacity:1;transform:scale(1.08) rotate(4deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
 #main .process-character .flower-bud{
-  transform-box:fill-box;transform-origin:center bottom;opacity:.45;
-  transform:scale(.78);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)
+  transform-box:fill-box;transform-origin:center bottom;opacity:.3;
+  transform:translateY(5px) scale(.5)
 }
-#main .process-step.is-visible .flower-bud{opacity:1;transform:scale(1);transition-delay:.55s}
+#main .process-step.is-visible .flower-bud{animation:bud-grow .95s cubic-bezier(.2,.8,.2,1) .75s both,bud-sway 5.2s ease-in-out 2s infinite}
+@keyframes bud-grow{
+  0%{opacity:.3;transform:translateY(5px) scale(.5)}
+  78%{opacity:1;transform:translateY(-1px) scale(1.08)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bud-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
 #main .process-character .flower-head{
-  transform-box:fill-box;transform-origin:center;opacity:.3;
-  transform:scale(.56) rotate(-16deg);transition:opacity .75s ease,transform .9s cubic-bezier(.2,.8,.2,1)
+  transform-box:fill-box;transform-origin:center;opacity:.2;
+  transform:scale(.45) rotate(-24deg)
 }
-#main .process-step.is-visible .flower-head{
-  opacity:1;transform:scale(1) rotate(0);transition-delay:.65s;
-  animation:flower-head-bloom 6.8s ease-in-out 1.5s infinite
+#main .process-step.is-visible .flower-head{animation:flower-arrive 1.25s cubic-bezier(.2,.8,.2,1) .55s both,flower-head-breathe 6.2s ease-in-out 1.9s infinite}
+@keyframes flower-arrive{
+  0%{opacity:.2;transform:scale(.45) rotate(-24deg)}
+  78%{opacity:1;transform:scale(1.08) rotate(4deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
 }
-@keyframes flower-head-bloom{
+#main .process-character .flower-petals{
+  transform-box:fill-box;transform-origin:center;opacity:.15;
+  transform:scale(.22) rotate(-30deg)
+}
+#main .process-step.is-visible .flower-petals{animation:petals-open 1.35s cubic-bezier(.2,.8,.2,1) .82s both}
+@keyframes petals-open{
+  0%{opacity:.15;transform:scale(.22) rotate(-30deg)}
+  78%{opacity:1;transform:scale(1.12) rotate(4deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+#main .process-character .flower-center{
+  transform-box:fill-box;transform-origin:center;opacity:.2;transform:scale(.35)
+}
+#main .process-step.is-visible .flower-center{animation:center-appear .5s ease 1.45s both}
+@keyframes center-appear{to{opacity:1;transform:scale(1)}}
+@keyframes flower-head-breathe{
   0%,100%{transform:scale(1) rotate(0)}
-  50%{transform:scale(1.035) rotate(1.5deg)}
+  50%{transform:scale(1.025) rotate(1deg)}
 }
 @media(prefers-reduced-motion:reduce){
   #main .process-character .flower-stroke{stroke-dashoffset:0!important;transition:none!important}
   #main .process-character .flower-leaf,#main .process-character .flower-bud,
-  #main .process-character .flower-head,#main .process-character .flower-seed{
+  #main .process-character .flower-head,#main .process-character .flower-seed,
+  #main .process-character .flower-petals,#main .process-character .flower-center{
     opacity:1!important;transform:none!important;animation:none!important;transition:none!important
   }
 }
