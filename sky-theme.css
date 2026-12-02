@@ -1688,3 +1688,32 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   #main>#informationen .family-questions details.site-disclosure>summary::after,
   #main>#informationen .family-questions details.site-disclosure>p{transition:none!important}
 }
+
+
+/* Flat walking characters inspired by the Loop Parade reference. */
+#main .process-character .walk-character{
+  transform-box:fill-box;transform-origin:center bottom;
+  animation:walk-character-bob 1.65s ease-in-out infinite
+}
+#main .process-character .walk-character--second{animation-delay:-.82s}
+#main .process-character .walk-arm,
+#main .process-character .walk-leg{
+  transform-box:fill-box;transform-origin:top center
+}
+#main .process-character .walk-arm--left{animation:walk-arm-left 1.3s ease-in-out infinite}
+#main .process-character .walk-arm--right{animation:walk-arm-right 1.3s ease-in-out infinite}
+#main .process-character .walk-leg--one{animation:walk-leg-one 1.3s ease-in-out infinite}
+#main .process-character .walk-leg--two{animation:walk-leg-two 1.3s ease-in-out infinite}
+#main .process-character--conversation .walk-character--second .walk-arm,
+#main .process-character--conversation .walk-character--second .walk-leg{animation-delay:-.65s}
+#main .process-character--practice .walk-character{animation-duration:1.9s}
+@keyframes walk-character-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes walk-arm-left{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-9deg)}}
+@keyframes walk-arm-right{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg)}}
+@keyframes walk-leg-one{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(10deg)}}
+@keyframes walk-leg-two{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){
+  #main .process-character .walk-character,
+  #main .process-character .walk-arm,
+  #main .process-character .walk-leg{animation:none!important}
+}
