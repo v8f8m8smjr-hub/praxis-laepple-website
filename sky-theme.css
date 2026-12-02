@@ -2296,3 +2296,16 @@ body{font-size:var(--site-size-body)!important}
 @media(max-width:760px){
   #main .qualification-cloud-card--memberships .qualification-cloud-content .qualification-cloud-shape--mobile{left:-2%!important;width:104%!important}
 }
+
+
+/* Recenter the hero headline between the upper and lower cloud banks. */
+#main>#start .hero-copy h1{transform:translateY(60px)!important}
+
+/* The third process step uses the same type size as the first two. */
+#main .process-steps .process-step--practice h3{font-size:21px!important;white-space:nowrap!important}
+
+/* Reduce only the supporting career descriptions; keep station headings unchanged. */
+#main .timeline-item p{font-size:13px!important;line-height:1.55!important}
+
+/* Smooth white lobes widen the membership silhouette at the two crowded rows. */
+#main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
