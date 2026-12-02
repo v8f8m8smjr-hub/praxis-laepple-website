@@ -1841,3 +1841,82 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 
 
 
+
+/* Plain, serif step numbers matching the main welcome heading. */
+#main .process-character.process-number::before{display:none!important}
+#main .process-character.process-number{
+  display:grid!important;place-items:center!important;flex:none!important;
+  width:144px!important;height:128px!important;margin:0 auto 12px!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+  color:#4e3b32!important;font-family:var(--serif)!important;font-size:clamp(44px,4.2vw,52px)!important;
+  font-weight:400!important;line-height:1!important;letter-spacing:-.035em!important
+}
+#main .process-character.process-number span{display:block!important;color:inherit!important;font:inherit!important;line-height:1!important}
+#main .process-step--contact{--sequence-delay:.05s}
+#main .process-step--conversation{--sequence-delay:.32s}
+#main .process-step--practice{--sequence-delay:.59s}
+@media(prefers-reduced-motion:no-preference){
+  #main .process-character.process-number span{opacity:0;transform:translateY(7px)}
+  #main .process-step.is-visible .process-character.process-number span{
+    animation:plain-number-enter .55s cubic-bezier(.2,.7,.25,1) var(--sequence-delay,0s) both
+  }
+}
+@keyframes plain-number-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  #main .process-character.process-number{width:124px!important;height:106px!important;margin-bottom:7px!important;font-size:44px!important}
+}
+
+/* Give the membership list comfortable top and bottom padding in a rounded, undistorted cloud. */
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    position:relative!important;box-sizing:border-box!important;min-height:340px!important;height:auto!important;
+    padding:20px 12px!important;display:grid!important;place-items:center!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;
+    box-sizing:border-box!important;width:120%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;
+    transform:translate(-50%,-50%)!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
+    position:relative!important;width:88%!important;max-width:100%!important;margin:0 auto!important;padding:0!important;
+    text-align:left!important;box-sizing:border-box!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .mini-label{
+    margin:0 0 10px!important;text-align:center!important;font-size:10px!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{
+    display:grid!important;gap:8px!important;width:100%!important;margin:0!important;padding:0!important;list-style:none!important;border:0!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    display:grid!important;grid-template-columns:10px minmax(0,1fr)!important;column-gap:5px!important;align-items:start!important;
+    width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+    border:0!important;border-bottom:0!important;box-shadow:none!important;
+    font-size:12px!important;line-height:1.38!important;overflow-wrap:anywhere!important;word-break:normal!important;hyphens:auto!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li::before,
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li::after{content:none!important;display:none!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li>span:last-child{
+    display:block!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li:first-child{margin-top:3px!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li:last-child{margin-bottom:3px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-phone-drift 8s ease-in-out 0s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:qualification-cloud-phone-drift 8s ease-in-out -2.66s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation:qualification-cloud-phone-drift 8s ease-in-out -5.33s infinite!important}
+}
+@keyframes qualification-cloud-phone-drift{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(5px,-12px,0) rotate(.6deg)}
+  50%{transform:translate3d(0,-18px,0) rotate(0)}
+  75%{transform:translate3d(-5px,-10px,0) rotate(-.6deg)}
+}
+@media(max-width:360px){#main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:350px!important}}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){animation:qualification-cloud-phone-reduced 10s ease-in-out 0s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){animation:qualification-cloud-phone-reduced 10s ease-in-out -3.33s infinite!important}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){animation:qualification-cloud-phone-reduced 10s ease-in-out -6.66s infinite!important}
+}
+@keyframes qualification-cloud-phone-reduced{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2px,0)}}
+@media(prefers-reduced-motion:reduce){
+  #main .process-character.process-number span{opacity:1!important;transform:none!important;animation:none!important}
+}
