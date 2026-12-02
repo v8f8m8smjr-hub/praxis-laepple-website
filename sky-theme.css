@@ -1006,3 +1006,44 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 /* Keep the transition clear of the final treatment card and the free-spaces line. */
 #main>.cloud-transition{margin-top:0!important}
 @media(max-width:760px){#main>.cloud-transition{margin-top:0!important}}
+
+
+/* Consistent justified prose throughout the public pages. */
+#main p,#main li,#main dd,
+.legal-page p,.legal-page li,.legal-page dd,
+.site-footer p{
+  text-align:justify!important;text-justify:inter-word!important;hyphens:auto!important
+}
+/* Keep short text centered in the decorative qualification clouds. */
+#main .qualification-cloud-content p{text-align:center!important;hyphens:manual!important}
+
+/* Restore clear bullets in qualification and membership lists. */
+#main .qualification-cloud-content ul{
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;
+  list-style:none!important;padding:0!important
+}
+#main .qualification-cloud-content li{
+  position:relative!important;width:fit-content!important;max-width:100%!important;
+  margin:0!important;padding:0 0 0 1.15em!important;text-align:left!important;
+  line-height:1.45!important
+}
+#main .qualification-cloud-content li::before{
+  content:"•"!important;position:absolute!important;left:0!important;top:0!important;
+  color:#52869a!important;font-size:1.1em!important;line-height:1.35!important
+}
+#main .qualification-cloud-content li+li{margin-top:5px!important}
+
+/* Give the membership list enough room on narrow phone screens. */
+@media(max-width:760px){
+  #main .qualification-extras.qualification-cloud-grid{padding:18px!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    min-height:360px!important;height:360px!important;padding:28px 14px!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content{width:min(80%,340px)!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content li{
+    font-size:11px!important;line-height:1.28!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
+    inset:-6% -6%!important;width:112%!important;height:112%!important
+  }
+}
