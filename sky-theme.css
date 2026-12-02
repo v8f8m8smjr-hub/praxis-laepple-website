@@ -420,3 +420,19 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 /* Align the study-period label with the other timeline dates. */
 #main .timeline-date{text-align:left!important;justify-content:flex-start!important;justify-self:start!important}
+
+
+/* Softer reference cloud photography with a visible, unhurried 3D turn. */
+#main .qualification-extras .qualification-sky{
+  filter:drop-shadow(0 16px 20px rgba(58,105,129,.12))!important;
+  animation-duration:36s!important;
+  animation-timing-function:ease-in-out!important;
+}
+#main .qualification-extras .qualification-sky--skills{animation-duration:31s!important}
+#main .qualification-extras .qualification-sky--languages{animation-duration:38s!important}
+#main .qualification-extras .qualification-sky--memberships{animation-duration:34s!important}
+@keyframes qualification-cloud-turn{
+  0%{transform:perspective(900px) translate3d(-4px,5px,0) rotateY(-8deg) rotateZ(-2.2deg) scale(.985)}
+  50%{transform:perspective(900px) translate3d(3px,-4px,0) rotateY(1deg) rotateZ(.4deg) scale(1.02)}
+  100%{transform:perspective(900px) translate3d(-2px,4px,0) rotateY(8deg) rotateZ(2.2deg) scale(1)}
+}
