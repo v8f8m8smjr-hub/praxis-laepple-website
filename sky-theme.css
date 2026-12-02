@@ -857,3 +857,18 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 .site-footer .footer-top:hover{transform:translateY(-2px)!important;background:#fff!important;box-shadow:0 10px 22px rgba(49,102,124,.15)!important}
 @keyframes footer-arrow-rise{0%,100%{transform:translateY(2px);opacity:.72}50%{transform:translateY(-3px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.site-footer .footer-top,.site-footer .footer-top svg{animation:none!important;transition:none!important}}
+
+/* A clear powder-blue sky behind the newly modeled cloud forms. */
+#main .qualification-extras .qualification-sky{
+  border-radius:20px 20px 14px 14px!important;
+  background:linear-gradient(180deg,#c3e1ef 0%,#d1e9f2 54%,#e6f3f4 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -12px 20px rgba(90,151,177,.08)!important;
+  overflow:hidden!important;
+}
+#main .qualification-extras .qualification-sky-cloud{display:none!important;animation:none!important}
+#main .qualification-extras .qualification-sky--webgl-active{
+  background:linear-gradient(180deg,#c3e1ef 0%,#d1e9f2 54%,#e6f3f4 100%)!important;
+}
+@media(max-width:760px){
+  #main .qualification-extras .qualification-sky{height:112px!important}
+}
