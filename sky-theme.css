@@ -567,3 +567,19 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
 }
+
+
+/* Remove remaining numbered-step background fills that overrode the open layout. */
+#main .process-steps article:nth-child(2),
+#main .process-steps article:nth-child(3),
+#main .process-steps article:nth-child(2):hover,
+#main .process-steps article:nth-child(3):hover{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+#main .process-steps article:hover,
+#main .process-steps article:nth-child(2):hover,
+#main .process-steps article:nth-child(3):hover{
+  transform:none!important;border-color:rgba(79,159,192,.18)!important;
+  box-shadow:none!important;
+}
