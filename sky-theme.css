@@ -625,3 +625,11 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 @media(prefers-reduced-motion:reduce){
   #main .qualification-extras .qualification-sky{animation:none!important;transform:none!important}
 }
+
+/* Keep each animated cloud centered inside its column on phones. */
+@media(max-width:760px){
+  #main .qualification-extras .qualification-sky{inset:-8% 0!important}
+}
+@media(max-width:520px){
+  #main .qualification-extras .qualification-sky{inset:-10% 0!important}
+}
