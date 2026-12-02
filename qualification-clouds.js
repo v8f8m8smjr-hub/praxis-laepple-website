@@ -73,7 +73,7 @@
     "  vec3 cloudColor=mix(vec3(0.66,0.78,0.89),vec3(1.0,0.999,0.99),light);",
     "  float grain=(detail-0.5)*0.022+(micro-0.5)*0.014;",
     "  cloudColor=clamp(cloudColor+vec3(grain),0.0,1.0);",
-    "  float edge=smoothstep(-0.02,0.07,normal.z);",
+    "  float edge=smoothstep(-0.02,0.07,dot(normal,vec3(sa,0.0,ca)));",
     "  gl_FragColor=vec4(cloudColor,edge);",
     "}"
   ].join("\n");
