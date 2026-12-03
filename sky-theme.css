@@ -2372,3 +2372,13 @@ body{font-size:var(--site-size-body)!important}
   .site-header .brand-copy,.site-header .brand-copy .brand-location{position:relative!important;z-index:1002!important;}
   .site-header .site-nav{z-index:1001!important;background:rgba(247,252,254,.99)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;}
 }
+
+
+/* Round the lower corners of the open mobile navigation panel. */
+@media(max-width:760px){
+  .site-header .site-nav{border-radius:0 0 22px 22px!important;overflow:hidden!important}
+}
+
+/* Give the return arrow room after the text on legal pages. */
+.legal-page .legal-document .legal-back a{gap:12px!important}
+.legal-page .legal-document .legal-back a .legal-back-arrow{margin-left:4px!important}
