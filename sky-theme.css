@@ -2189,6 +2189,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 
 /* Membership cloud: one silhouette, with its text kept inside the safe center. */
+#main .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{display:none!important}
 @media(min-width:761px){
   #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
     width:min(68%,310px)!important;max-width:310px!important;margin-inline:auto!important
