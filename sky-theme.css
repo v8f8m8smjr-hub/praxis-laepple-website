@@ -2013,7 +2013,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 
 /* Consolidated final refinements: hero and welcome copy. */
-@media(min-width:761px){#main>#start .hero-actions{margin-top:176px!important}}
+@media(min-width:761px){#main>#start .hero-actions{margin-top:252px!important}}
 #main>#start .hero-copy{transform:translateY(28px)!important}
 #main>#start .hero-copy h1{transform:translateY(60px)!important}
 #main>#start .hero-copy .eyebrow,
