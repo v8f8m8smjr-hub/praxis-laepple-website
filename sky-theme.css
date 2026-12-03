@@ -2439,3 +2439,23 @@ body{font-size:var(--site-size-body)!important}
   50%{transform:translateY(4px)}
 }
 @media(prefers-reduced-motion:reduce){#main>#kontakt .contact-download-arrow{animation:none!important}}
+
+
+/* Give the information clouds a wider, continuous, even drift. */
+@media(prefers-reduced-motion:no-preference){
+  #main .qualification-cloud-grid .qualification-cloud-card{
+    animation-name:qualification-cloud-float-smooth!important;
+    animation-duration:20s!important;
+    animation-timing-function:linear!important;
+  }
+}
+@keyframes qualification-cloud-float-smooth{
+  0%,100%{transform:translate3d(0,7px,0) rotate(0)}
+  12.5%{transform:translate3d(8.5px,5px,0) rotate(.2deg)}
+  25%{transform:translate3d(12px,0,0) rotate(.35deg)}
+  37.5%{transform:translate3d(8.5px,-5px,0) rotate(.2deg)}
+  50%{transform:translate3d(0,-7px,0) rotate(0)}
+  62.5%{transform:translate3d(-8.5px,-5px,0) rotate(-.2deg)}
+  75%{transform:translate3d(-12px,0,0) rotate(-.35deg)}
+  87.5%{transform:translate3d(-8.5px,5px,0) rotate(-.2deg)}
+}
