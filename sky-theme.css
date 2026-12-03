@@ -2363,3 +2363,12 @@ body{font-size:var(--site-size-body)!important}
 @media(max-width:760px){
   .site-header .site-nav{top:calc(100% + 8px)!important}
 }
+
+
+/* Keep the mobile menu and the complete brand block above the hero treatment grid. */
+@media(max-width:760px){
+  .site-header{z-index:1000!important;overflow:visible!important;background:rgba(247,252,254,.98)!important;}
+  .site-header .brand{position:relative!important;z-index:1002!important;}
+  .site-header .brand-copy,.site-header .brand-copy .brand-location{position:relative!important;z-index:1002!important;}
+  .site-header .site-nav{z-index:1001!important;background:rgba(247,252,254,.99)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;}
+}
