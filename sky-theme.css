@@ -2400,3 +2400,26 @@ body{font-size:var(--site-size-body)!important}
 /* Move the return arrow farther from the final letter of the link. */
 .legal-page .legal-document .legal-back a{gap:12px!important}
 .legal-page .legal-document .legal-back a .legal-back-arrow{margin-left:16px!important}
+
+
+/* Keep separators inside the urgent-help card in the same cool blue palette. */
+#main #krisenhilfe .crisis-priority{border-bottom-color:rgba(88,157,184,.32)!important}
+#main #krisenhilfe .crisis-audiences .crisis-local{border-top-color:rgba(88,157,184,.32)!important}
+#main #krisenhilfe .crisis-priority p{border-color:rgba(88,157,184,.32)!important}
+
+/* Let the three qualification clouds drift slowly, with small shared-space nudges. */
+@media(prefers-reduced-motion:no-preference){
+  #main .qualification-cloud-grid .qualification-cloud-card{animation-duration:14s!important;will-change:transform}
+}
+@keyframes qualification-cloud-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  22%{transform:translate3d(5px,-4px,0) rotate(.35deg)}
+  43%{transform:translate3d(8px,1px,0) rotate(.15deg)}
+  66%{transform:translate3d(3px,4px,0) rotate(-.25deg)}
+  84%{transform:translate3d(-4px,2px,0) rotate(-.35deg)}
+}
+
+/* Use the page's regular sans face for all three treatment step headings. */
+#main .process-steps article h3,
+#main .process-steps article h3 .process-number,
+#main .process-steps article h3 .process-note{font-family:var(--sans)!important}
