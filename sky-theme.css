@@ -2423,3 +2423,19 @@ body{font-size:var(--site-size-body)!important}
 #main .process-steps article h3,
 #main .process-steps article h3 .process-number,
 #main .process-steps article h3 .process-note{font-family:var(--sans)!important}
+
+
+/* A gentle, clear down cue for the first-appointment documents on phones. */
+@media(max-width:760px){
+  #main>#kontakt .contact-download-jump{display:inline-flex!important;align-items:center!important;gap:12px!important}
+  #main>#kontakt .contact-download-arrow{display:block!important;flex:none!important;width:38px!important;height:38px!important;overflow:visible!important;fill:none!important;stroke:#3984a2!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  #main>#kontakt .contact-download-arrow circle{fill:rgba(255,255,255,.55)!important;stroke:rgba(57,132,162,.42)!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  #main>#kontakt .contact-download-arrow{animation:contact-download-float 2.8s ease-in-out infinite!important}
+}
+@keyframes contact-download-float{
+  0%,100%{transform:translateY(-1px)}
+  50%{transform:translateY(4px)}
+}
+@media(prefers-reduced-motion:reduce){#main>#kontakt .contact-download-arrow{animation:none!important}}
