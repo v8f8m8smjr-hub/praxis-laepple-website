@@ -2441,11 +2441,11 @@ body{font-size:var(--site-size-body)!important}
 @media(prefers-reduced-motion:reduce){#main>#kontakt .contact-download-arrow{animation:none!important}}
 
 
-/* Give the information clouds a wider, continuous, even drift. */
+/* Keep the information clouds in a continuous, gently paced drift. */
 @media(prefers-reduced-motion:no-preference){
   #main .qualification-cloud-grid .qualification-cloud-card{
     animation-name:qualification-cloud-float-smooth!important;
-    animation-duration:20s!important;
+    animation-duration:11s!important;
     animation-timing-function:linear!important;
   }
 }
