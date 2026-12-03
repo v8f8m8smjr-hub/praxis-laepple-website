@@ -2336,3 +2336,24 @@ body{font-size:var(--site-size-body)!important}
 @media(max-width:760px){
   #main .process-detail{width:calc(100% + 16px)!important;margin-right:-16px!important}
 }
+
+
+/* Bring the mobile name and degree line closer to the portrait. */
+@media(max-width:760px){
+  #main>#person .person-intro{transform:translateY(12px)!important}
+}
+
+/* Replace the drop and wobble with a quiet, clearly visible rise on scroll. */
+@media(prefers-reduced-motion:no-preference){
+  #main .process-steps .process-step.is-visible h3 .process-number{
+    animation:process-number-gentle-rise .62s cubic-bezier(.22,.72,.28,1) var(--sequence-delay,0s) both!important
+  }
+}
+@keyframes process-number-gentle-rise{
+  0%{opacity:0;transform:translateY(8px) scale(.96)}
+  68%{opacity:1;transform:translateY(-1px) scale(1.015)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-steps h3 .process-number{opacity:1!important;transform:none!important;animation:none!important}
+}
