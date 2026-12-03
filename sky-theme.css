@@ -2428,7 +2428,7 @@ body{font-size:var(--site-size-body)!important}
 /* A gentle, clear down cue for the first-appointment documents on phones. */
 @media(max-width:760px){
   #main>#kontakt .contact-download-jump{display:inline-flex!important;align-items:center!important;gap:12px!important}
-  #main>#kontakt .contact-download-arrow{display:block!important;flex:none!important;width:24px!important;height:24px!important;overflow:visible!important;fill:none!important;stroke:#3984a2!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  #main>#kontakt .contact-download-arrow{display:block!important;flex:none!important;width:20px!important;height:20px!important;overflow:visible!important;fill:none!important;stroke:#3984a2!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
   #main>#kontakt .contact-download-arrow circle{fill:rgba(255,255,255,.55)!important;stroke:rgba(57,132,162,.42)!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
