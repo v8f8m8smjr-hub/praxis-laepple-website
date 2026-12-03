@@ -1979,372 +1979,110 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 @keyframes inline-number-enter{to{opacity:1;transform:translateY(0)}}
 
-/* Black lettering keeps the hero introduction clear over the clouds. */
-#start .hero-copy .eyebrow,
-#start .hero-copy .hero-intro{color:#111!important}
-
-/* Extra vertical room and a rounded square silhouette keep all membership lines inside the cloud. */
+/* Consolidated final refinements: navigation and page layout. */
+.site-header{
+  background:rgba(247,252,254,.99)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important
+}
 @media(max-width:760px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
-    min-height:420px!important;padding:24px 12px!important
+  .site-header:not(.legal-header){
+    box-sizing:border-box!important;min-height:84px!important;height:auto!important;
+    padding:9px 18px!important;background:rgba(255,255,255,.96)!important
   }
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape{
-    left:-15%!important;top:0!important;width:130%!important;height:100%!important;
-    right:auto!important;bottom:auto!important;transform:none!important
-  }
+  .site-header:not(.legal-header) .brand-copy{line-height:1.3!important}
+  .site-header:not(.legal-header) .brand-copy strong{display:block!important}
+  .site-header:not(.legal-header) .brand-copy small{line-height:1.22!important}
+  .site-header .site-nav{top:calc(100% + 8px)!important;z-index:1001!important;background:rgba(247,252,254,.99)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-radius:0 0 22px 22px!important;overflow:hidden!important}
+  .site-header{z-index:1000!important;overflow:visible!important;background:rgba(247,252,254,.98)!important}
+  .site-header .brand{position:relative!important;z-index:1002!important}
+  .site-header .brand-copy,.site-header .brand-copy .brand-location{position:relative!important;z-index:1002!important}
 }
-@media(max-width:360px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:430px!important}
-}
-
-/* Increase specificity over the hero's white eyebrow style. */
-#main > #start .hero-copy .eyebrow,
-#main > #start .hero-copy .hero-intro{color:#111!important}
-
-
-/* Mobile membership cloud stays inside its card while retaining generous reading space. */
-#main .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{display:none!important}
-@media(max-width:760px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
-    position:relative!important;box-sizing:border-box!important;min-height:440px!important;height:auto!important;
-    padding:24px 12px!important;display:grid!important;place-items:center!important;overflow:hidden!important
-  }
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{display:none!important}
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{
-    display:block!important;position:absolute!important;z-index:-1!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
-    width:100%!important;height:100%!important;max-width:none!important;transform:none!important;inset:auto!important
-  }
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
-    position:relative!important;z-index:1!important;width:88%!important;max-width:100%!important;margin:0 auto!important;
-    padding:12px 0!important;box-sizing:border-box!important;text-align:left!important
-  }
-  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
-    font-size:13px!important;line-height:1.4!important
-  }
-}
-@media(max-width:360px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:460px!important}
-}
-
-/* Match the step labels to their numbers and give the numbers a soft drop-and-wobble on scroll. */
-#main .process-steps article h3{
-  font-family:var(--serif)!important;font-weight:400!important
-}
-#main .process-steps h3 .process-number{
-  font-family:var(--serif)!important;transform-origin:50% 100%!important
-}
-@media(prefers-reduced-motion:no-preference){
-  #main .process-steps h3 .process-number{opacity:0;transform:translateY(-22px) rotate(0) scale(.94)}
-  #main .process-steps .process-step.is-visible h3 .process-number{
-    animation:process-number-drop-wobble .88s cubic-bezier(.22,.82,.28,1.12) var(--sequence-delay,0s) both!important
-  }
-}
-@keyframes process-number-drop-wobble{
-  0%{opacity:0;transform:translateY(-22px) rotate(0) scale(.94)}
-  56%{opacity:1;transform:translateY(3px) rotate(0) scale(1.04)}
-  68%{transform:translateY(-1px) rotate(-8deg) scale(1)}
-  79%{transform:translateY(0) rotate(6deg)}
-  89%{transform:translateY(0) rotate(-3deg)}
-  96%{transform:translateY(0) rotate(1.5deg)}
-  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  #main .process-steps h3 .process-number{opacity:1!important;transform:none!important;animation:none!important}
-}
-
-/* Keep the legal header's contact button beside, not over, the practice descriptor. */
-.legal-page .legal-header{
-  box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:12px!important
-}
+.legal-page .legal-header{box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:12px!important}
 .legal-page .legal-header .brand{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 84px)!important}
 .legal-page .legal-header .brand-copy{flex:1 1 auto!important;min-width:0!important}
-.legal-page .legal-header .brand-copy small{
-  display:block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.15!important
-}
-.legal-page .legal-header>.button-dark{
-  position:relative!important;z-index:5!important;flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important
-}
+.legal-page .legal-header .brand-copy small{display:block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.15!important}
+.legal-page .legal-header>.button-dark{position:relative!important;z-index:5!important;flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important}
 @media(max-width:760px){
   .legal-page .legal-header{width:calc(100% - 24px)!important;padding:9px 12px!important;gap:8px!important}
   .legal-page .legal-header .brand{gap:8px!important;max-width:calc(100% - 76px)!important}
   .legal-page .legal-header .brand-mark{flex:0 0 30px!important;width:30px!important;height:30px!important}
   .legal-page .legal-header .brand-copy small{font-size:8.5px!important;letter-spacing:.02em!important;line-height:1.12!important}
   .legal-page .legal-header>.button-dark{margin-left:0!important;padding:9px 12px!important}
-  .legal-page.privacy-page .legal-document>h1{
-    font-size:clamp(23px,7.6vw,34px)!important;letter-spacing:-.045em!important;white-space:nowrap!important
-  }
+  .legal-page.privacy-page .legal-document>h1{font-size:clamp(23px,7.6vw,34px)!important;letter-spacing:-.045em!important;white-space:nowrap!important}
 }
 
-
-/* Mobile top banner: add white breathing room around all three brand lines. */
-@media(max-width:760px){
-  .site-header:not(.legal-header){
-    box-sizing:border-box!important;min-height:90px!important;height:auto!important;
-    padding:14px 14px!important;background:rgba(255,255,255,.96)!important
-  }
-  .site-header:not(.legal-header) .brand-copy{line-height:1.3!important}
-  .site-header:not(.legal-header) .brand-copy strong{display:block!important}
-  .site-header:not(.legal-header) .brand-copy small{line-height:1.22!important}
-}
-
-/* Move the hero's introductory copy below the welcome explanation. */
-#main .welcome .welcome-intro{
-  max-width:58ch!important;margin:16px 0 0!important
-}
+/* Consolidated final refinements: hero and welcome copy. */
+#main>#start .hero-copy{transform:translateY(28px)!important}
+#main>#start .hero-copy h1{transform:translateY(60px)!important}
+#main>#start .hero-copy .eyebrow,
+#main>#start .hero-copy .hero-intro{color:#111!important}
+#main .welcome .welcome-intro{max-width:58ch!important;margin:16px 0 0!important}
 #main .welcome .welcome-intro p{margin:0!important;color:#111!important}
-#main .welcome .welcome-ethos{
-  font-family:var(--sans)!important;font-size:16px!important;font-weight:600!important;line-height:1.6!important
-}
-#main .welcome .welcome-intro-text{
-  font-family:var(--sans)!important;font-size:16px!important;font-weight:400!important;line-height:1.75!important
-}
-
-/* The process description and its three step headings share the same black sans font. */
-#main .process-steps article h3{
-  font-family:var(--sans)!important;font-weight:400!important;color:#000!important
-}
-#main .process-steps h3 .process-number{
-  font-family:var(--sans)!important;font-size:1em!important;font-weight:400!important;color:#000!important
-}
-
-/* Make the career toggle plus lighter and less dominant. */
-#main .career-details>summary::after{
-  font-family:var(--sans)!important;font-weight:300!important;color:#286b87!important;
-  -webkit-text-stroke:0!important
-}
-
-/* Add two soft side lobes beside the upper membership bullets on mobile. */
+#main .welcome .welcome-ethos{display:inline!important;font-family:var(--sans)!important;font-size:inherit!important;font-weight:600!important;line-height:1.6!important}
+#main .welcome .welcome-intro-text{font-family:var(--sans)!important;font-size:16px!important;font-weight:400!important;line-height:1.75!important}
 @media(max-width:760px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:470px!important}
+  #main>#start .hero-copy{transform:translateY(28px)!important}
+}
+
+/* Consolidated final refinements: career timeline and qualification clouds. */
+#main .qualification-cloud-card--skills .qualification-cloud-shape,
+#main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
+.career-details .timeline-item h3 .career-org-note{font-size:.88em;font-weight:400;letter-spacing:0}
+#main .timeline-item h3{font-weight:400!important}
+#main .timeline-item p{font-size:13px!important;line-height:1.55!important}
+#main .qualification-cloud-card--skills .qualification-cloud-shape,
+#main .qualification-cloud-card--languages .qualification-cloud-shape{
+  top:-12%!important;right:0!important;bottom:auto!important;left:0!important;width:100%!important;height:112%!important
+}
+#main .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{transform:translateX(-2%)!important}
+#main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
+#main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{row-gap:6px!important}
+@media(max-width:760px){
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships{
+    position:relative!important;box-sizing:border-box!important;min-height:520px!important;height:auto!important;
+    padding:24px 12px!important;display:grid!important;place-items:center!important;overflow:hidden!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{display:none!important}
+  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{
+    display:block!important;position:absolute!important;z-index:-1!important;left:-2%!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:104%!important;height:100%!important;max-width:none!important;transform:none!important;inset:auto!important
+  }
   #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
-    width:88%!important;padding:14px 0!important
+    position:relative!important;z-index:1!important;width:88%!important;max-width:100%!important;margin:0 auto!important;
+    padding:14px 0!important;box-sizing:border-box!important;text-align:left!important
   }
-}
-@media(max-width:360px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:490px!important}
-}
-
-
-/* Shared type scale: section titles, readable body copy and restrained labels. */
-:root{
-  --site-size-body:16px;
-  --site-size-label:13px;
-  --site-size-card-heading:20px;
-  --site-size-section-heading:clamp(34px,4.2vw,50px)
-}
-body{font-size:var(--site-size-body)!important}
-#main .section-kicker,#main .section-kicker span,
-.legal-page .legal-document>.eyebrow{
-  font-size:var(--site-size-label)!important
-}
-#main section h2{
-  font-size:var(--site-size-section-heading)!important;line-height:1.14!important
-}
-#main section h3{
-  font-size:var(--site-size-card-heading)!important;line-height:1.35!important
-}
-#main p:not(.eyebrow),#main li,
-.legal-page .legal-document p,.legal-page .legal-document li{
-  font-size:var(--site-size-body)!important;line-height:1.7!important
-}
-#main .offer-wait-note{font-size:14px!important}
-#main .mini-label{font-size:var(--site-size-label)!important}
-#main .button,.legal-page .button{font-size:14px!important}
-#main .qualification-cloud-content li{font-size:16px!important;line-height:1.42!important}
-#main .qualification-cloud-content .qualification-bullet,
-#main .membership-list li::marker,
-#main li::marker{color:#254657!important}
-#main .offer-section .membership-note .mini-label{color:#254657!important}
-
-/* Keep the joined welcome sentence flowing directly after the colon. */
-#main .welcome .welcome-intro-text{font-size:16px!important;line-height:1.75!important}
-#main .welcome .welcome-ethos{display:inline!important;font-size:inherit!important;font-weight:600!important}
-
-/* Let the larger membership copy breathe inside its taller, vector mobile cloud. */
-@media(max-width:760px){
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:520px!important}
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{width:88%!important;padding:14px 0!important}
-  #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
-    font-size:16px!important;line-height:1.42!important
-  }
-  #main>.hero#start .hero-actions{margin-top:60px!important}
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{font-size:16px!important;line-height:1.42!important}
+  #main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
+  #main>#start .hero-actions{margin-top:258px!important}
 }
 @media(max-width:360px){
   #main .qualification-cloud-grid .qualification-cloud-card--memberships{min-height:540px!important}
 }
 
-
-/* Mobile overflow repair, clearer hero spacing and matching process numbers. */
-#main>.hero#start .hero-actions{margin-top:58px!important}
-#main .process-steps article h3{color:#254657!important}
-#main .process-steps h3 .process-number{color:#254657!important}
-@media(max-width:760px){
-  #main>.hero#start .hero-actions{margin-top:100px!important}
-  .site-header:not(.legal-header){min-height:84px!important;padding:9px 18px!important}
-  #main>#person .person-layout{
-    width:calc(100% - 36px)!important;max-width:560px!important;margin-inline:auto!important;
-    grid-template-columns:minmax(0,1fr)!important;gap:30px!important
-  }
-  #main>#person .person-layout>*,
-  #main>#person .person-intro,
-  #main>#person .person-bio,
-  #main>#person .person-visual,
-  #main>#person .person-image,
-  #main>#person .timeline,
-  #main>#person .timeline-item,
-  #main>#person .qualification-extras,
-  #main>#person .qualification-cloud-grid{
-    min-width:0!important;max-width:100%!important;box-sizing:border-box!important
-  }
-  #main>#person .person-visual{width:100%!important;margin-inline:0!important}
-  #main>#person .person-image{display:block!important;width:100%!important;height:auto!important}
-  #main>#person .person-intro,#main>#person .person-bio{grid-column:1!important;width:100%!important}
-  #main>#person .timeline,#main>#person .timeline-item,#main>#person .qualification-extras,#main>#person .qualification-cloud-grid{
-    width:100%!important;grid-template-columns:minmax(0,1fr)!important
-  }
-  #main>#person .timeline-item>*,
-  #main>#person .person-bio h2,
-  #main>#person .person-bio p,
-  #main>#person .qualification-cloud-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+/* Consolidated final refinements: treatment steps and scroll entrances. */
+#main .process-steps article h3{font-family:var(--sans)!important;font-weight:400!important;color:#254657!important}
+#main .process-steps h3 .process-number{
+  display:inline-block!important;width:auto!important;height:auto!important;margin:0 .45em 0 0!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;font-family:var(--sans)!important;
+  font-size:1em!important;font-weight:400!important;line-height:1!important;letter-spacing:-.035em!important;vertical-align:baseline!important
 }
-@media(max-width:760px){
-  #main>#person .person-bio h2,
-  #main>#person .person-bio h2 span{
-    width:100%!important;max-width:100%!important;min-width:0!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;hyphens:auto!important
-  }
-  #main>#person .person-bio h2{font-size:clamp(20px,6vw,24px)!important;line-height:1.16!important}
-}
-#main .process-steps h3 .process-number{color:inherit!important}
-
-
-/* Feinanpassungen: Hero, Werdegang und dezente Krisenhilfe */
-.career-details .timeline-item h3 .career-org-note {
-  font-size: .88em;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.crisis-note .mini-label { font-size: 12px !important; }
-.crisis-note h2 { font-size: clamp(22px, 2.8vw, 28px) !important; }
-.crisis-note h3 { font-size: 15px !important; }
-.crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
-#main>.hero#start .hero-actions { margin-top: 210px !important; }
-@media (max-width: 760px) {
-  #main>.hero#start .hero-actions { margin-top: 258px !important; }
-}
-
-#main .crisis-note .mini-label { font-size: 12px !important; }
-#main .crisis-note h2 { font-size: clamp(22px, 2.8vw, 28px) !important; }
-#main .crisis-note h3 { font-size: 15px !important; }
-#main .crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
-
-#main #krisenhilfe .crisis-note p { font-size: 14px !important; line-height: 1.62 !important; }
-
-
-/* Move the hero copy into the calm gap between the cloud layers. */
-#main>#start .hero-copy{transform:translateY(28px)!important}
-@media(max-width:760px){#main>#start .hero-copy{transform:translateY(28px)!important}}
-
-/* Let the step numbers settle softly instead of wobbling. */
-@media(prefers-reduced-motion:no-preference){
-  #main .process-steps .process-step.is-visible h3 .process-number{
-    animation:process-number-drop-wobble .78s cubic-bezier(.2,.75,.3,1) var(--sequence-delay,0s) both!important
-  }
-}
-@keyframes process-number-drop-wobble{
-  0%{opacity:0;transform:translateY(-13px) rotate(0) scale(.98)}
-  64%{opacity:1;transform:translateY(1.5px) rotate(0) scale(1)}
-  84%{transform:translateY(-.5px) rotate(-1deg)}
-  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
-}
-
-/* Keep the compact third process heading on one line. */
-#main .process-step--practice h3{font-size:16px!important;white-space:nowrap!important}
-@media(max-width:760px){
-  #main .process-step--practice h3{font-size:clamp(14px,4vw,16px)!important}
-}
-
-
-/* More breathing room above qualification and language headings. */
-#main .qualification-cloud-card--skills .qualification-cloud-shape,
-#main .qualification-cloud-card--languages .qualification-cloud-shape{
-  top:-12%!important;right:0!important;bottom:auto!important;left:0!important;
-  width:100%!important;height:112%!important
-}
-
-/* The career timeline remains lighter and uses less width. */
-#main .timeline-item h3{font-weight:400!important}
-
-/* Extend a soft cloud lobe beside the middle membership entries. */
-#main .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{transform:translateX(-2%)!important}
-#main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
-@media(max-width:760px){
-  #main .qualification-cloud-card--memberships .qualification-cloud-shape--mobile{
-    left:-3%!important;width:106%!important
-  }
-  #main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
-}
-
-/* Keep the compact third process heading on one line at phone sizes. */
-#main .process-steps .process-step--practice h3{font-size:16px!important;white-space:nowrap!important}
+#main .process-steps .process-note{font-family:var(--sans)!important;font-size:.72em!important;font-weight:400!important;white-space:nowrap!important}
+#main .process-step--contact{--sequence-delay:.05s}
+#main .process-step--conversation{--sequence-delay:.32s}
+#main .process-step--practice{--sequence-delay:.59s}
+#main .process-steps .process-step--practice h3{font-size:21px!important;white-space:nowrap!important}
 @media(max-width:760px){
   #main .process-steps .process-step--practice h3{font-size:clamp(14px,4vw,16px)!important}
 }
-
-/* Tighten the membership rows around the middle entries. */
-#main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{row-gap:6px!important}
-@media(max-width:760px){
-  #main .qualification-cloud-card--memberships .qualification-cloud-content .qualification-cloud-shape--mobile{left:-2%!important;width:104%!important}
-}
-
-
-/* Recenter the hero headline between the upper and lower cloud banks. */
-#main>#start .hero-copy h1{transform:translateY(60px)!important}
-
-/* The third process step uses the same type size as the first two. */
-#main .process-steps .process-step--practice h3{font-size:21px!important;white-space:nowrap!important}
-
-/* Reduce only the supporting career descriptions; keep station headings unchanged. */
-#main .timeline-item p{font-size:13px!important;line-height:1.55!important}
-
-/* Smooth white lobes widen the membership silhouette at the two crowded rows. */
-#main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
-
-
-/* Keep the compact Probatorik note on the same line as the third process step. */
-#main .process-steps .process-note{font-size:.72em!important;font-weight:400!important;white-space:nowrap!important}
-
-/* Give the duration disclosure a little more width toward the right on desktop. */
-@media(min-width:761px){
-  #main .process-detail{width:calc(100% + 28px)!important;margin-right:-28px!important}
-}
-
-/* Smooth white cloud lobes without clipping at the membership card edges. */
-#main .qualification-cloud-card--skills .qualification-cloud-shape,
-#main .qualification-cloud-card--memberships .qualification-cloud-shape{overflow:visible!important}
-
-
-/* Move the lowest hero cloud above the mobile contact button. */
-@media(max-width:760px){
-  #main>#start .sky-cloud-field .sky-cloud-e{top:70%!important}
-}
-
-/* Extend the duration card toward the viewport edge while retaining a safe gutter. */
 @media(min-width:761px){
   #main .process-detail{width:calc(100% + min(64px, 4vw))!important;margin-right:calc(-1 * min(64px, 4vw))!important}
 }
 @media(max-width:760px){
   #main .process-detail{width:calc(100% + 16px)!important;margin-right:-16px!important}
 }
-
-
-/* Bring the mobile name and degree line closer to the portrait. */
-@media(max-width:760px){
-  #main>#person .person-intro{transform:translateY(12px)!important}
-}
-
-/* Replace the drop and wobble with a quiet, clearly visible rise on scroll. */
 @media(prefers-reduced-motion:no-preference){
+  #main .process-steps h3 .process-number{opacity:0;transform:translateY(8px) scale(.96)}
   #main .process-steps .process-step.is-visible h3 .process-number{
     animation:process-number-gentle-rise .62s cubic-bezier(.22,.72,.28,1) var(--sequence-delay,0s) both!important
   }
@@ -2358,77 +2096,62 @@ body{font-size:var(--site-size-body)!important}
   #main .process-steps h3 .process-number{opacity:1!important;transform:none!important;animation:none!important}
 }
 
-
-/* Keep the expanded mobile navigation below the full-height brand banner. */
+/* Consolidated final refinements: contact and legal pages. */
 @media(max-width:760px){
-  .site-header .site-nav{top:calc(100% + 8px)!important}
+  #main>#person .person-layout{
+    width:calc(100% - 36px)!important;max-width:560px!important;margin-inline:auto!important;
+    grid-template-columns:minmax(0,1fr)!important;gap:30px!important
+  }
+  #main>#person .person-layout>*,
+  #main>#person .person-intro,
+  #main>#person .person-bio,
+  #main>#person .person-visual,
+  #main>#person .person-image,
+  #main>#person .timeline,
+  #main>#person .timeline-item,
+  #main>#person .qualification-extras,
+  #main>#person .qualification-cloud-grid,
+  #main>#person .timeline-item>*,
+  #main>#person .person-bio h2,
+  #main>#person .person-bio p,
+  #main>#person .qualification-cloud-card{
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important
+  }
+  #main>#person .person-visual{width:100%!important;margin-inline:0!important}
+  #main>#person .person-image{display:block!important;width:100%!important;height:auto!important}
+  #main>#person .person-intro{transform:translateY(12px)!important}
+  #main>#person .person-intro,#main>#person .person-bio{grid-column:1!important;width:100%!important}
+  #main>#person .timeline,#main>#person .timeline-item,#main>#person .qualification-extras,#main>#person .qualification-cloud-grid{
+    width:100%!important;grid-template-columns:minmax(0,1fr)!important
+  }
+  #main>#person .person-bio h2,
+  #main>#person .person-bio h2 span{
+    width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;hyphens:auto!important
+  }
+  #main>#person .person-bio h2{font-size:clamp(20px,6vw,24px)!important;line-height:1.16!important}
 }
-
-
-/* Keep the mobile menu and the complete brand block above the hero treatment grid. */
-@media(max-width:760px){
-  .site-header{z-index:1000!important;overflow:visible!important;background:rgba(247,252,254,.98)!important;}
-  .site-header .brand{position:relative!important;z-index:1002!important;}
-  .site-header .brand-copy,.site-header .brand-copy .brand-location{position:relative!important;z-index:1002!important;}
-  .site-header .site-nav{z-index:1001!important;background:rgba(247,252,254,.99)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;}
-}
-
-
-/* Round the lower corners of the open mobile navigation panel. */
-@media(max-width:760px){
-  .site-header .site-nav{border-radius:0 0 22px 22px!important;overflow:hidden!important}
-}
-
-/* Give the return arrow room after the text on legal pages. */
-.legal-page .legal-document .legal-back a{gap:12px!important}
-.legal-page .legal-document .legal-back a .legal-back-arrow{margin-left:4px!important}
-
-
-/* Use the cool blue divider in the contact card instead of the warm accent. */
 #main>#kontakt .contact-card .contact-card-top{border-bottom-color:rgba(88,157,184,.32)!important}
-
-/* Match the legal page title to the crisis box heading scale. */
-.legal-page .legal-document h1{font-size:clamp(22px,2.8vw,28px)!important}
-
-
-/* Remove the blue hero bleed showing through the navigation banner. */
-.site-header{background:rgba(247,252,254,.99)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-
-/* Match legal page titles to the small “Hilfe außerhalb der Praxis” label. */
-.legal-page .legal-document h1{font-family:var(--sans)!important;font-size:12px!important;font-weight:700!important;line-height:1.4!important;letter-spacing:.11em!important;text-transform:uppercase!important;margin-bottom:18px!important}
-
-/* Move the return arrow farther from the final letter of the link. */
-.legal-page .legal-document .legal-back a{gap:12px!important}
-.legal-page .legal-document .legal-back a .legal-back-arrow{margin-left:16px!important}
-
-
-/* Keep separators inside the urgent-help card in the same cool blue palette. */
 #main #krisenhilfe .crisis-priority{border-bottom-color:rgba(88,157,184,.32)!important}
 #main #krisenhilfe .crisis-audiences .crisis-local{border-top-color:rgba(88,157,184,.32)!important}
 #main #krisenhilfe .crisis-priority p{border-color:rgba(88,157,184,.32)!important}
-
-/* Let the three qualification clouds drift slowly, with small shared-space nudges. */
-@media(prefers-reduced-motion:no-preference){
-  #main .qualification-cloud-grid .qualification-cloud-card{animation-duration:14s!important;will-change:transform}
+#main .crisis-note .mini-label{font-size:12px!important}
+#main .crisis-note h2{font-size:clamp(22px,2.8vw,28px)!important}
+#main .crisis-note h3{font-size:15px!important}
+#main #krisenhilfe .crisis-note p{font-size:14px!important;line-height:1.62!important}
+.legal-page .legal-document h1{
+  font-family:var(--sans)!important;font-size:12px!important;font-weight:700!important;line-height:1.4!important;
+  letter-spacing:.11em!important;text-transform:uppercase!important;margin-bottom:18px!important
 }
-@keyframes qualification-cloud-float{
-  0%,100%{transform:translate3d(0,0,0) rotate(0)}
-  22%{transform:translate3d(5px,-4px,0) rotate(.35deg)}
-  43%{transform:translate3d(8px,1px,0) rotate(.15deg)}
-  66%{transform:translate3d(3px,4px,0) rotate(-.25deg)}
-  84%{transform:translate3d(-4px,2px,0) rotate(-.35deg)}
+.legal-page .legal-document .legal-back a{gap:12px!important}
+.legal-page .legal-document .legal-back a .legal-back-arrow{margin-left:16px!important}
+@media(max-width:760px){
 }
-
-/* Use the page's regular sans face for all three treatment step headings. */
-#main .process-steps article h3,
-#main .process-steps article h3 .process-number,
-#main .process-steps article h3 .process-note{font-family:var(--sans)!important}
-
-
-/* A gentle, clear down cue for the first-appointment documents on phones. */
 @media(max-width:760px){
   #main>#kontakt .contact-download-jump{display:inline-flex!important;align-items:center!important;gap:12px!important}
-  #main>#kontakt .contact-download-arrow{display:block!important;flex:none!important;width:20px!important;height:20px!important;overflow:visible!important;fill:none!important;stroke:#3984a2!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  #main>#kontakt .contact-download-arrow{
+    display:block!important;flex:none!important;width:20px!important;height:20px!important;overflow:visible!important;fill:none!important;
+    stroke:#3984a2!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important
+  }
   #main>#kontakt .contact-download-arrow circle{fill:rgba(255,255,255,.55)!important;stroke:rgba(57,132,162,.42)!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
@@ -2440,13 +2163,17 @@ body{font-size:var(--site-size-body)!important}
 }
 @media(prefers-reduced-motion:reduce){#main>#kontakt .contact-download-arrow{animation:none!important}}
 
-
-/* Keep the information clouds in a continuous, gently paced drift. */
+/* Continuous, even drift for the three information clouds. */
 @media(prefers-reduced-motion:no-preference){
   #main .qualification-cloud-grid .qualification-cloud-card{
+    will-change:transform
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1),
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2),
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){
     animation-name:qualification-cloud-float-smooth!important;
     animation-duration:11s!important;
-    animation-timing-function:linear!important;
+    animation-timing-function:linear!important
   }
 }
 @keyframes qualification-cloud-float-smooth{
