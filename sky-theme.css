@@ -2013,6 +2013,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 
 /* Consolidated final refinements: hero and welcome copy. */
+@media(min-width:761px){#main>#start .hero-actions{margin-top:100px!important}}
 #main>#start .hero-copy{transform:translateY(28px)!important}
 #main>#start .hero-copy h1{transform:translateY(60px)!important}
 #main>#start .hero-copy .eyebrow,
@@ -2036,6 +2037,7 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
   top:-12%!important;right:0!important;bottom:auto!important;left:0!important;width:100%!important;height:112%!important
 }
 #main .qualification-cloud-card--memberships .qualification-cloud-shape--desktop{transform:translateX(-2%)!important}
+#main .qualification-cloud-card--memberships .qualification-cloud-shape--desktop circle{display:none!important}
 #main .qualification-cloud-card--memberships .membership-list li:nth-child(3){margin-top:-2px!important}
 #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{row-gap:6px!important}
 @media(max-width:760px){
