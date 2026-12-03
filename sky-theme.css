@@ -2163,28 +2163,77 @@ body.legal-page{background:linear-gradient(180deg,#eaf6fa 0%,#f8fcfd 52%,#e6f3f7
 }
 @media(prefers-reduced-motion:reduce){#main>#kontakt .contact-download-arrow{animation:none!important}}
 
-/* Continuous, even drift for the three information clouds. */
+/* Independent, out-of-phase movement for each qualification cloud. */
 @media(prefers-reduced-motion:no-preference){
-  #main .qualification-cloud-grid .qualification-cloud-card{
-    will-change:transform
+  #main .qualification-cloud-grid .qualification-cloud-card{will-change:transform}
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){
+    animation:qualification-cloud-drift-one 13.1s linear -1.7s infinite!important
   }
-  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1),
-  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2),
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){
+    animation:qualification-cloud-drift-two 16.7s linear -7.3s infinite!important
+  }
   #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){
-    animation-name:qualification-cloud-float-smooth!important;
-    animation-duration:11s!important;
-    animation-timing-function:linear!important
+    animation:qualification-cloud-drift-three 18.4s linear -12.1s infinite!important
   }
 }
-@keyframes qualification-cloud-float-smooth{
-  0%,100%{transform:translate3d(0,7px,0) rotate(0)}
-  12.5%{transform:translate3d(8.5px,5px,0) rotate(.2deg)}
-  25%{transform:translate3d(12px,0,0) rotate(.35deg)}
-  37.5%{transform:translate3d(8.5px,-5px,0) rotate(.2deg)}
-  50%{transform:translate3d(0,-7px,0) rotate(0)}
-  62.5%{transform:translate3d(-8.5px,-5px,0) rotate(-.2deg)}
-  75%{transform:translate3d(-12px,0,0) rotate(-.35deg)}
-  87.5%{transform:translate3d(-8.5px,5px,0) rotate(-.2deg)}
+@keyframes qualification-cloud-drift-one{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  12.5%{transform:translate3d(4px,-3px,0) rotate(.08deg)}
+  25%{transform:translate3d(8px,-5px,0) rotate(.16deg)}
+  37.5%{transform:translate3d(5px,1px,0) rotate(.08deg)}
+  50%{transform:translate3d(1px,6px,0) rotate(0)}
+  62.5%{transform:translate3d(-5px,4px,0) rotate(-.1deg)}
+  75%{transform:translate3d(-8px,0,0) rotate(-.16deg)}
+  87.5%{transform:translate3d(-4px,-3px,0) rotate(-.08deg)}
+}
+@keyframes qualification-cloud-drift-two{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  12.5%{transform:translate3d(-3px,4px,0) rotate(-.08deg)}
+  25%{transform:translate3d(-7px,6px,0) rotate(-.15deg)}
+  37.5%{transform:translate3d(-4px,1px,0) rotate(-.07deg)}
+  50%{transform:translate3d(3px,-5px,0) rotate(.06deg)}
+  62.5%{transform:translate3d(8px,-3px,0) rotate(.15deg)}
+  75%{transform:translate3d(5px,3px,0) rotate(.08deg)}
+  87.5%{transform:translate3d(1px,5px,0) rotate(0)}
+}
+@keyframes qualification-cloud-drift-three{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  12.5%{transform:translate3d(5px,5px,0) rotate(.1deg)}
+  25%{transform:translate3d(2px,7px,0) rotate(.05deg)}
+  37.5%{transform:translate3d(-5px,4px,0) rotate(-.08deg)}
+  50%{transform:translate3d(-8px,-1px,0) rotate(-.15deg)}
+  62.5%{transform:translate3d(-4px,-6px,0) rotate(-.08deg)}
+  75%{transform:translate3d(3px,-5px,0) rotate(.08deg)}
+  87.5%{transform:translate3d(7px,-2px,0) rotate(.14deg)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(1){
+    animation:qualification-cloud-phone-one 11.2s linear -2.4s infinite!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(2){
+    animation:qualification-cloud-phone-two 14.8s linear -8.1s infinite!important
+  }
+  #main .qualification-cloud-grid .qualification-cloud-card:nth-child(3){
+    animation:qualification-cloud-phone-three 17.6s linear -13.2s infinite!important
+  }
+}
+@keyframes qualification-cloud-phone-one{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(3px,-4px,0) rotate(.08deg)}
+  50%{transform:translate3d(5px,1px,0) rotate(.13deg)}
+  75%{transform:translate3d(-3px,4px,0) rotate(-.08deg)}
+}
+@keyframes qualification-cloud-phone-two{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(-4px,3px,0) rotate(-.1deg)}
+  50%{transform:translate3d(2px,5px,0) rotate(.05deg)}
+  75%{transform:translate3d(5px,-3px,0) rotate(.12deg)}
+}
+@keyframes qualification-cloud-phone-three{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(5px,2px,0) rotate(.12deg)}
+  50%{transform:translate3d(-3px,5px,0) rotate(-.07deg)}
+  75%{transform:translate3d(-5px,-4px,0) rotate(-.13deg)}
 }
 
 /* Membership cloud: one silhouette, with its text kept inside the safe center. */
