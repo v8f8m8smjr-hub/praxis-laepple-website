@@ -1366,7 +1366,7 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 
 
 /* Contact: calm light panel with deep ink for the headline and all details. */
-#main .contact-section{background:linear-gradient(180deg,#edf7fa 0%,#e3f2f7 100%)!important;color:#193849!important}
+#main .contact-section{background:linear-gradient(180deg,#edf7fa 0%,#f7f0e9 52%,#f3e2d5 100%)!important;color:#193849!important}
 #main>#kontakt .contact-layout>div:first-child :is(h2,h3,p,.eyebrow,.section-kicker span){color:#193849!important}
 #main>#kontakt .contact-layout>div:first-child h2 em{color:#2c7897!important}
 #main>#kontakt .contact-layout>div:first-child .eyebrow{color:#2a5f75!important}
@@ -3401,5 +3401,34 @@ html{scroll-padding-top:112px!important}
     width:100%!important;text-align:left!important;white-space:nowrap!important;
     font-size:clamp(22px,7vw,30px)!important;letter-spacing:-.035em!important;
     text-transform:none!important;line-height:1.2!important;margin-inline:auto!important
+  }
+}
+
+
+/* Progressive enhancement: let the FAQ answers open with their natural height. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content){
+  #main>#informationen .family-questions details.site-disclosure{
+    interpolate-size:allow-keywords!important
+  }
+  #main>#informationen .family-questions details.site-disclosure::details-content{
+    block-size:0!important;overflow:clip!important;
+    transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete!important
+  }
+  #main>#informationen .family-questions details.site-disclosure[open]::details-content{
+    block-size:auto!important;content-visibility:visible!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>p{
+    max-height:none!important;margin:0!important;padding:0 54px 0 4px!important;
+    opacity:1!important;transform:none!important;transition:none!important
+  }
+  #main>#informationen .family-questions details.site-disclosure[open]>p{
+    padding:0 54px 21px 4px!important
+  }
+  @media(max-width:760px){
+    #main>#informationen .family-questions details.site-disclosure>p{padding:0 36px 0 2px!important}
+    #main>#informationen .family-questions details.site-disclosure[open]>p{padding:0 36px 18px 2px!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #main>#informationen .family-questions details.site-disclosure::details-content{transition:none!important}
   }
 }
