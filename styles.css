@@ -3456,15 +3456,11 @@ html{scroll-padding-top:112px!important}
   #main #person .career-details .timeline::before,
   #main #person .career-details .timeline::after{left:8px!important}
   #main #person .career-details .timeline::after{
-    animation:career-line-draw-mobile .55s cubic-bezier(.2,.8,.2,1) both!important;
+    transform:translate3d(0,0,0) scaleY(var(--career-line-progress,0))!important;
     transform-origin:top center!important;will-change:transform!important;
     backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important
   }
   #main #person .career-details .timeline-item{padding-left:25px!important}
-}
-@keyframes career-line-draw-mobile{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@media(max-width:760px) and (prefers-reduced-motion:reduce){
-  #main #person .career-details .timeline::after{animation:none!important;transform:scaleY(1)!important}
 }
 @media(prefers-reduced-motion:reduce){
   #main #person .career-details .timeline::after{transform:scaleY(1)!important}
