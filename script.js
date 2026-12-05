@@ -20,7 +20,7 @@ const year=document.querySelector('#year');if(year)year.textContent=new Date().g
     if(!details.open){timeline.style.setProperty("--career-line-progress","0");return}
     if(reduced.matches){timeline.style.setProperty("--career-line-progress","1");return}
     const rect=timeline.getBoundingClientRect();
-    const start=window.innerHeight*.75,end=window.innerHeight*.25;
+    const start=window.innerHeight*.66,end=window.innerHeight*.55;
     const progress=Math.max(0,Math.min(1,(start-rect.top)/(rect.height+start-end)));
     timeline.style.setProperty("--career-line-progress",progress.toFixed(3));
   };
