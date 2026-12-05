@@ -3474,3 +3474,13 @@ html{scroll-padding-top:112px!important}
     box-shadow:0 25px 56px rgba(31,83,106,.16)!important
   }
 }
+
+/* Keep the family section heading in view on wide screens. */
+@media (min-width:1001px){
+  #main .family-section{overflow:clip}
+  #main .family-layout>.section-kicker{
+    position:sticky;
+    top:110px;
+    align-self:start
+  }
+}
