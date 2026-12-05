@@ -3465,3 +3465,12 @@ html{scroll-padding-top:112px!important}
 @media(prefers-reduced-motion:reduce){
   #main #person .career-details .timeline::after{transform:scaleY(1)!important}
 }
+
+
+/* A restrained lift on the contact card for pointer devices. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #main > #kontakt .contact-card:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 25px 56px rgba(31,83,106,.16)!important
+  }
+}
