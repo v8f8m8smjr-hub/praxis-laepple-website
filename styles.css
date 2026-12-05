@@ -573,7 +573,7 @@ body{color:var(--ink)}
 .qualification-extras .additional-qualifications ul{border:0!important}
 
 /* Full-bleed section fields: content stays centered, the background reaches the viewport edges. */
-body{overflow-x:hidden}
+html,body{overflow-x:clip}
 .hero,.welcome,.process-section{overflow:visible!important;background:transparent!important;isolation:isolate}
 .hero::before{
   content:""!important;display:block!important;position:absolute;z-index:-1;
