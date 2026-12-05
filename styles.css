@@ -3432,3 +3432,31 @@ html{scroll-padding-top:112px!important}
     #main>#informationen .family-questions details.site-disclosure::details-content{transition:none!important}
   }
 }
+
+
+/* Career timeline: draw the route as the visitor moves through the open history. */
+#main #person .career-details .timeline{
+  position:relative!important;--career-line-progress:0
+}
+#main #person .career-details .timeline::before,
+#main #person .career-details .timeline::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  left:84px!important;right:auto!important;top:0!important;bottom:0!important;width:2px!important;height:auto!important;
+  opacity:1!important;border:0!important;pointer-events:none!important
+}
+#main #person .career-details .timeline::before{
+  background:rgba(88,157,184,.2)!important;transform:none!important;box-shadow:none!important
+}
+#main #person .career-details .timeline::after{
+  background:linear-gradient(180deg,#79b8cb,#438ca9)!important;
+  transform:scaleY(var(--career-line-progress,0))!important;transform-origin:top center!important;box-shadow:none!important
+}
+#main #person .career-details .timeline-item{position:relative!important;z-index:1!important}
+@media(max-width:760px){
+  #main #person .career-details .timeline::before,
+  #main #person .career-details .timeline::after{left:8px!important}
+  #main #person .career-details .timeline-item{padding-left:25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main #person .career-details .timeline::after{transform:scaleY(1)!important}
+}
