@@ -14,15 +14,17 @@ const year=document.querySelector('#year');if(year)year.textContent=new Date().g
   const timeline=details?.querySelector(".timeline");
   if(!details||!timeline)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let scheduled=false;
+  const mobile=window.matchMedia("(max-width:760px)");
+  let scheduled=false,lastProgress=null;
+  const setProgress=value=>{if(value===lastProgress)return;lastProgress=value;timeline.style.setProperty("--career-line-progress",value)};
   const update=()=>{
     scheduled=false;
-    if(!details.open){timeline.style.setProperty("--career-line-progress","0");return}
-    if(reduced.matches){timeline.style.setProperty("--career-line-progress","1");return}
+    if(!details.open){setProgress("0");return}
+    if(reduced.matches||mobile.matches){setProgress("1");return}
     const rect=timeline.getBoundingClientRect();
     const start=window.innerHeight*.66,end=window.innerHeight*.55;
     const progress=Math.max(0,Math.min(1,(start-rect.top)/(rect.height+start-end)));
-    timeline.style.setProperty("--career-line-progress",progress.toFixed(3));
+    setProgress(progress.toFixed(3));
   };
   const requestUpdate=()=>{
     if(scheduled)return;
