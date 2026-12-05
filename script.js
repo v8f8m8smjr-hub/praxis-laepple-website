@@ -7,3 +7,31 @@ const year=document.querySelector('#year');if(year)year.textContent=new Date().g
 
 /* Move the photo-real clouds out of the way as visitors scroll into the process section. */
 (()=>{const scene=document.querySelector('.cloud-transition');if(!scene||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let busy=false;const update=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const box=scene.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(innerHeight-box.top)/(innerHeight+box.height)));scene.style.setProperty('--scroll-progress',progress.toFixed(3));busy=false})};window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update()})();
+
+/* Draw the career timeline as it passes through the viewport. */
+(()=> {
+  const details=document.querySelector("#person .career-details");
+  const timeline=details?.querySelector(".timeline");
+  if(!details||!timeline)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let scheduled=false;
+  const update=()=>{
+    scheduled=false;
+    if(!details.open){timeline.style.setProperty("--career-line-progress","0");return}
+    if(reduced.matches){timeline.style.setProperty("--career-line-progress","1");return}
+    const rect=timeline.getBoundingClientRect();
+    const start=window.innerHeight*.75,end=window.innerHeight*.25;
+    const progress=Math.max(0,Math.min(1,(start-rect.top)/(rect.height+start-end)));
+    timeline.style.setProperty("--career-line-progress",progress.toFixed(3));
+  };
+  const requestUpdate=()=>{
+    if(scheduled)return;
+    scheduled=true;
+    requestAnimationFrame(update);
+  };
+  details.addEventListener("toggle",requestUpdate);
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate,{passive:true});
+  reduced.addEventListener?.("change",requestUpdate);
+  requestUpdate();
+})();
