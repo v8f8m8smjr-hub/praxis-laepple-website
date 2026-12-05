@@ -14,17 +14,26 @@ const year=document.querySelector('#year');if(year)year.textContent=new Date().g
   const timeline=details?.querySelector(".timeline");
   if(!details||!timeline)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let scheduled=false,lastProgress=null;
+  const mobile=window.matchMedia("(max-width:760px)");
+  let scheduled=false,lastProgress=null,lastMobileHeight=null;
   const setProgress=value=>{if(value===lastProgress)return;lastProgress=value;timeline.style.setProperty("--career-line-progress",value)};
+  const setMobileHeight=rawHeight=>{
+    const dpr=window.devicePixelRatio||1;
+    const height=(Math.round(rawHeight*dpr)/dpr).toFixed(3)+"px";
+    if(height===lastMobileHeight)return;
+    lastMobileHeight=height;
+    timeline.style.setProperty("--career-line-height",height);
+  };
   const update=()=>{
     scheduled=false;
-    if(!details.open){setProgress("0");return}
-    if(reduced.matches){setProgress("1");return}
+    if(!details.open){setProgress("0");if(mobile.matches)setMobileHeight(0);return}
     const rect=timeline.getBoundingClientRect();
+    if(reduced.matches){setProgress("1");if(mobile.matches)setMobileHeight(rect.height);return}
     const viewportHeight=document.documentElement.clientHeight||window.innerHeight;
     const start=viewportHeight*.66,end=viewportHeight*.55;
     const progress=Math.max(0,Math.min(1,(start-rect.top)/(rect.height+start-end)));
     setProgress(progress.toFixed(3));
+    if(mobile.matches)setMobileHeight(progress*rect.height);
   };
   const requestUpdate=()=>{
     if(scheduled)return;
