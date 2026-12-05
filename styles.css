@@ -1366,7 +1366,7 @@ body{background:#eaf6fa!important;color:var(--ink)!important}
 
 
 /* Contact: calm light panel with deep ink for the headline and all details. */
-#main .contact-section{background:linear-gradient(180deg,#edf7fa 0%,#f7f0e9 52%,#f3e2d5 100%)!important;color:#193849!important}
+.page-color-field #main>#kontakt{background:linear-gradient(180deg,#edf7fa 0%,#f7f0e9 52%,#f3e2d5 100%)!important;color:#193849!important}
 #main>#kontakt .contact-layout>div:first-child :is(h2,h3,p,.eyebrow,.section-kicker span){color:#193849!important}
 #main>#kontakt .contact-layout>div:first-child h2 em{color:#2c7897!important}
 #main>#kontakt .contact-layout>div:first-child .eyebrow{color:#2a5f75!important}
