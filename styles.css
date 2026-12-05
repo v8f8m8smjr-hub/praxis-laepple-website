@@ -3441,7 +3441,7 @@ html{scroll-padding-top:112px!important}
 #main #person .career-details .timeline::before,
 #main #person .career-details .timeline::after{
   content:""!important;display:block!important;position:absolute!important;z-index:0!important;
-  left:84px!important;right:auto!important;top:0!important;bottom:0!important;width:2px!important;height:auto!important;
+  left:180px!important;right:auto!important;top:0!important;bottom:0!important;width:2px!important;height:auto!important;
   opacity:1!important;border:0!important;pointer-events:none!important
 }
 #main #person .career-details .timeline::before{
