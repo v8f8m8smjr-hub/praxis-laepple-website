@@ -3456,9 +3456,9 @@ html{scroll-padding-top:112px!important}
   #main #person .career-details .timeline::before,
   #main #person .career-details .timeline::after{left:8px!important}
   #main #person .career-details .timeline::after{
-    transform:translate3d(0,0,0) scaleY(var(--career-line-progress,0))!important;
-    transform-origin:top center!important;will-change:transform!important;
-    backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important
+    top:0!important;bottom:auto!important;height:var(--career-line-height,0px)!important;
+    transform:none!important;will-change:auto!important;
+    backface-visibility:visible!important;-webkit-backface-visibility:visible!important
   }
   #main #person .career-details .timeline-item{padding-left:25px!important}
 }
