@@ -3495,3 +3495,38 @@ html{scroll-padding-top:112px!important}
     hyphens:auto
   }
 }
+
+/* Make expandable questions feel interactive on hover and keyboard focus. */
+#main .process-detail>summary{
+  border-radius:8px;
+  transition:color .2s ease,background-color .2s ease
+}
+#main>#informationen .family-questions details.site-disclosure>summary{
+  transition:color .2s ease,background-color .2s ease
+}
+@media(hover:hover){
+  #main .process-detail>summary:hover{
+    color:#193849;
+    background-color:rgba(52,127,159,.08)
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary:hover{
+    background-color:rgba(52,127,159,.06)!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary:hover::after{
+    color:#285d72!important;
+    background:#eaf6fa!important;
+    border-color:rgba(52,127,159,.5)!important
+  }
+}
+#main .process-detail>summary:focus-visible,
+#main>#informationen .family-questions details.site-disclosure>summary:focus-visible{
+  outline:2px solid #347f9f!important;
+  outline-offset:3px;
+  border-radius:8px
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-detail>summary,
+  #main>#informationen .family-questions details.site-disclosure>summary{
+    transition:none!important
+  }
+}
