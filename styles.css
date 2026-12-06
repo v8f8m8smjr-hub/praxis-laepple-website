@@ -3721,3 +3721,15 @@ html{scroll-padding-top:112px!important}
     transition:none!important;will-change:auto
   }
 }
+
+
+/* Keep the profession and therapy modality together on narrow phone screens. */
+@media(max-width:760px){
+  #main #person .career-modality-group{
+    display:inline-block!important;
+    white-space:nowrap!important;
+    font-size:clamp(10.5px,3.1vw,12px)!important;
+    hyphens:manual!important;
+    overflow-wrap:normal!important
+  }
+}
