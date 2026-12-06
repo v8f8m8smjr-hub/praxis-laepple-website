@@ -3747,3 +3747,15 @@ html{scroll-padding-top:112px!important}
 @media(max-width:760px){
   #main #person .career-modality{display:none!important}
 }
+
+
+/* Put the complete profession word on its own second line on phones. */
+.career-mobile-break{display:none!important}
+@media(max-width:760px){
+  #main #person .career-mobile-break{display:block!important}
+  #main #person .career-role-continuation{
+    white-space:nowrap!important;
+    hyphens:manual!important;
+    overflow-wrap:normal!important
+  }
+}
