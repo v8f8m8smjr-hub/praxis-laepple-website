@@ -3554,9 +3554,10 @@ html{scroll-padding-top:112px!important}
   }
 }
 
-/* Let the contact colors fade into the pale blue footer. */
-.page-color-field>.site-footer{
-  background:linear-gradient(180deg,#f3e2d5 0%,#edf6f9 48%,#e5f2f6 100%)!important
+/* Fade the warm contact section into the pale blue crisis-help area.
+   The footer continues the same sky background. */
+.page-color-field #main>.crisis-section{
+  background:linear-gradient(180deg,#f3e2d5 0%,#edf6f9 26%,#eaf6fa 48%,#eaf6fa 100%)!important
 }
 
 /* Give the treatment-document disclosure a rounded, lifted hover state. */
