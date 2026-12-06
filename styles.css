@@ -3554,16 +3554,13 @@ html{scroll-padding-top:112px!important}
   }
 }
 
-/* Fade the warm contact section into the pale blue crisis-help area.
-   The footer continues the same sky background. */
-.page-color-field #main>.crisis-section{
-  background:linear-gradient(180deg,#f3e2d5 0%,#edf6f9 26%,#eaf6fa 48%,#eaf6fa 100%)!important
-}
+
 
 /* Give the treatment-document disclosure a rounded, lifted hover state. */
 #main .practice-downloads .treatment-downloads>summary{
-  padding-inline:8px;
-  border-radius:9px;
+  margin-inline:2px;
+  padding-inline:10px;
+  border-radius:20px!important;
   transition:transform .22s ease,box-shadow .22s ease,color .2s ease
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
