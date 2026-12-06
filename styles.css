@@ -3632,3 +3632,16 @@ html{scroll-padding-top:112px!important}
     text-decoration-thickness:1px!important
   }
 }
+
+/* Make all expandable labels visibly interactive on phone screens. */
+@media(max-width:760px){
+  #main .process-detail>summary,
+  #main .career-details>summary .when-closed,
+  #main .career-details>summary .when-open,
+  #main .family-questions .family-question-copy,
+  #main .practice-downloads .treatment-downloads>summary{
+    text-decoration:underline!important;
+    text-underline-offset:3px!important;
+    text-decoration-thickness:1px!important
+  }
+}
