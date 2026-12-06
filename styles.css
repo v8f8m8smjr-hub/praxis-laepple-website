@@ -3736,3 +3736,13 @@ html{scroll-padding-top:112px!important}
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Stagger the three process cards gently on laptop and larger screens. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  #main .process-step--contact { --reveal-delay: 0ms !important; }
+  #main .process-step--conversation { --reveal-delay: 120ms !important; }
+  #main .process-step--practice { --reveal-delay: 240ms !important; }
+  #main .process-steps article {
+    transition-delay: var(--reveal-delay, 0ms) !important;
+  }
+}
