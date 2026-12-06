@@ -3610,10 +3610,10 @@ html{scroll-padding-top:112px!important}
   }
 }
 
-/* Move the membership label and list up within the cloud on phones. */
+/* Keep the membership label centered vertically within the cloud on phones. */
 @media(max-width:760px){
   #main .qualification-cloud-grid .qualification-cloud-card--memberships .qualification-cloud-content{
-    transform:translateY(-38px)!important
+    transform:translateY(0)!important
   }
 }
 
