@@ -3670,3 +3670,54 @@ html{scroll-padding-top:112px!important}
     font-size:11.5px!important
   }
 }
+
+
+/* Keep the specialty and organization name intact in the mobile career history. */
+@media(max-width:760px){
+  #main #person .career-modality,
+  #main #person .career-org-phrase{
+    white-space:nowrap!important;
+    hyphens:manual!important;
+    overflow-wrap:normal!important
+  }
+  #main #person .career-org-phrase{display:inline-block!important}
+}
+
+/* Raise the language copy slightly inside its cloud on laptop and larger. */
+@media(min-width:761px){
+  #main .qualification-cloud-card--languages .qualification-cloud-content{
+    transform:translateY(-12px)!important
+  }
+}
+
+/* Lift expandable cards on hover without tinting their headings blue. */
+#main .process-detail,
+#main>#informationen .family-questions details.site-disclosure{
+  transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease!important;
+  will-change:transform
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #main .process-detail:hover,
+  #main>#informationen .family-questions details.site-disclosure:hover{
+    position:relative!important;
+    z-index:2!important;
+    transform:translateY(-2px)!important;
+    border-radius:16px!important;
+    background:#fffdf9!important;
+    box-shadow:0 18px 42px rgba(31,83,106,.13)!important
+  }
+  #main .process-detail>summary:hover,
+  #main>#informationen .family-questions details.site-disclosure>summary:hover{
+    color:inherit!important;
+    background:transparent!important
+  }
+  #main>#informationen .family-questions details.site-disclosure>summary:hover::after{
+    color:#347f9f!important;background:#f4f8f8!important;border-color:rgba(52,127,159,.35)!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #main .process-detail,
+  #main>#informationen .family-questions details.site-disclosure{
+    transition:none!important;will-change:auto
+  }
+}
