@@ -3645,3 +3645,28 @@ html{scroll-padding-top:112px!important}
     text-decoration-thickness:1px!important
   }
 }
+
+
+/* Match qualification and membership list spacing to the language cloud on laptops. */
+@media(min-width:761px){
+  #main .qualification-cloud-card--skills .qualification-cloud-content ul{
+    gap:0!important
+  }
+  #main .qualification-cloud-card--skills .qualification-cloud-content li+li{
+    margin-top:0!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list{
+    row-gap:0!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li+li{
+    margin-top:0!important
+  }
+}
+
+/* Keep the specified career phrases together on phone screens. */
+@media(max-width:760px){
+  #main .career-details .timeline-item-aesco p{
+    white-space:nowrap!important;
+    font-size:11.5px!important
+  }
+}
