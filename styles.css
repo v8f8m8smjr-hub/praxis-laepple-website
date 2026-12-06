@@ -3589,3 +3589,10 @@ html{scroll-padding-top:112px!important}
     transition:none!important
   }
 }
+
+/* Match the membership cloud text to the two neighboring clouds on phones. */
+@media(max-width:760px){
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .membership-list li{
+    font-size:13px!important
+  }
+}
