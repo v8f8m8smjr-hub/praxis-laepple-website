@@ -3623,3 +3623,12 @@ html{scroll-padding-top:112px!important}
     transform:translateY(38px)!important
   }
 }
+
+/* Keep PDF names visibly clickable on phone screens without hover. */
+@media(max-width:760px){
+  #main .practice-downloads .form-download strong{
+    text-decoration:underline!important;
+    text-underline-offset:2px!important;
+    text-decoration-thickness:1px!important
+  }
+}
