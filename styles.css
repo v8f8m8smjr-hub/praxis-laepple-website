@@ -3484,3 +3484,14 @@ html{scroll-padding-top:112px!important}
     align-self:start
   }
 }
+
+/* Improve paragraph endings while keeping the site's left-aligned text. */
+#main p,.legal-page p,.site-footer p{
+  text-wrap:pretty
+}
+@media(max-width:760px){
+  #main p:not(.eyebrow):not(.form-note):not(.mini-label):not(.offer-wait-note),
+  .legal-page p:not(.eyebrow):not(.form-note):not(.mini-label):not(.offer-wait-note){
+    hyphens:auto
+  }
+}
