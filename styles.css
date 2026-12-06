@@ -3759,3 +3759,16 @@ html{scroll-padding-top:112px!important}
     overflow-wrap:normal!important
   }
 }
+
+
+/* Keep mobile underlines for actual links, not disclosure labels. */
+@media(max-width:760px){
+  #main .process-detail>summary,
+  #main #person .career-details>summary,
+  #main #person .career-details>summary .when-closed,
+  #main #person .career-details>summary .when-open,
+  #main>#informationen .family-questions .family-question-copy,
+  #main .practice-downloads .treatment-downloads>summary{
+    text-decoration:none!important
+  }
+}
