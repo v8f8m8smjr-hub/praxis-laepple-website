@@ -3596,3 +3596,16 @@ html{scroll-padding-top:112px!important}
     font-size:13px!important
   }
 }
+
+/* Adjust spacing inside the qualification clouds on phones. */
+@media(max-width:760px){
+  #main .qualification-cloud-card--skills .qualification-cloud-content ul{
+    gap:2px!important
+  }
+  #main .qualification-cloud-card--skills .qualification-cloud-content li+li{
+    margin-top:0!important
+  }
+  #main .qualification-cloud-card--memberships .qualification-cloud-content .mini-label{
+    margin-bottom:15px!important
+  }
+}
