@@ -3641,26 +3641,6 @@ html{scroll-padding-top:112px!important}
   }
 }
 
-/* Keep the specified career phrases together on phone screens. */
-@media(max-width:760px){
-  #main .career-details .timeline-item-aesco p{
-    white-space:nowrap!important;
-    font-size:11.5px!important
-  }
-}
-
-
-/* Keep the specialty and organization name intact in the mobile career history. */
-@media(max-width:760px){
-  #main #person .career-modality,
-  #main #person .career-org-phrase{
-    white-space:nowrap!important;
-    hyphens:manual!important;
-    overflow-wrap:normal!important
-  }
-  #main #person .career-org-phrase{display:inline-block!important}
-}
-
 /* Raise the language copy slightly inside its cloud on laptop and larger. */
 @media(min-width:761px){
   #main .qualification-cloud-card--languages .qualification-cloud-content{
@@ -3704,26 +3684,8 @@ html{scroll-padding-top:112px!important}
 
 /* Fit the AESCO organization name into two lines on phone screens. */
 @media(max-width:760px){
-  #main #person .timeline-item-aesco .career-org-note{
+  #main #person .career-details .timeline-item:nth-child(7) .career-org-note{
     font-size:.78em!important
-  }
-}
-
-
-/* Omit the therapy modality on phones so the career title keeps a consistent size. */
-@media(max-width:760px){
-  #main #person .career-modality{display:none!important}
-}
-
-
-/* Put the complete profession word on its own second line on phones. */
-.career-mobile-break{display:none!important}
-@media(max-width:760px){
-  #main #person .career-mobile-break{display:block!important}
-  #main #person .career-role-continuation{
-    white-space:nowrap!important;
-    hyphens:manual!important;
-    overflow-wrap:normal!important
   }
 }
 
