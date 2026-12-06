@@ -3553,3 +3553,29 @@ html{scroll-padding-top:112px!important}
     transition:none!important
   }
 }
+
+/* Let the contact colors fade into the pale blue footer. */
+.page-color-field>.site-footer{
+  background:linear-gradient(180deg,#f3e2d5 0%,#edf6f9 48%,#e5f2f6 100%)!important
+}
+
+/* Give the treatment-document disclosure a rounded, lifted hover state. */
+#main .practice-downloads .treatment-downloads>summary{
+  padding-inline:8px;
+  border-radius:9px;
+  transition:transform .22s ease,box-shadow .22s ease,color .2s ease
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #main .practice-downloads .treatment-downloads>summary:hover{
+    background-color:transparent!important;
+    transform:translateY(-2px);
+    box-shadow:0 5px 13px rgba(31,83,106,.14)
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:reduce){
+  #main .practice-downloads .treatment-downloads>summary:hover{
+    background-color:transparent!important;
+    transform:none;
+    box-shadow:0 5px 13px rgba(31,83,106,.14)
+  }
+}
