@@ -3530,3 +3530,33 @@ html{scroll-padding-top:112px!important}
     transition:none!important
   }
 }
+
+/* Match hover feedback to the other expandable sections. */
+#main #person .career-details>summary,
+#main .practice-downloads .treatment-downloads>summary{
+  border-radius:8px;
+  transition:color .2s ease,background-color .2s ease
+}
+@media(hover:hover){
+  #main #person .career-details>summary:hover,
+  #main .practice-downloads .treatment-downloads>summary:hover{
+    color:#193849;
+    background-color:rgba(52,127,159,.08)
+  }
+  #main #person .career-details>summary:hover::after,
+  #main .practice-downloads .treatment-downloads>summary:hover::marker{
+    color:#347f9f
+  }
+}
+#main #person .career-details>summary:focus-visible,
+#main .practice-downloads .treatment-downloads>summary:focus-visible{
+  outline:2px solid #347f9f!important;
+  outline-offset:3px;
+  border-radius:8px
+}
+@media(prefers-reduced-motion:reduce){
+  #main #person .career-details>summary,
+  #main .practice-downloads .treatment-downloads>summary{
+    transition:none!important
+  }
+}
