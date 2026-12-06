@@ -3712,3 +3712,27 @@ html{scroll-padding-top:112px!important}
     text-decoration:none!important
   }
 }
+
+/* Subtle cross-document fades, enabled only when the visitor allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-fade-out 180ms ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-fade-in 220ms ease both;
+  }
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
